@@ -898,6 +898,8 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.BinaryConvert.conv_exits
 #print axioms LeanNPHardness.BinaryConvert.convBound_le
 #print axioms LeanNPHardness.BinaryConvert.computableInPolyTime
+#print axioms LeanNPHardness.BinaryConvert.exactKReduction
+#print axioms LeanNPHardness.BinaryConvert.exactThreeReduction
 #print axioms LeanNPHardness.BinaryConvert.encodedSAT_NPHard
 #print axioms LeanNPHardness.BinaryConvert.encodedExactThreeSAT_NPHard
 #print axioms LeanNPHardness.ExactThreeVerify.verify_sound
@@ -1211,3 +1213,6 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.outputsInTime
 #print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.pairComputableInPolyTime
 #print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.computableInPolyTime
+#print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.satReduction
+#print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.exactKReduction
+#print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.exactThreeReduction

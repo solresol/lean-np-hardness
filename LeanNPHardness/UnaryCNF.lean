@@ -135,9 +135,13 @@ def encodedUnarySAT : EncodedLanguage (Formula ℕ) where
   encoding := finEncoding
   accepts := SAT
 
-/-- Exact 3-SAT under the unary-index encoding. -/
-def encodedUnaryExactThreeSAT : EncodedLanguage (Formula ℕ) where
+/-- Exact `k`-SAT under the unary-index encoding counts every literal occurrence. -/
+def encodedUnaryExactKSAT (k : Nat) : EncodedLanguage (Formula ℕ) where
   encoding := finEncoding
-  accepts := ExactThreeSAT
+  accepts := ExactKSAT k
+
+/-- Exact 3-SAT under the unary-index encoding. -/
+def encodedUnaryExactThreeSAT : EncodedLanguage (Formula ℕ) :=
+  encodedUnaryExactKSAT 3
 
 end LeanNPHardness.CNF.Unary

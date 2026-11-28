@@ -144,4 +144,22 @@ noncomputable def computableInPolyTime :
     (fun p => p.2.rename p.1.idxOf)
     FormulaDictionary.preservingComputableInPolyTime pairComputableInPolyTime
 
+/-- From binary CNF-SAT to unary CNF-SAT, with runtime measured in binary input bits. -/
+noncomputable def satReduction : CNF.encodedSAT.PolytimeReducesTo encodedUnarySAT where
+  map := CNF.Formula.denseRename
+  correct formula := formula.satisfiable_denseRename.symm
+  polytime := ⟨computableInPolyTime⟩
+
+/-- The same machine works at every fixed width because renaming preserves clause lengths. -/
+noncomputable def exactKReduction (k : Nat) :
+    (CNF.encodedExactKSAT k).PolytimeReducesTo (encodedUnaryExactKSAT k) where
+  map := CNF.Formula.denseRename
+  correct formula := (CNF.exactKSAT_denseRename k formula).symm
+  polytime := ⟨computableInPolyTime⟩
+
+/-- Binary exact 3-SAT reduces to unary exact 3-SAT by dense renaming. -/
+noncomputable def exactThreeReduction :
+    CNF.encodedExactThreeSAT.PolytimeReducesTo encodedUnaryExactThreeSAT :=
+  exactKReduction 3
+
 end LeanNPHardness.MachineAdapters.DenseFormulaRename

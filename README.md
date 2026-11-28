@@ -36,7 +36,12 @@ deduplicated. The renamed variables occupy precisely the dictionary index
 range, and the unary output has at most `n * (n + 1)` symbols for original
 binary input length `n`. The finite TM2 witness
 `DenseFormulaRename.computableInPolyTime` computes this unary encoding
-in polynomial time from the original binary input.
+in polynomial time from the original binary input. For downstream reductions
+that expect unary indices, use `DenseFormulaRename.satReduction` for CNF-SAT
+or `DenseFormulaRename.exactThreeReduction` for exact 3-SAT. The latter
+specializes `exactKReduction`, which preserves every fixed clause width.
+In the reverse direction, `BinaryConvert.satReduction` and
+`BinaryConvert.exactKReduction` write the same formula in binary.
 
 `FirstMatchMachine` supplies a polynomial-time dictionary lookup component.
 It composes the serialized repeated-membership machine with a three-stack

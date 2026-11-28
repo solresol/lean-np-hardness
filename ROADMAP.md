@@ -453,9 +453,12 @@ for those membership results.
   adding at most `12B + 6` steps. `DenseFormulaRename.outputsInTime` charges
   dictionary cleanup and gives canonical halt on any encoded pair.
   `DenseFormulaRename.computableInPolyTime` composes this with preparation
-  to compute dense unary CNF from one binary formula. Next package the SAT
-  and exact-3-SAT reductions using `satisfiable_denseRename` and
-  `exactKSAT_denseRename`. Malformed-input rejection remains open.
+  to compute dense unary CNF from one binary formula. Its `satReduction`
+  and `exactKReduction` give binary-to-unary polynomial many-one reductions
+  for CNF-SAT and every fixed width, with `exactThreeReduction` at width three.
+  The `BinaryConvert` reductions supply the reverse direction. Malformed-input
+  rejection remains open. A first step is to recognize canonical framed
+  naturals while returning the unread suffix.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

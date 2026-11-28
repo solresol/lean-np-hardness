@@ -299,12 +299,17 @@ noncomputable def satReduction : encodedUnarySAT.PolytimeReducesTo encodedSAT wh
   correct _ := Iff.rfl
   polytime := ⟨computableInPolyTime⟩
 
-/-- Unary exact 3-SAT reduces to binary exact 3-SAT by re-encoding. -/
-noncomputable def exactThreeReduction :
-    encodedUnaryExactThreeSAT.PolytimeReducesTo encodedExactThreeSAT where
+/-- Unary exact `k`-SAT reduces to binary exact `k`-SAT by re-encoding the same formula. -/
+noncomputable def exactKReduction (k : Nat) :
+    (encodedUnaryExactKSAT k).PolytimeReducesTo (encodedExactKSAT k) where
   map := id
   correct _ := Iff.rfl
   polytime := ⟨computableInPolyTime⟩
+
+/-- Unary exact 3-SAT reduces to binary exact 3-SAT by re-encoding. -/
+noncomputable def exactThreeReduction :
+    encodedUnaryExactThreeSAT.PolytimeReducesTo encodedExactThreeSAT :=
+  exactKReduction 3
 
 /-- Cook--Levin for the binary CNF encoding: CNF-SAT is NP-hard. -/
 theorem encodedSAT_NPHard : encodedSAT.NPHard :=

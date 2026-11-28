@@ -7084,3 +7084,57 @@ avoid failed routes, and choose a materially different experiment when blocked.
   and live remote comparison. Next construct the binary-to-unary SAT and
   exact-3-SAT polynomial many-one reductions from the new single-input
   machine and `satisfiable_denseRename` / `exactKSAT_denseRename`.
+
+## 2026-11-28 UTC (29 November Sydney) — binary and unary SAT reductions
+
+- **Start.** Verified `solresol/lean-np-hardness`. The clean, single worktree
+  started on generated `work` at `d57008f626cbce7c95df8ad093539867847c3989`,
+  eight commits behind main with none ahead. Preserved that ref and opened
+  tracking `main` at fetched `234b472475c5c4b04b580fa955aea89a392f86e2`.
+  No concurrent local build was active. Created the missing snapshot memory
+  and used the fetched journal to select its pending language reductions.
+- **Readiness.** Verified deployed START and guard, sourced runtime env.sh,
+  and checked the toolchain, manifest and Lake options against both starting
+  revisions. Used elan 4.2.4, Lean 4.35.0 (eb6cafb7290e) and Lake
+  5.0.0-src+eb6cafb. Installed the nine pinned dependency checkouts into
+  this target's own .lake, verified their origins, HEADs and clean tracked
+  files against the manifest and archive receipt, restored 2,325 cached
+  files, and tested all nine direct mathlib imports. Builds used the shared
+  guard with two Lean threads, 2 GiB disk reserve, 12 GiB process-group RSS
+  and a 30-minute limit per command.
+- **Result.** In `DenseFormulaRenameMachine.lean`, `satReduction`,
+  `exactKReduction` and `exactThreeReduction` package the checked machine
+  and orient the existing renaming biconditionals from source to target
+  with `Iff.symm`. Time is polynomial in original binary input bits, even for
+  sparse variable names. `UnaryCNF.lean` introduces `encodedUnaryExactKSAT`
+  using the existing positive-width guard. In `BinaryConvertMachine.lean`,
+  `exactKReduction` supplies the reverse reduction by the identity on
+  formulas. The prior exact-three interface specializes it at three. Both
+  directions preserve membership for every fixed width, including zero.
+  Updated `Audit.lean`, README, ROADMAP and THEOREM_STATUS.
+- **Comparison.** Read the Coq sibling's `SourceAdapter.v` and `Hardness.v`
+  alongside `theories/NP/SAT/kSAT.v` and `theories/Complexity/NP.v` from
+  its pinned library at `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in
+  a separate read-only checkout. Exact width counts list entries and
+  requires positive k. The Coq reduction bundles a map, time proof, and
+  membership equivalence. Lean supplies each field using its own proofs.
+- **Checks.** Full `lake build` passed 2,515 jobs. All 1,006 audit queries
+  matched their output, with 12 axiom-free reports. All five new queries
+  report only `propext`, `Classical.choice` and `Quot.sound`. The 175-file
+  source/config scan found only the existing explanatory `proof_wanted`
+  comment at `PolytimeReduction.lean:43`. Eleven additional Lean examples
+  passed, covering repeated clauses and literals, sparse names, the exact
+  unary word, acceptance and rejection, width zero, the two-way map and
+  the raw decoder. The initial probe omitted the formula argument before
+  taking `.mpr` of `satisfiable_iff_exists_eval`. Supplying it fixed the
+  probe. Final pin, dependency and whitespace checks passed. Verification
+  evidence is in `/tmp/np29-full.log`, `/tmp/np29-examples.lean` and
+  `/tmp/np29-verified.json`.
+- **Ending state and next experiment.** Pre-commit live main matched the
+  starting main revision. This entry accompanies the verified increment on
+  tracking main. Run memory records the exact commit and remote comparison.
+  For raw-input validation, start with one canonical natural frame and an
+  arbitrary suffix. The checked example
+  `Formula.decode (BinaryNatLists.frame [false] ++ [false, false]) = some [[], []]`
+  differs from the canonical encoding of those two empty clauses. Check for
+  an empty payload or a final true bit before accepting the framed natural.
