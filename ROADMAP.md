@@ -456,9 +456,12 @@ for those membership results.
   to compute dense unary CNF from one binary formula. Its `satReduction`
   and `exactKReduction` give binary-to-unary polynomial many-one reductions
   for CNF-SAT and every fixed width, with `exactThreeReduction` at width three.
-  The `BinaryConvert` reductions supply the reverse direction. Malformed-input
-  rejection remains open. A first step is to recognize canonical framed
-  naturals while returning the unread suffix.
+  The `BinaryConvert` reductions supply the reverse direction.
+  `BinaryNatLists.decodeCanonicalNatPrefix_eq_some_iff` now characterizes
+  strict decoding of one natural frame on arbitrary bits, including the exact
+  unread suffix. For a strict list decoder, check that the count fits in the
+  remaining bit length before parsing its entries. Whole-formula validation
+  and a TM2 time bound on malformed inputs remain open.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

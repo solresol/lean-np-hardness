@@ -18,6 +18,7 @@ import LeanNPHardness.IntervalMachines
 import LeanNPHardness.UnaryDivisibilityMachine
 import LeanNPHardness.PrimeSelectionMachine
 import LeanNPHardness.BinaryNatLists
+import LeanNPHardness.CanonicalNatFrame
 import LeanNPHardness.RawNatEncoding
 import LeanNPHardness.MachineRun
 import LeanNPHardness.FramingMachine
@@ -464,6 +465,11 @@ end LeanNPHardness.Audit
 
 /-! Reusable downstream-extracted encodings and machines. -/
 #print axioms LeanNPHardness.BinaryNatLists.decode_encode
+#print axioms LeanNPHardness.BinaryNatLists.readFrame_eq_some_iff
+#print axioms LeanNPHardness.BinaryNatLists.canonicalPayload_iff
+#print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_eq_some_iff
+#print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_eq_none_iff
+#print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_rest_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.encode_length
 #print axioms LeanNPHardness.FramedNat.decode_encode
 #print axioms LeanNPHardness.RawNatLists.decode_encode

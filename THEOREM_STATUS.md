@@ -131,6 +131,7 @@ the separate routine framework, as recorded in the main result table.
 | Tagged dictionary/formula loading and ordered renaming | Complete | `TaggedFormulaRename.load_exits` loads arbitrary left and right bit words onto the dictionary and formula stacks in source order in exactly `3N + 3` steps for their combined length `N`. `prepared_load_exits` specializes to the actual preparation wire. `formula_exits` charges loading, traversal and unary restoration with an arbitrary supplied dictionary. `dense_formula_exits` retains the formula dictionary and prepends the dense unary word to a caller suffix, adding at most `12B + 6` steps to ordered traversal in original formula bit length `B`. The standalone machine below drains the retained dictionary. |
 | Standalone polynomial-time dense CNF renaming | Complete | `DenseFormulaRename.cleanup_exits` drains the dictionary in exactly `2D + 1` steps for `D` framed bits. For any supplied pair of length `N`, `output_length_le` bounds unary output by `N(N + 1)`, including the absence sentinel. `routine_exits` and `outputsInTime` give canonical output and halt within `P(N) + 2N(N + 1) + 5N + 5`, where `P` is the framed traversal polynomial. `pairComputableInPolyTime` packages that machine. `computableInPolyTime` composes it with dictionary preparation to compute `Formula.denseRename` from `CNF.Formula.finEncoding` to `CNF.Unary.finEncoding` in polynomial time in the original binary input length. |
 | Binary natural/list/nested-list encoding | Complete | `BinaryNatLists.finEncoding`, `decode_encode`, and `encode_length`; raw encodings in `RawNatEncoding`. |
+| Strict decoding of one raw binary natural frame | Complete | `BinaryNatLists.decodeCanonicalNatPrefix_eq_some_iff` identifies the returned value and exact unread suffix. `decodeCanonicalNatPrefix_eq_none_iff` characterizes rejection on all bitstreams. `canonicalPayload_iff` proves the final-bit check, and `decodeCanonicalNatPrefix_rest_length_lt` proves strict progress even for zero. Whole-formula validation and TM2 runtime remain open. |
 | Framing and raw-field conversion | Complete | `MachinePrimitives.framedNatComputableInPolyTime`, `framedNatListComputableInPolyTime`, `unframedNatListsComputableInPolyTime`, and `sourceOrderRawFieldsComputableInPolyTime`. |
 | Binary arithmetic | Complete | `MachinePrimitives.binarySuccComputableInPolyTime`, `binaryPredComputableInPolyTime`, `binaryLEComputableInPolyTime`, and `binaryAddComputableInPolyTime`; the latter two use `BinaryNatPair.finEncoding`. |
 | Separate-stack binary equality kernel | Complete | `MachinePrimitives.BinaryEquality.computer` is a finite three-stack TM2 machine. `scan_run` and `whole_list` prove exact execution in `max left.length right.length + 1` steps, exhausting both input words, preserving the output suffix, and restoring initial control. `natural_run` specializes to canonical `Computability.encodeNat`; `evalsToInTime` and `natural_evalsToInTime` bound runtime by the sum of supplied bit lengths plus one. Complete encoded-certificate traversal is checked in `CertificateMembership`; serialized query loading is checked in `SerializedMembership`; full verifier integration remains pending. |
@@ -1307,3 +1308,13 @@ The source tree contains no `sorry`, `admit`, project-defined `axiom`, or
   All 1,006 audit queries matched their reports, including 12 axiom-free
   results. The scan of 175 project Lean files found only the historical
   `proof_wanted` comment at `PolytimeReduction.lean:43`.
+
+- **2026-11-29 UTC — strict natural-frame decoding on raw bits.**
+  `BinaryNatLists.readFrame_eq_some_iff` uses `propext` and `Quot.sound`.
+  `canonicalPayload_iff`, `decodeCanonicalNatPrefix_eq_some_iff`,
+  `decodeCanonicalNatPrefix_eq_none_iff` and
+  `decodeCanonicalNatPrefix_rest_length_lt` also use `Classical.choice`.
+  Full `lake build` passed 2,516 jobs. All 1,011 axiom queries matched
+  their reports, including 12 axiom-free results. Scanning 176 project
+  Lean files found only the historical `proof_wanted` comment at
+  `PolytimeReduction.lean:43`.

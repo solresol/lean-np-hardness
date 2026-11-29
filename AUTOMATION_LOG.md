@@ -7138,3 +7138,60 @@ avoid failed routes, and choose a materially different experiment when blocked.
   `Formula.decode (BinaryNatLists.frame [false] ++ [false, false]) = some [[], []]`
   differs from the canonical encoding of those two empty clauses. Check for
   an empty payload or a final true bit before accepting the framed natural.
+
+## 2026-11-29 UTC (30 November Sydney) — strict decoding of one raw natural frame
+
+- **Start and readiness.** Verified `solresol/lean-np-hardness` and one clean
+  worktree. Generated `work` at `d57008f626cbce7c95df8ad093539867847c3989`
+  was nine commits behind live main with none ahead. Preserved it and opened
+  tracking `main` at `c3a01a4e34e82bf6e302c0ac79a7b5fa221ef716`. No concurrent
+  local build was active. Created the absent shared run memory and used the
+  fetched journal's malformed outer count as the regression case. Verified
+  deployed START and guard, sourced runtime env.sh and matched the toolchain,
+  Lake options and manifest against both commits. Installed all nine exact
+  dependency revisions in this target's own .lake and verified their origins
+  and clean tracked files. Restored 2,325 existing cached files and checked
+  the nine direct mathlib imports. Elan 4.2.4, Lean 4.35.0 (eb6cafb7290e)
+  and Lake 5.0.0-src+eb6cafb matched the published runtime. Guarded commands
+  used two Lean threads, a 2 GiB disk reserve, a 12 GiB process-group RSS
+  limit and a 30-minute timeout.
+- **Result.** New module `CanonicalNatFrame.lean` proves
+  `BinaryNatLists.readFrame_eq_some_iff` by reconstructing the unary header
+  and the declared payload. `canonicalPayload_iff` proves that the empty
+  payload or a final true bit exactly characterizes words reproduced by
+  mathlib's natural encoder after decoding. The executable
+  `decodeCanonicalNatPrefix` returns the decoded value and untouched suffix.
+  Its `_eq_some_iff` theorem identifies the consumed prefix with `encodeNat n`,
+  its `_eq_none_iff` theorem rules out every such prefix on failure, and
+  `_rest_length_lt` gives strict progress, including for zero. Added root
+  and Audit imports, five axiom queries and corresponding README, roadmap
+  and theorem-status updates.
+- **Comparison and proof experiments.** The Coq sibling's `SourceAdapter.v`
+  consumes typed naturals in literals. The pinned library's
+  `theories/TM/Code/Decode.v` specifies success of `ContainsEncoding.Rel`
+  by decomposition into an encoded prefix and a remainder, and failure by
+  exclusion of all such decompositions. Read it at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in a separate read-only
+  checkout. In Lean, induction on the low bits ending in `[true]` proves
+  reconstruction through `decodePosNum`. For the completeness proof,
+  unrestricted simplification rewrote `getLastD` before the local validity
+  lemma could fire. Excluding that rewrite closes the goal. Lean also
+  reserves `prefix` as a keyword, so the induction variable is `lowBits`.
+- **Verification.** Targeted build passed 1,268 jobs with no warning from the
+  new module. Full `lake build` passed 2,516 jobs. All 1,011 axiom queries
+  matched their reports. Twelve are axiom-free and all others use only
+  `propext`, `Classical.choice` and `Quot.sound`. The 176-file source scan
+  found only the historical `proof_wanted` comment at `PolytimeReduction.lean:43`.
+  Twelve executable guards passed. They include the previously accepted false
+  final bit, absent separators, truncated payloads, empty and repeated frames,
+  and the value 65,537. All 1,023 bitstreams through length nine agreed with
+  independent enumeration of canonical encodings and suffixes. Pins and
+  tracked dependency sources passed again. Evidence is in `/tmp/np30-full.log`,
+  `/tmp/np30-examples.lean` and `/tmp/np30-verified.json`.
+- **Ending state and next target.** The verified increment is on tracking
+  main for ordinary commit and push. Shared run memory records the resulting
+  commit and live comparison. Next lift the strict prefix specification to a
+  counted list of naturals. Each frame consumes at least one bit, so reject a
+  count larger than the number of remaining bits before iterating. This gives
+  a raw-input boundary for clause parsing even when a short header names a
+  very large count. Whole-formula recognition and TM2 runtime remain open.
