@@ -132,6 +132,7 @@ the separate routine framework, as recorded in the main result table.
 | Standalone polynomial-time dense CNF renaming | Complete | `DenseFormulaRename.cleanup_exits` drains the dictionary in exactly `2D + 1` steps for `D` framed bits. For any supplied pair of length `N`, `output_length_le` bounds unary output by `N(N + 1)`, including the absence sentinel. `routine_exits` and `outputsInTime` give canonical output and halt within `P(N) + 2N(N + 1) + 5N + 5`, where `P` is the framed traversal polynomial. `pairComputableInPolyTime` packages that machine. `computableInPolyTime` composes it with dictionary preparation to compute `Formula.denseRename` from `CNF.Formula.finEncoding` to `CNF.Unary.finEncoding` in polynomial time in the original binary input length. |
 | Binary natural/list/nested-list encoding | Complete | `BinaryNatLists.finEncoding`, `decode_encode`, and `encode_length`; raw encodings in `RawNatEncoding`. |
 | Strict decoding of one raw binary natural frame | Complete | `BinaryNatLists.decodeCanonicalNatPrefix_eq_some_iff` identifies the returned value and exact unread suffix. `decodeCanonicalNatPrefix_eq_none_iff` characterizes rejection on all bitstreams. `canonicalPayload_iff` proves the final-bit check, and `decodeCanonicalNatPrefix_rest_length_lt` proves strict progress even for zero. Whole-formula validation and TM2 runtime remain open. |
+| Strict decoding of a counted natural-list prefix | Complete | `BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff` identifies exactly `encodeNatList xs ++ rest`, preserving occurrence order and the unread suffix. Its rejection and strict-progress theorems cover arbitrary bits. `decodeCountedBody_of_length_lt` rejects oversized counts before reading entries. `decodeCountedBody_eq_some_iff` also applies to any strict reader for nonempty entry encodings. |
 | Framing and raw-field conversion | Complete | `MachinePrimitives.framedNatComputableInPolyTime`, `framedNatListComputableInPolyTime`, `unframedNatListsComputableInPolyTime`, and `sourceOrderRawFieldsComputableInPolyTime`. |
 | Binary arithmetic | Complete | `MachinePrimitives.binarySuccComputableInPolyTime`, `binaryPredComputableInPolyTime`, `binaryLEComputableInPolyTime`, and `binaryAddComputableInPolyTime`; the latter two use `BinaryNatPair.finEncoding`. |
 | Separate-stack binary equality kernel | Complete | `MachinePrimitives.BinaryEquality.computer` is a finite three-stack TM2 machine. `scan_run` and `whole_list` prove exact execution in `max left.length right.length + 1` steps, exhausting both input words, preserving the output suffix, and restoring initial control. `natural_run` specializes to canonical `Computability.encodeNat`; `evalsToInTime` and `natural_evalsToInTime` bound runtime by the sum of supplied bit lengths plus one. Complete encoded-certificate traversal is checked in `CertificateMembership`; serialized query loading is checked in `SerializedMembership`; full verifier integration remains pending. |
@@ -1318,3 +1319,12 @@ The source tree contains no `sorry`, `admit`, project-defined `axiom`, or
   their reports, including 12 axiom-free results. Scanning 176 project
   Lean files found only the historical `proof_wanted` comment at
   `PolytimeReduction.lean:43`.
+
+- **2026-11-30 UTC — strict counted natural lists.**
+  `BinaryNatLists.decodeCountedBody_of_length_lt` uses only `propext`.
+  `decodeCountedBody_eq_some_iff` also uses `Quot.sound`. The success,
+  rejection and strict-progress theorems for `decodeCanonicalNatListPrefix`
+  use `propext`, `Classical.choice` and `Quot.sound`. The full build passed
+  2,517 jobs. All 1,016 audit reports matched, including 12 axiom-free
+  declarations. The 177-file scan found the historical `proof_wanted`
+  comment in `PolytimeReduction.lean`.

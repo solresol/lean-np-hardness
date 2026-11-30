@@ -459,9 +459,11 @@ for those membership results.
   The `BinaryConvert` reductions supply the reverse direction.
   `BinaryNatLists.decodeCanonicalNatPrefix_eq_some_iff` now characterizes
   strict decoding of one natural frame on arbitrary bits, including the exact
-  unread suffix. For a strict list decoder, check that the count fits in the
-  remaining bit length before parsing its entries. Whole-formula validation
-  and a TM2 time bound on malformed inputs remain open.
+  unread suffix. `decodeCanonicalNatListPrefix_eq_some_iff` extends this to
+  a length-prefixed list of naturals, checking the declared count before
+  entering the body. Next, use `decodeCountedBody_eq_some_iff` with the
+  strict list reader for the outer clause count, then require an empty
+  remainder for a complete formula. A TM2 time bound remains open.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

@@ -7195,3 +7195,58 @@ avoid failed routes, and choose a materially different experiment when blocked.
   count larger than the number of remaining bits before iterating. This gives
   a raw-input boundary for clause parsing even when a short header names a
   very large count. Whole-formula recognition and TM2 runtime remain open.
+
+## 2026-11-30 UTC — strict decoding of counted natural lists
+
+- **Start and readiness.** Fetched `solresol/lean-np-hardness`. The clean
+  generated `work` branch at `d57008f626cbce7c95df8ad093539867847c3989`
+  was ten commits behind main, with none ahead. Preserved it and established
+  tracking main at `9f5383c11e946ca7023d0c29ac09ffa2b0873bf5`. There was
+  one worktree and no other local research build. Shared run memory was
+  absent, so the fetched journal supplied the previous result and next target.
+  Verified the published START/runner hashes and sourced runtime env.sh.
+  Toolchain, manifest and Lake options matched both commits. Installed the
+  nine pinned dependencies in this target's own .lake, verified their origins,
+  HEADs and clean tracked sources, restored 2,325 cached files and checked
+  all nine direct mathlib imports. The published guard enforced two Lean
+  threads, 2 GiB disk reserve, 12 GiB process-group RSS and 30 minutes per
+  command under Lean 4.35.0.
+- **Result.** `CanonicalNatList.lean` adds a reusable counted body reader.
+  For a positive count it probes the bit at index `count - 1` before
+  decoding any entries. A zero count accepts immediately. For a reader
+  that recognizes exactly its nonempty canonical encodings,
+  `decodeCountedBody_eq_some_iff` identifies the entry count, the whole
+  consumed word and the suffix. A reverse accumulator preserves order and
+  repetitions. `decodeCanonicalNatListPrefix_eq_some_iff` composes this with
+  the strict header and natural frame reader. Its rejection and progress
+  theorems cover arbitrary bits, including empty lists. Updated the root
+  module, Audit, README, roadmap and theorem status.
+- **Comparison and experiments.** The Coq sibling's `SourceAdapter.v` counts
+  occurrences in typed clauses. At its pinned complexity-library revision
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, `TM/Code/DecodeList.v`
+  lifts prefix injectivity from elements to tagged lists. The Lean proof
+  handles the project's binary length header and its exact suffix.
+  The general loop's soundness proof needs `include spec` so Lean retains
+  the element reader's contract. Rewriting the count test before simplifying
+  avoids normalizing the size bound away from its hypothesis. The first
+  implementation scanned the full suffix for its length. An indexed probe
+  checks the same condition without that scan, as proved by `countFits_iff`.
+- **Verification.** Final targeted build passed 1,269 jobs with no warning
+  in the new module. Full `lake build` passed 2,517 jobs. All 1,016 axiom
+  queries matched their reports, including 12 axiom-free results. The five new
+  reports use only standard axioms, as detailed in theorem status. Scanned
+  all 177 project Lean/config files. The only match was the historical
+  `proof_wanted` comment at `PolytimeReduction.lean:43`. Fourteen executable
+  guards passed. All 8,191 bitstreams through length 12 agreed with permissive
+  decoding followed by exact re-encoding. Other cases exercised an oversized
+  count of 2^128, malformed headers and entries, truncated frames, repeated
+  values, 4,096 zero frames and a 4,096-bit suffix after an empty list.
+  Final pin/source checks passed. Evidence is in `/tmp/np1130-final-full.log`,
+  `/tmp/np1130-examples.lean` and `/tmp/np1130-verified.json`.
+- **Ending state and next target.** The verified increment is ready for an
+  ordinary commit and push on tracking main. Shared run memory records the
+  resulting hash and live comparison. Next instantiate the counted body
+  theorem with the strict list reader and `encodeNatList` for the outer
+  clause count. Every list encoding has a nonempty count header. Require an
+  empty suffix at the whole-formula boundary, then show the parity conversion
+  on packed literals re-encodes every natural. The TM2 time bound remains open.

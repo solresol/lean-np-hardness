@@ -104,6 +104,7 @@ import LeanNPHardness.SemanticReduction
 import LeanNPHardness.VerifierTransport
 import LeanNPHardness.BinaryNatLists
 import LeanNPHardness.CanonicalNatFrame
+import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.RawNatEncoding
 import LeanNPHardness.MachineRun
 import LeanNPHardness.FramingMachine

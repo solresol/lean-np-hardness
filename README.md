@@ -924,6 +924,9 @@ The initial checked layer contains:
   frame. It accepts zero’s empty payload and positive payloads ending in
   `true`, returning the value and the exact unread suffix. A missing separator,
   truncated payload, or nonempty payload ending in `false` gives `none`.
+  `decodeCanonicalNatListPrefix` applies the same check to the count and
+  every list entry. It rejects counts larger than the remaining bit length
+  before reading entries, and returns repeats in order with the exact suffix.
   `CNF.encodedSAT`, `encodedExactKSAT`, and `encodedExactThreeSAT` bundle the
   semantic languages with this finite encoding; and
 - finite assignment certificates in `CNFCertificate.lean`, listing the true
