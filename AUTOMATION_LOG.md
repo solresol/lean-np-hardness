@@ -7250,3 +7250,56 @@ avoid failed routes, and choose a materially different experiment when blocked.
   clause count. Every list encoding has a nonempty count header. Require an
   empty suffix at the whole-formula boundary, then show the parity conversion
   on packed literals re-encodes every natural. The TM2 time bound remains open.
+
+## 2026-12-01 UTC (2 December Sydney) — exact recognition of binary CNF words
+
+- **Start.** The clean generated `work` branch and fetched `origin/main`
+  both pointed to `d506eda638e616b664011577bfd3756c354fd5b1` in
+  `solresol/lean-np-hardness`. Preserved `work` and created tracking
+  `main` at that commit. The checkout had one worktree, no local research
+  build and no previous run memory. The fetched journal supplied the
+  counted-clause result and the next experiment.
+- **Readiness.** Verified the deployed START and guard, sourced runtime
+  env.sh, matched the toolchain, manifest and Lake options to both refs,
+  and checked the nine pinned dependencies in the target's fresh .lake.
+  All nine origins, exact HEADs and tracked sources matched. The shared
+  archive cache supplied all 2,325 files for the nine direct mathlib imports.
+  The import smoke test passed with Lean 4.35.0 (`eb6cafb7290e`) and Lake
+  5.0.0-src+eb6cafb. Builds used the published two-thread, 2 GiB reserve,
+  12 GiB process-group RSS and 30-minute command limits.
+- **Result.** `CanonicalNatList.lean` factors the canonical count header
+  and body into `decodeCountedPrefix_eq_some_iff`. The existing natural
+  list interface and the new `decodeCanonicalListsPrefix_eq_some_iff`
+  specialize that result at the two nesting depths. In `CanonicalCNF.lean`,
+  `Literal.toNat_ofNat` and `Formula.toNatLists_ofNatLists` reconstruct all
+  packed naturals. `Formula.decodeCanonical_eq_some_iff` requires an empty
+  suffix and identifies the input with the exact encoding of the returned
+  formula. `decodeCanonical_eq_none_iff` characterizes rejection on all bit
+  strings. Updated the root imports, audit, README, roadmap and theorem status.
+- **Comparison and proof experiment.** The Coq sibling's `SourceAdapter.v`
+  preserves literal occurrences in nested typed lists. At the complexity
+  library pin `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, `NP/SAT/SAT.v`
+  represents polarity separately from the variable. `TM/Code/DecodeList.v`
+  lifts prefix injectivity through a list encoding. The Lean proof uses
+  the project's binary counts and the even/odd representation. An initial
+  polymorphic count reader used monadic bind, which forced its arbitrary
+  entry type into the natural header's universe. Matching on the header
+  directly keeps the reader universe-polymorphic.
+- **Verification.** Targeted build passed 1,297 jobs without a warning in
+  either changed proof module. Full `lake build` passed 2,518 jobs. All 1,022
+  axiom reports matched their queries. Twelve were axiom-free, and the rest
+  used only `propext`, `Classical.choice` or `Quot.sound`. The scan of 178
+  project Lean/config files found only the existing `proof_wanted` comment at
+  `PolytimeReduction.lean:43`. Twelve executable guards passed. All 131,071
+  bitstrings of length at most 16 agreed with permissive decoding filtered by
+  exact re-encoding. Additional cases exercised malformed outer, inner and
+  literal frames, trailing and truncated words, outer and inner counts of
+  2^128, empty clauses and repeated sparse literals. The full log, examples
+  and audit report are in `/tmp/np1202-{full.log,examples.lean,verified.json}`.
+- **Ending state and next target.** The verified increment is on tracking
+  main, with the generated branch retained at the start. The shared run
+  memory records the resulting commit and live remote comparison. For the
+  next TM2 target, inspect `FrameExtraction.program`: an exhausted input
+  can halt in the same control state as success, and `whole_frame` assumes a
+  complete frame. Give a one-frame recognizer explicit accept/reject exits,
+  check the final payload bit, and bound the run on malformed inputs too.

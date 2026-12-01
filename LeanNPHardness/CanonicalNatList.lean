@@ -92,25 +92,43 @@ theorem decodeCountedBody_eq_some_iff (positive : ∀ x, 0 < (encode x).length)
 
 end
 
-/-- Read a canonical length header and exactly that many canonical natural frames. -/
-def decodeCanonicalNatListPrefix (input : List Bool) : Option (List ℕ × List Bool) := do
-  let (count, body) ← decodeCanonicalNatPrefix input
-  decodeCountedBody decodeCanonicalNatPrefix count body
+/-- Read a canonical length header, then that many entries with the supplied reader. -/
+def decodeCountedPrefix (read : List Bool → Option (α × List Bool))
+    (input : List Bool) : Option (List α × List Bool) :=
+  match decodeCanonicalNatPrefix input with
+  | some (count, body) => decodeCountedBody read count body
+  | none => none
 
-theorem decodeCanonicalNatListPrefix_eq_some_iff {input rest : List Bool} {xs : List ℕ} :
-    decodeCanonicalNatListPrefix input = some (xs, rest) ↔ input = encodeNatList xs ++ rest := by
-  have bodySpec := @decodeCountedBody_eq_some_iff ℕ decodeCanonicalNatPrefix encodeNat
-    (fun {_ _ _} => decodeCanonicalNatPrefix_eq_some_iff)
-    (fun n => by simpa using natWireSize_pos n)
+/-- A counted prefix consists of a canonical count and the entries in source order. -/
+theorem decodeCountedPrefix_eq_some_iff {read : List Bool → Option (α × List Bool)}
+    {encodeEntry : α → List Bool}
+    (spec : ∀ {input x rest}, read input = some (x, rest) ↔ input = encodeEntry x ++ rest)
+    (positive : ∀ x, 0 < (encodeEntry x).length)
+    {input rest : List Bool} {xs : List α} :
+    decodeCountedPrefix read input = some (xs, rest) ↔
+      input = (encodeNat xs.length ++ xs.flatMap encodeEntry) ++ rest := by
+  have bodySpec := @decodeCountedBody_eq_some_iff α read encodeEntry spec positive
   constructor
   · intro h
-    obtain ⟨⟨count, body⟩, header, entries⟩ := Option.bind_eq_some_iff.mp h
-    obtain ⟨rfl, rfl⟩ := bodySpec.mp entries
-    simpa [encodeNatList, List.append_assoc] using decodeCanonicalNatPrefix_eq_some_iff.mp header
+    unfold decodeCountedPrefix at h
+    split at h
+    next count body header =>
+      obtain ⟨rfl, rfl⟩ := bodySpec.mp h
+      simpa only [List.append_assoc] using decodeCanonicalNatPrefix_eq_some_iff.mp header
+    next => contradiction
   · rintro rfl
-    unfold decodeCanonicalNatListPrefix encodeNatList
+    unfold decodeCountedPrefix
     rw [List.append_assoc]
     simp [decodeCanonicalNatPrefix_eq_some_iff.mpr rfl, bodySpec.mpr ⟨rfl, rfl⟩]
+
+/-- Read a canonical length header and exactly that many canonical natural frames. -/
+def decodeCanonicalNatListPrefix (input : List Bool) : Option (List ℕ × List Bool) :=
+  decodeCountedPrefix decodeCanonicalNatPrefix input
+
+theorem decodeCanonicalNatListPrefix_eq_some_iff {input rest : List Bool} {xs : List ℕ} :
+    decodeCanonicalNatListPrefix input = some (xs, rest) ↔ input = encodeNatList xs ++ rest :=
+  decodeCountedPrefix_eq_some_iff (fun {_ _ _} => decodeCanonicalNatPrefix_eq_some_iff)
+    (fun n => by simpa using natWireSize_pos n)
 
 theorem decodeCanonicalNatListPrefix_eq_none_iff {input : List Bool} :
     decodeCanonicalNatListPrefix input = none ↔ ∀ xs rest, input ≠ encodeNatList xs ++ rest := by

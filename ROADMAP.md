@@ -461,9 +461,12 @@ for those membership results.
   strict decoding of one natural frame on arbitrary bits, including the exact
   unread suffix. `decodeCanonicalNatListPrefix_eq_some_iff` extends this to
   a length-prefixed list of naturals, checking the declared count before
-  entering the body. Next, use `decodeCountedBody_eq_some_iff` with the
-  strict list reader for the outer clause count, then require an empty
-  remainder for a complete formula. A TM2 time bound remains open.
+  entering the body. `decodeCanonicalListsPrefix_eq_some_iff` applies the
+  same count check to a nested list of clauses. At the whole-formula boundary,
+  `CNF.Formula.decodeCanonical_eq_some_iff` characterizes exactly the binary
+  words emitted by the CNF encoder. The TM2 runtime on arbitrary input bits
+  remains open. Start with a one-frame machine that explicitly distinguishes
+  rejection from a valid empty payload and prove a bound in input bits.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational
