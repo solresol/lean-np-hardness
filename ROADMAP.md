@@ -464,9 +464,12 @@ for those membership results.
   entering the body. `decodeCanonicalListsPrefix_eq_some_iff` applies the
   same count check to a nested list of clauses. At the whole-formula boundary,
   `CNF.Formula.decodeCanonical_eq_some_iff` characterizes exactly the binary
-  words emitted by the CNF encoder. The TM2 runtime on arbitrary input bits
-  remains open. Start with a one-frame machine that explicitly distinguishes
-  rejection from a valid empty payload and prove a bound in input bits.
+  words emitted by the CNF encoder. `CanonicalNatFrame.raw_exits` gives a
+  finite TM2 verdict for one frame on arbitrary input. It checks the final
+  payload bit, distinguishes zero from truncation and clears its mark stack
+  in at most `2N + 2` steps for `N` input bits. For counted lists, the next
+  step is to retain the validated count payload and reject counts exceeding
+  the remaining input length within a polynomial bound in raw bits.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

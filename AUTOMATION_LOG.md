@@ -7303,3 +7303,68 @@ avoid failed routes, and choose a materially different experiment when blocked.
   can halt in the same control state as success, and `whole_frame` assumes a
   complete frame. Give a one-frame recognizer explicit accept/reject exits,
   check the final payload bit, and bound the run on malformed inputs too.
+
+## 2026-12-02 UTC — linear-time TM2 recognition of one raw natural frame
+
+- **Start and readiness.** The sole checkout of `solresol/lean-np-hardness`
+  was clean on generated `work` at `d57008f626cbce7c95df8ad093539867847c3989`.
+  It was twelve commits behind fetched `main` with none ahead. Preserved
+  `work` and established tracking `main` at
+  `c6e3099747218fc3649ea6e2cecaa8dd4b555da4`. No competing local research
+  build was present. The snapshot had no run memory, so this journal supplied
+  continuity. Verified the published START and runner, sourced runtime
+  env.sh, and matched the toolchain, manifest and Lake options to both refs.
+  Installed nine exact pinned Git revisions in the target's own .lake.
+  Verified origins and tracked sources. The cache restored 2,325 local
+  archives and the nine-import smoke test passed under Lean 4.35.0
+  (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. The published runner used two
+  Lean threads, 2 GiB disk reserve, 12 GiB process-group RSS and 30 minutes
+  per command.
+- **Checked result.** `CanonicalNatFrameMachine.lean` adds a three-stack
+  finite TM2 routine. `CanonicalNatFrame.raw_exits` identifies its Boolean
+  verdict with strict prefix decoding on every raw input. It consumes a
+  complete frame and leaves its exact suffix, including when the final
+  payload bit is invalid. An incomplete frame leaves empty input. Both exits
+  clear all marks and preserve the caller's output below the verdict.
+  For `h` leading ones, the cost is exactly `2h + 2` transitions, even on
+  truncated input. `steps_le` bounds this by `2N + 2` in original raw bits.
+  `frame_exits` and `natural_exits` specialize the result to complete frames
+  and canonical naturals. Added root and Audit imports and updated README,
+  ROADMAP and THEOREM_STATUS.
+- **Comparison and proof experiments.** The Coq sibling's SourceAdapter
+  works on typed naturals and CompilerComplexity separates its size and
+  time results. In the separate read-only checkout of its complexity library
+  at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, `TM/Code/Decode.v`'s
+  `ContainsEncoding.Rel` distinguishes a matching prefix and suffix from the
+  absence of any matching prefix. The Lean machine uses the project's own
+  binary frame and counted TM2 transitions. On EOF the payload loop records
+  false and spends the remaining marks in the same loop. This yields one
+  cost formula for valid words, missing separators and short payloads.
+  In the first proof attempt unrestricted simplification obscured
+  `List.getLastD_cons`, and a second unconstrained iterate rewrite split
+  the payload duration. Excluding `List.getLastD_eq_getLast?` and instantiating
+  `Function.iterate_add_apply step 1 n` isolate the last-bit and header
+  steps. Definitional reduction handles the empty-input case.
+- **Verification.** Final targeted build passed 1,270 jobs with no warning in
+  the new module. Full `lake build` passed 2,519 jobs. All 1,026 axiom
+  reports matched the queries. Twelve were axiom-free. The three execution
+  theorems use `propext`, `Classical.choice` and `Quot.sound`; the numeric
+  bound uses `propext` and `Quot.sound`. The 179-file unfinished-proof scan
+  found only the existing explanatory comment at `PolytimeReduction.lean:43`.
+  Ten executable guards passed. Nine cover concrete runs including empty
+  input, zero, invalid final bits with trailing data, an unterminated
+  100-bit header and a truncated 64-bit payload. The tenth ran the actual
+  machine on all 8,191 bitstrings through length 12, comparing its verdict
+  with permissive decoding and exact re-encoding, and checking elapsed
+  steps, remaining input, an empty counter and a preserved output suffix.
+  Pins and tracked dependency sources passed again. Evidence is in
+  `/tmp/np1202-full.log`, `/tmp/np1202-verification.json` and
+  `/tmp/np1202-checks.lean`.
+- **Ending state and next experiment.** The verified increment is on tracking
+  main for an ordinary commit and push. The live branch still matched the
+  starting commit just before committing. Shared run memory records the
+  resulting hash and remote comparison after push. For counted-list
+  recognition, retain a validated header's payload on a separate stack and
+  implement the bound from `decodeCountedBody_of_length_lt` before expanding
+  or looping over the count. That bound matters on a short word whose binary
+  header represents an exponentially larger natural.

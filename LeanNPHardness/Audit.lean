@@ -19,6 +19,7 @@ import LeanNPHardness.UnaryDivisibilityMachine
 import LeanNPHardness.PrimeSelectionMachine
 import LeanNPHardness.BinaryNatLists
 import LeanNPHardness.CanonicalNatFrame
+import LeanNPHardness.CanonicalNatFrameMachine
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
@@ -472,6 +473,11 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_eq_none_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_rest_length_lt
+
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.frame_exits
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.natural_exits
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.raw_exits
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.steps_le
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_of_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff

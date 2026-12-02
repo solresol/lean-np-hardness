@@ -924,6 +924,10 @@ The initial checked layer contains:
   frame. It accepts zero’s empty payload and positive payloads ending in
   `true`, returning the value and the exact unread suffix. A missing separator,
   truncated payload, or nonempty payload ending in `false` gives `none`.
+  `MachinePrimitives.CanonicalNatFrame.raw_exits` proves the finite TM2
+  routine pushes the same Boolean verdict on every bitstream. After a complete
+  frame it leaves the suffix untouched. It clears its count stack on every
+  exit and takes exactly `2h + 2` steps for `h` leading one bits.
   `decodeCanonicalNatListPrefix` applies the same check to the count and
   every list entry. It rejects counts larger than the remaining bit length
   before reading entries, and returns repeats in order with the exact suffix.
