@@ -20,6 +20,7 @@ import LeanNPHardness.PrimeSelectionMachine
 import LeanNPHardness.BinaryNatLists
 import LeanNPHardness.CanonicalNatFrame
 import LeanNPHardness.CanonicalNatFrameMachine
+import LeanNPHardness.CanonicalCountHeaderMachine
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
@@ -474,10 +475,17 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_eq_none_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatPrefix_rest_length_lt
 
+#print axioms LeanNPHardness.BinaryNatLists.split_frame_header
+#print axioms LeanNPHardness.BinaryNatLists.readUnary_unterminated
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.frame_exits
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.natural_exits
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.raw_exits
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalNatFrame.steps_le
+#print axioms LeanNPHardness.MachinePrimitives.CountHeader.readBits_prefix_exits
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalCountHeader.frame_exits
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalCountHeader.natural_exits
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalCountHeader.raw_exits
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalCountHeader.steps_le
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_of_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff

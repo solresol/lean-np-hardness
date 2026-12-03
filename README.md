@@ -928,6 +928,10 @@ The initial checked layer contains:
   routine pushes the same Boolean verdict on every bitstream. After a complete
   frame it leaves the suffix untouched. It clears its count stack on every
   exit and takes exactly `2h + 2` steps for `h` leading one bits.
+  `CanonicalCountHeader.raw_exits` loads a validated binary count onto a
+  separate stack with its most significant bit on top. It leaves the unread
+  suffix in place and takes `2h + 4` steps on success. Rejection clears the
+  tentative count in a total of `3h + 5` steps.
   `decodeCanonicalNatListPrefix` applies the same check to the count and
   every list entry. It rejects counts larger than the remaining bit length
   before reading entries, and returns repeats in order with the exact suffix.

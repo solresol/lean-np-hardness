@@ -7368,3 +7368,69 @@ avoid failed routes, and choose a materially different experiment when blocked.
   implement the bound from `decodeCountedBody_of_length_lt` before expanding
   or looping over the count. That bound matters on a short word whose binary
   header represents an exponentially larger natural.
+
+## 2026-12-03 UTC (4 December Sydney) — retain a validated binary count header
+
+- **Start.** Fetched `solresol/lean-np-hardness` at
+  `978832f4e17801b1df52d70c3ecb8100b37ff22a`. Generated `work` was
+  clean at `d57008f`, thirteen commits behind with none ahead. Preserved it
+  and established tracking `main` at the live commit. There was one local
+  worktree and no competing build. The other live branch's last change
+  was an October README edit. The published snapshot had no run memory.
+  Created it and used the fetched journal for continuity.
+- **Readiness.** Verified the deployed START and runner, sourced runtime
+  env.sh and checked the target's toolchain, manifest and Lake options
+  against the starting commit. All nine dependency URLs and revisions
+  matched the shared archive receipt. The public mathlib Git URL with
+  the `.git` suffix requested credentials. Fetching the same pinned object
+  from the suffixless GitHub URL succeeded. Each package has the manifest
+  origin, exact HEAD and clean tracked sources in this checkout's own
+  .lake. Reused 2,325 cached files and checked all nine direct mathlib
+  imports with Lean 4.35.0 (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb.
+  Builds used two Lean threads, a 2 GiB disk reserve, a 12 GiB process-group
+  RSS limit and 30 minutes per command.
+- **Result.** `CountHeader.readBits_prefix_exits` generalizes the existing
+  loader to missing separators and short payloads. It identifies the high
+  zero padding on truncation and recovers the previous complete-frame
+  contract. `CanonicalCountHeaderMachine.lean` uses that same loader and
+  records whether the initial input was empty. A final top-bit test retains
+  the valid count in most-significant-first order or clears all tentative
+  digits. `raw_exits` proves agreement with strict decoding on every raw
+  word, the exact unread suffix of complete frames, and preservation of
+  output below the verdict. For `h` leading ones, acceptance takes exactly
+  `2h + 4` steps and rejection takes `3h + 5`. `steps_le` bounds both
+  by `3N + 5` for `N` raw bits. `frame_exits` and `natural_exits` give
+  the component contracts. Moved two shared header lemmas to
+  `CanonicalNatFrame.lean` for both machines. Updated root imports, Audit,
+  README, roadmap and theorem status.
+- **Comparison and proof experiments.** The Coq sibling's
+  `CompilerComplexity.v` bounds typed clause and formula lengths by their
+  encoded sizes. At its exact complexity-library pin
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, `TM/Code/Decode.v`
+  relates a successful parse to the consumed prefix and the remaining tape.
+  Consulted a separate read-only checkout. Lean checks its own framing and
+  transition counts. Repeated rewriting of a positive padding length as its
+  predecessor plus one recursed inside the new subtraction. A single rewrite
+  proves that the tentative top bit is false. Simplifying the complete-frame
+  equality handles the dependent Boolean decision in the time expression.
+- **Verification.** The targeted build passed 1,455 jobs with no warnings in
+  the changed modules. Full `lake build` passed 2,520 jobs. All 1,033 audit
+  queries matched their reports, including 12 axiom-free declarations. All
+  seven added reports use only the standard axioms recorded in theorem status.
+  Scanned 180 project Lean/config files. The sole match was the existing
+  explanatory `proof_wanted` comment at `PolytimeReduction.lean:43`. Nine
+  executable guards passed. One checked the concrete machine on all 8,191
+  bitstrings of length at most 12 against re-encoding of the permissively
+  read payload. It also checked the exact halt step, both work stacks, unread
+  input and output suffix. Other cases covered an unterminated header,
+  truncation, a complete invalid payload above a suffix, a 257-bit count
+  payload, and zero above 4,096 unread bits. Pins and dependency checks
+  passed again. Evidence is in `/tmp/np1204-full.log`,
+  `/tmp/np1204-examples.lean` and `/tmp/np1204-verified.json`.
+- **Ending state and next target.** The verified increment is ready for an
+  ordinary commit and push on tracking main. Shared run memory records
+  the resulting commit and live comparison. Next implement the size test
+  before unary expansion. One route is to copy a mark per remaining body
+  bit, convert that bounded length to binary, and compare it with the
+  retained count while preserving the unread body. Charge the copies,
+  digit orientation and cleanup even when the count exceeds the body length.

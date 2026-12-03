@@ -51,20 +51,21 @@ private theorem prefix_true (state : Option Bool) (input count work output : Lis
   simp [step, flip, readBits, cfg, TM2.step, TM2.stepAux, FrameMove.contents, Function.update]
   funext k; cases k <;> rfl
 
-private theorem prefix_run (n : Nat) (input count work output : List Bool)
+private theorem prefix_run (n : Nat) (tail : Option (List Bool)) (count work output : List Bool)
     (state : Option Bool) :
-    step^[n + 1]
-      (some (cfg (some false) state
-        (List.replicate n true ++ false :: input) count work output)) =
-      some (cfg (some true) (some false) input
+    step^[n + 1] (some (cfg (some false) state
+        (List.replicate n true ++ (tail.map (false :: ·)).getD []) count work output)) =
+      some (cfg (some true) (tail.map fun _ => false) (tail.getD [])
         (List.replicate n true ++ count) work output) := by
   induction n generalizing count state with
-  | zero => simpa using prefix_false state input count work output
+  | zero =>
+    cases tail with
+    | none =>
+      simp [step, flip, readBits, cfg, TM2.step, TM2.stepAux, FrameMove.contents, Function.update]
+    | some input => simpa using prefix_false state input count work output
   | succ n ih =>
-      rw [List.replicate_succ, List.cons_append, Function.iterate_succ_apply,
-        prefix_true, ih]
-      rw [← List.replicate_succ, List.replicate_succ',
-        List.append_assoc, List.singleton_append]
+    rw [List.replicate_succ, List.cons_append, Function.iterate_succ_apply, prefix_true, ih]
+    rw [← List.replicate_succ, List.replicate_succ', List.append_assoc, List.singleton_append]
 
 private theorem copy_nil (state : Option Bool) (input work output : List Bool) :
     step (some (cfg (some true) state input [] work output)) =
@@ -78,17 +79,40 @@ private theorem copy_cons (a : Bool) (state : Option Bool)
   simp [step, flip, readBits, cfg, TM2.step, TM2.stepAux, FrameMove.contents, Function.update]
   funext k; cases k <;> rfl
 
-private theorem copy_run (bits input work output : List Bool) (state : Option Bool) :
-    step^[bits.length + 1]
-      (some (cfg (some true) state (bits ++ input)
-        (List.replicate bits.length true) work output)) =
-      some (cfg none none input [] (bits.reverse ++ work) output) := by
-  induction bits generalizing work state with
-  | nil => simpa using copy_nil state input work output
-  | cons a bits ih =>
-      rw [List.length_cons, List.replicate_succ, List.cons_append,
-        Function.iterate_succ_apply, copy_cons, ih]
+private theorem copy_run (n : Nat) (input work output : List Bool) (state : Option Bool) :
+    step^[n + 1] (some (cfg (some true) state input (List.replicate n true) work output)) =
+      some (cfg none none (input.drop n) []
+        (List.replicate (n - input.length) false ++ (input.take n).reverse ++ work) output) := by
+  induction n generalizing input work state with
+  | zero => simpa using copy_nil state input work output
+  | succ n ih =>
+    rw [List.replicate_succ, Function.iterate_succ_apply]
+    cases input with
+    | nil =>
+      have eof : step (some (cfg (some true) state [] (true :: List.replicate n true) work output)) =
+          some (cfg (some true) none [] (List.replicate n true) (false :: work) output) := by
+        simp [step, flip, readBits, cfg, TM2.step, TM2.stepAux, FrameMove.contents, Function.update]
+        funext k; cases k <;> rfl
+      rw [eof, ih]
+      simp [List.replicate_succ' (a := false), List.append_assoc]
+    | cons b input =>
+      rw [copy_cons, ih]
       simp [List.reverse_cons, List.append_assoc]
+
+/-- The loader pads a short payload with high zero bits and exhausts the input.
+This also covers a missing separator, represented by `tail = none`. -/
+theorem readBits_prefix_exits (n : Nat) (tail : Option (List Bool)) (work output : List Bool) :
+    let body := tail.getD []
+    readBits.Exits
+      (FrameMove.contents (List.replicate n true ++ (tail.map (false :: ·)).getD []) [] work output)
+      (2 * n + 2) (FrameMove.contents (body.drop n) []
+        (List.replicate (n - body.length) false ++ (body.take n).reverse ++ work) output) := by
+  dsimp only
+  refine ⟨none, ?_⟩
+  change step^[_] (some (cfg (some false) none _ [] work output)) = _
+  rw [show 2 * n + 2 = (n + 1) + (n + 1) by omega, Function.iterate_add_apply,
+    prefix_run, List.append_nil, copy_run]
+  rfl
 
 /-- Load the payload most-significant bit first, retaining all following input. -/
 theorem readBits_exits (bits input work output : List Bool) :
@@ -96,16 +120,8 @@ theorem readBits_exits (bits input work output : List Bool) :
       (FrameMove.contents (BinaryNatLists.frame bits ++ input) [] work output)
       (2 * bits.length + 2)
       (FrameMove.contents input [] (bits.reverse ++ work) output) := by
-  refine ⟨none, ?_⟩
-  change step^[_] (some (cfg (some false) none _ [] work output)) = _
-  rw [show 2 * bits.length + 2 = (bits.length + 1) + (bits.length + 1) by omega,
-    Function.iterate_add_apply]
-  have hp := prefix_run bits.length (bits ++ input) [] work output none
-  simp only [List.append_nil] at hp
-  rw [show BinaryNatLists.frame bits ++ input =
-      List.replicate bits.length true ++ false :: (bits ++ input) by
-        simp [BinaryNatLists.frame, List.append_assoc], hp, copy_run]
-  rfl
+  simpa [BinaryNatLists.frame, List.append_assoc] using
+    readBits_prefix_exits bits.length (some (bits ++ input)) work output
 
 abbrev Stack := CountedLiteralBody.Stack
 abbrev Alphabet := CountedLiteralBody.Alphabet

@@ -124,22 +124,6 @@ private theorem payload_run (count : ℕ) (input output : List Bool) (last : Boo
         obtain ⟨bits, rest⟩ := p
         simp [readBits, h, remainder, verdict, -List.getLastD_eq_getLast?, List.getLastD_cons]
 
-/-- Every raw input consists of leading marks followed by a separator and its
-body, or ends while still in the header. -/
-private theorem split_header (input : List Bool) :
-    ∃ (n : ℕ) (tail : Option (List Bool)),
-      input = List.replicate n true ++ (tail.map (false :: ·)).getD [] ∧
-      (input.takeWhile id).length = n := by
-  induction input with
-  | nil => exact ⟨0, none, rfl, rfl⟩
-  | cons bit input ih =>
-    cases bit with
-    | false => exact ⟨0, some input, rfl, rfl⟩
-    | true =>
-      obtain ⟨n, tail, h, hn⟩ := ih
-      exact ⟨n + 1, tail, by rw [List.replicate_succ, List.cons_append, h],
-        by simp [hn]⟩
-
 private theorem run (n : ℕ) (tail : Option (List Bool)) (output : List Bool) :
     let input := List.replicate n true ++ (tail.map (false :: ·)).getD []
     let parsed := readBits n (tail.getD [])
@@ -169,12 +153,6 @@ theorem natural_exits (n : ℕ) (rest output : List Bool) :
   simpa only [BinaryNatLists.encodeNat, frame_length, natWireSize, valid] using
     frame_exits (Computability.encodeNat n) rest output
 
-private theorem readUnary_unterminated (n : ℕ) :
-    readUnary (List.replicate n true) = none := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [List.replicate_succ, readUnary, ih]
-
 /-- On every raw bitstream the verdict agrees with the strict prefix decoder.
 A complete frame leaves its exact suffix even if its last bit is invalid.
 An incomplete frame exhausts the input. The exact cost includes count cleanup
@@ -183,7 +161,7 @@ theorem raw_exits (input output : List Bool) :
     routine.Exits (contents input [] output) (2 * (input.takeWhile id).length + 2)
       (contents ((readFrame input).map Prod.snd |>.getD []) []
         ((decodeCanonicalNatPrefix input).isSome :: output)) := by
-  obtain ⟨n, tail, split, marks⟩ := split_header input
+  obtain ⟨n, tail, split, marks⟩ := split_frame_header input
   rw [marks, split]
   have hr := run n tail output
   cases tail with

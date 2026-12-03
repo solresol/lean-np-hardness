@@ -13,6 +13,28 @@ namespace LeanNPHardness.BinaryNatLists
 
 open Computability
 
+/-- Every raw input consists of leading marks followed by a separator and its
+body, or ends while still in the header. -/
+theorem split_frame_header (input : List Bool) :
+    ∃ (n : ℕ) (tail : Option (List Bool)),
+      input = List.replicate n true ++ (tail.map (false :: ·)).getD [] ∧
+      (input.takeWhile id).length = n := by
+  induction input with
+  | nil => exact ⟨0, none, rfl, rfl⟩
+  | cons bit input ih =>
+    cases bit with
+    | false => exact ⟨0, some input, rfl, rfl⟩
+    | true =>
+      obtain ⟨n, tail, h, hn⟩ := ih
+      exact ⟨n + 1, tail, by rw [List.replicate_succ, List.cons_append, h],
+        by simp [hn]⟩
+
+theorem readUnary_unterminated (n : ℕ) :
+    readUnary (List.replicate n true) = none := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [List.replicate_succ, readUnary, ih]
+
 /-- Read one complete frame, with no restriction on its payload. -/
 def readFrame (input : List Bool) : Option (List Bool × List Bool) := do
   let (count, payload) ← readUnary input
