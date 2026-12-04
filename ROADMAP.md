@@ -470,8 +470,12 @@ for those membership results.
   in at most `2N + 2` steps for `N` input bits.
   `CanonicalCountHeader.raw_exits` also retains valid count digits most
   significant first and clears rejected digits in at most `3N + 5` steps.
-  The next TM2 step is to compare this count with the remaining body length
-  before expanding it to unary marks or entering the counted loop.
+  `CountFits.raw_exits` now also checks that the count is at most the
+  remaining body length. A binary countdown takes one saturated predecessor
+  per body bit, restores the entire body and retains the original digits
+  only on success. Its bound is `N * (6N + 22) + 16` in complete raw input
+  bits. Next convert the accepted digits to a bounded loop counter and
+  check exactly that many entry frames with `CanonicalNatFrame.raw_exits`.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

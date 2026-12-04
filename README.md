@@ -932,9 +932,13 @@ The initial checked layer contains:
   separate stack with its most significant bit on top. It leaves the unread
   suffix in place and takes `2h + 4` steps on success. Rejection clears the
   tentative count in a total of `3h + 5` steps.
-  `decodeCanonicalNatListPrefix` applies the same check to the count and
-  every list entry. It rejects counts larger than the remaining bit length
-  before reading entries, and returns repeats in order with the exact suffix.
+  `CountFits.raw_exits` checks whether this count fits in the unread body
+  before any entry loop. It decrements a binary copy once per body bit,
+  restores the body in order and erases oversized counts. The full guard
+  takes at most `N * (6N + 22) + 16` TM2 steps for an `N`-bit raw word.
+  The pure `decodeCanonicalNatListPrefix` checks the count against the body
+  length, then requires a canonical natural frame for each entry. It returns
+  repeats in order with the exact suffix.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

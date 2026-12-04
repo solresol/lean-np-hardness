@@ -21,6 +21,7 @@ import LeanNPHardness.BinaryNatLists
 import LeanNPHardness.CanonicalNatFrame
 import LeanNPHardness.CanonicalNatFrameMachine
 import LeanNPHardness.CanonicalCountHeaderMachine
+import LeanNPHardness.CountFitsMachine
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
@@ -486,6 +487,10 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalCountHeader.natural_exits
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalCountHeader.raw_exits
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalCountHeader.steps_le
+#print axioms LeanNPHardness.BinaryNatLists.decodeBoundedCountPrefix_eq_some_iff
+#print axioms LeanNPHardness.MachinePrimitives.CountFits.checkBody_exits
+#print axioms LeanNPHardness.MachinePrimitives.CountFits.steps_le
+#print axioms LeanNPHardness.MachinePrimitives.CountFits.raw_exits
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_of_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff

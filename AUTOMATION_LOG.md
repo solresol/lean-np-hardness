@@ -7434,3 +7434,55 @@ avoid failed routes, and choose a materially different experiment when blocked.
   bit, convert that bounded length to binary, and compare it with the
   retained count while preserving the unread body. Charge the copies,
   digit orientation and cleanup even when the count exceeds the body length.
+
+## 2026-12-04 UTC (5 December Sydney) — bound the binary count by the unread body
+
+- **Start and readiness.** The clean generated `work` branch and live
+  `solresol/lean-np-hardness` main both pointed to
+  `ab51b194a4a5f5f1da1eab687a5092600f7a3c49`. Preserved `work` and
+  established tracking `main` there. The sole worktree had no competing
+  research build. The other live branch ends at an October README edit.
+  Created the absent run memory and read the fetched journal. Verified the
+  saved START deployment and unchanged toolchain, manifest and Lake options.
+  Installed the nine exact manifest revisions in this checkout’s fresh
+  `.lake`, verified their origins and clean tracked sources, restored 2,325
+  local mathlib archives and checked all nine direct mathlib imports.
+  Guarded commands used Lean 4.35.0 at `eb6cafb7290e`, two threads, a 2 GiB
+  disk reserve, a 12 GiB process-group RSS limit and 30 minutes per command.
+- **Result.** `CanonicalNatList.lean` exposes the pure bounded-header success
+  contract `decodeBoundedCountPrefix_eq_some_iff`. In `CountFitsMachine.lean`,
+  `CountFits.checkBody_exits` decrements a private binary copy once per body
+  bit. The remaining number is the truncated difference between the count and
+  the body length. Each loop step restores one bit of the original body.
+  `raw_exits` includes strict header parsing and rejection cleanup. It keeps
+  the original count digits only on success and preserves caller output below
+  the verdict. `steps_le` gives `N * (6N + 22) + 16` in complete raw bits.
+  Updated root imports, Audit, README, roadmap and theorem status.
+- **Comparison and proof experiments.** The sibling’s `CompilerComplexity.v`
+  bounds typed list lengths by encoding size. Its complexity-library pin
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` bounds binary comparison by
+  digit lengths in `L/Functions/BinNumsCompare.v`. Consulted that source in
+  a separate read-only checkout. The Lean machine uses the existing saturated
+  predecessor through `ofMachine_extended_exits`; it never expands the
+  declared count to unary. An initial induction left natural predecessor
+  opaque to arithmetic. Rewriting `Nat.pred_eq_sub_one` and `Nat.sub_sub`
+  closed the residual invariant. The test interpreter needed explicit
+  `List Bool` types for equality on the dependent stack projections.
+- **Verification.** Targeted build passed 1,459 jobs with no changed-module
+  warnings. Full `lake build` passed 2,521 jobs. All 1,037 axiom queries
+  matched their reports, including 12 axiom-free declarations. The four
+  new audits use only the standard axioms listed in theorem status. The
+  181-file source/config scan found only the existing explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43`. Eleven executable
+  guards passed. They ran the TM2 on all 8,191 words through length 12,
+  boundary counts 5, 6 and 7 above six bits, zero above 1,024 bits and
+  a count of 2^128 above three bits. The oracle used permissive framing
+  and exact digit re-encoding, checking the deadline and all seven stacks.
+  Evidence is in `/tmp/np1205-{full.log,examples.lean,verified.json}`.
+- **Ending state and next experiment.** Verified on tracking main. The live
+  branch still matched the starting commit before committing. Shared run
+  memory records the resulting hash and push status. Next apply
+  `CountHeader.hornLoop_exits` only on the accepted branch, where the numeric
+  count is bounded by body bits. Use the resulting counter to drive
+  `CanonicalNatFrame.raw_exits` exactly once per requested entry, stopping
+  and clearing remaining marks on the first malformed frame.

@@ -28,6 +28,15 @@ private theorem countFits_iff {input : List Bool} {count : ℕ} :
     countFits input count = true ↔ count ≤ input.length := by
   cases count <;> simp [countFits, Nat.succ_le_iff]
 
+/-- Read a canonical count and ensure the unread body has at least one bit per entry. -/
+def decodeBoundedCountPrefix (input : List Bool) : Option (ℕ × List Bool) :=
+  (decodeCanonicalNatPrefix input).filter (fun p => countFits p.2 p.1)
+
+theorem decodeBoundedCountPrefix_eq_some_iff {input body : List Bool} {n : ℕ} :
+    decodeBoundedCountPrefix input = some (n, body) ↔
+      input = encodeNat n ++ body ∧ n ≤ body.length := by
+  simp [decodeBoundedCountPrefix, decodeCanonicalNatPrefix_eq_some_iff, countFits_iff]
+
 /-- Decode a body with a known entry count. Each encoded entry must occupy at
 least one bit for the length check to accept every canonical body. -/
 def decodeCountedBody (read : List Bool → Option (α × List Bool))
