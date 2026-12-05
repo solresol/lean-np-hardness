@@ -134,6 +134,17 @@ theorem decodeCountedPrefix_eq_some_iff {read : List Bool → Option (α × List
 def decodeCanonicalNatListPrefix (input : List Bool) : Option (List ℕ × List Bool) :=
   decodeCountedPrefix decodeCanonicalNatPrefix input
 
+/-- Factoring out the bounded header gives the same strict list decoder. -/
+theorem decodeCanonicalNatListPrefix_eq_bounded (word : List Bool) :
+    decodeCanonicalNatListPrefix word =
+      (decodeBoundedCountPrefix word).bind fun p =>
+        decodeCountedBody decodeCanonicalNatPrefix p.1 p.2 := by
+  unfold decodeCanonicalNatListPrefix decodeCountedPrefix decodeBoundedCountPrefix
+  cases decodeCanonicalNatPrefix word with
+  | none => rfl
+  | some p =>
+    cases h : countFits p.2 p.1 <;> simp [Option.filter, decodeCountedBody, h]
+
 theorem decodeCanonicalNatListPrefix_eq_some_iff {input rest : List Bool} {xs : List ℕ} :
     decodeCanonicalNatListPrefix input = some (xs, rest) ↔ input = encodeNatList xs ++ rest :=
   decodeCountedPrefix_eq_some_iff (fun {_ _ _} => decodeCanonicalNatPrefix_eq_some_iff)

@@ -474,8 +474,12 @@ for those membership results.
   remaining body length. A binary countdown takes one saturated predecessor
   per body bit, restores the entire body and retains the original digits
   only on success. Its bound is `N * (6N + 22) + 16` in complete raw input
-  bits. Next convert the accepted digits to a bounded loop counter and
-  check exactly that many entry frames with `CanonicalNatFrame.raw_exits`.
+  bits. `CountedNatEntries.fromDigits_exits` converts the accepted digits
+  to marks and checks one canonical natural frame per mark. The first bad
+  frame clears the remaining marks. `CanonicalNatList.raw_exits` combines
+  both stages within `N * (11N + 37) + 22` steps and leaves the unread suffix
+  in place. Next lift this list recognizer to the outer count of a nested
+  clause list, keeping that count separate from the inner clause's marks.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

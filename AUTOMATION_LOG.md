@@ -7486,3 +7486,64 @@ avoid failed routes, and choose a materially different experiment when blocked.
   count is bounded by body bits. Use the resulting counter to drive
   `CanonicalNatFrame.raw_exits` exactly once per requested entry, stopping
   and clearing remaining marks on the first malformed frame.
+
+## 2026-12-05 UTC (6 December Sydney) — validate the counted entries on raw input
+
+- **Start and readiness.** The clean generated `work` branch and live
+  `solresol/lean-np-hardness` main agreed at
+  `ecf466d9b59bfddc3f204642b3179b8b8aa36925`. Preserved `work` and
+  established tracking `main` at that commit. There was one worktree and
+  no active Lean build. Run memory was absent in the published snapshot.
+  Created it and used the fetched journal for continuity. Checked the
+  saved START deployment and sourced the published runtime. Verified the
+  toolchain, Lake options and manifest against the starting commit. All
+  nine dependency URL/revision pairs matched the shared archive receipt.
+  Installed those exact revisions into the target's own `.lake`, checked
+  origins and clean tracked sources, reused 2,325 cached files and checked
+  the nine direct Mathlib imports. Lean 4.35.0 (`eb6cafb7290e`) and Lake
+  5.0.0-src+eb6cafb ran with two threads, a 2 GiB disk reserve, a 12 GiB
+  process-group RSS limit and a 30-minute command limit.
+- **Result.** `CountedNatEntriesMachine.lean` places the single-frame
+  recognizer on the count loader's stacks. A valid entry consumes one
+  mark. On the first malformed frame the machine keeps its unread suffix,
+  drains every mark and returns false above the caller's output.
+  `CountedNatEntries.raw_exits` gives a bound of `2B + 7n + 4` for
+  `B` body bits and `n` preloaded marks. `fromDigits_exits` includes Horner
+  expansion under `n ≤ B`. `CanonicalNatListMachine.lean` wires this stage
+  to the success branch of `CountFits.routine` on the same seven stacks.
+  `CanonicalNatList.raw_exits` covers all raw words within
+  `N * (11N + 37) + 22` steps. `inspect_eq_decode` gives agreement with
+  the strict list decoder and its successful suffix. Added
+  `decodeCanonicalNatListPrefix_eq_bounded` to the pure decoder and updated
+  root imports, Audit, README, roadmap and theorem status.
+- **Comparison and proof experiments.** The Coq sibling's
+  `CompilerComplexity.v` bounds clause and formula lengths by encoded size.
+  In a separate comparison checkout at its complexity-library pin
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, `TM/Code/DecodeList.v`
+  checks an element and continues only on success. The Lean loop uses an
+  independent remaining-entry counter. Its successful-iteration bound
+  charges the width to the consumed frame by splitting off the exact tail.
+  An initial additive constant missed one transition on an empty word with
+  one outstanding mark. Counting the drain's final test and the outer
+  loop exit gives the bound above. Stack-map writes needed the explicit
+  identity `List.map_id` after case analysis on the source and target slots.
+- **Verification.** Targeted build passed 1,463 jobs. Full `lake build`
+  passed 2,523 jobs with no warnings in the changed parsing modules. All
+  1,045 axiom reports matched their queries, including 12 axiom-free
+  results. All eight new reports use only the standard axioms recorded
+  in theorem status. The 183-file scan found only the existing explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43`. Twelve executable
+  guards passed. The full TM2 ran on all 8,191 words through length 12
+  against a separate parser that splits by width and re-encodes each value.
+  Tests checked the polynomial deadline, all seven stacks, and the suffix
+  on rejection. Additional cases included repeats, a bad entry after a good
+  one, 256 requested entries with a bad first frame, and a count of 2^128
+  above three bits. A separate test ran the preloaded loop on 1,275
+  count/word pairs and checked all five stacks. Evidence is in
+  `/tmp/np1206-{full.log,examples.lean,verified.json}`.
+- **Ending state and next target.** Verified on tracking main. The live
+  branch still matched the starting commit before committing. Shared run
+  memory records the resulting hash and push state. Next use the list
+  recognizer as the inner row check for `decodeCanonicalListsPrefix`.
+  Keep the outer count on a separate retained stack, clear it on the first
+  bad row, and charge the quadratic inner bound for each attempted row.

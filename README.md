@@ -936,9 +936,13 @@ The initial checked layer contains:
   before any entry loop. It decrements a binary copy once per body bit,
   restores the body in order and erases oversized counts. The full guard
   takes at most `N * (6N + 22) + 16` TM2 steps for an `N`-bit raw word.
-  The pure `decodeCanonicalNatListPrefix` checks the count against the body
-  length, then requires a canonical natural frame for each entry. It returns
-  repeats in order with the exact suffix.
+  `CanonicalNatList.raw_exits` follows the guard with a counted entry loop.
+  It stops after the declared number of entries or at the first malformed
+  frame, leaving the unread bits in place and clearing all work stacks.
+  The combined bound is `N * (11N + 37) + 22` steps.
+  `CanonicalNatList.inspect_eq_decode` relates its verdict and successful
+  suffix to `decodeCanonicalNatListPrefix`, which returns the entries in
+  order, including repetitions.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.
