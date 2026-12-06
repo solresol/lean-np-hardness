@@ -109,6 +109,7 @@ import LeanNPHardness.CanonicalCountHeaderMachine
 import LeanNPHardness.CountFitsMachine
 import LeanNPHardness.CountedNatEntriesMachine
 import LeanNPHardness.CanonicalNatListMachine
+import LeanNPHardness.CanonicalRowBodyMachine
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding

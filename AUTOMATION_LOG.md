@@ -7547,3 +7547,60 @@ avoid failed routes, and choose a materially different experiment when blocked.
   recognizer as the inner row check for `decodeCanonicalListsPrefix`.
   Keep the outer count on a separate retained stack, clear it on the first
   bad row, and charge the quadratic inner bound for each attempted row.
+
+## 2026-12-06 UTC (7 December Sydney) — recognize counted rows of canonical natural lists
+
+- **Start and readiness.** The generated `work` branch was clean at
+  `d57008f626cbce7c95df8ad093539867847c3989`, one worktree, with no active
+  Lean build. Fetched `solresol/lean-np-hardness`, checked ancestry and
+  fast-forwarded 16 commits to `de245edf81c709af336b0dda7c463f876c4828a3`
+  on `origin/main`. Preserved `work` and set its upstream there. The
+  shared run memory was absent in the snapshot, so the fetched journal
+  supplied continuity. Verified the published START deployment, Lean
+  4.35.0 at `eb6cafb7290e`, Lake 5.0.0-src+eb6cafb, and unchanged hashes
+  for the toolchain, Lake options and manifest. Installed the nine exact
+  dependency revisions into the target's own `.lake`, verified origins and
+  clean tracked sources, reused 2,325 cached archives and checked all nine
+  direct Mathlib imports. The published guard enforced two Lean threads,
+  2 GiB disk reserve, 12 GiB process-group RSS and 30 minutes per command.
+- **Result.** `CanonicalRowBodyMachine.lean` extends the seven-stack row
+  recognizer with an independent outer counter. Each accepting iteration
+  pops one mark and validates one row. A false verdict clears the remaining
+  marks and preserves both the failing row's unread suffix and the caller's
+  output. `inspect_eq_true_iff` characterizes success as exactly the
+  concatenation of the requested rows in source order. `inspect_eq_decode`
+  agrees with `decodeCountedBody decodeCanonicalNatListPrefix`.
+  `raw_exits` bounds the entire loop by `n * (B * (11B + 37) + 25) + 6`
+  for `n` preloaded rows and `B` raw body bits. `bounded_exits` gives the
+  body-only cubic bound under `n ≤ B`. Updated the root imports, Audit,
+  README, roadmap and theorem status.
+- **Comparison and proof experiments.** The Coq sibling separates clause
+  and formula sizes in `CompilerComplexity.v`. At its complexity-library
+  pin `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, consulted
+  `theories/TM/Code/DecodeList.v` in a separate read-only checkout. Its
+  element verdict controls whether the outer loop continues. In Lean,
+  dispatching on the previous verdict also handles a bad last row without
+  a second row call. `extend_exits` preserves the independent row marks.
+  Type inference through two stack sums initially left the output alphabet
+  and dispatch cost unresolved. Supplying the Boolean instances, alphabet
+  and starting stacks made the dispatch proof check. The test interpreter
+  uses Boolean-list equality for its dependent stack projections.
+- **Verification.** Targeted build passed 1,464 jobs, full `lake build`
+  passed 2,524. All 1,049 axiom reports matched the queries, with 12
+  axiom-free. All four new reports use only `propext`, `Classical.choice`
+  and `Quot.sound`. The 184-file scan found only the existing explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43`. Ten executable
+  guards checked the concrete TM2 against an independent width-splitting,
+  re-encoding parser, including every word through nine bits with each
+  count from zero through four (5,115 pairs). Nine further cases covered
+  empty and repeated rows, a bad second row with a retained suffix, early
+  failure with 256 marks, and an inner count of 2^128. Checks compared
+  all eight stacks at exit within the proved deadline. Evidence is in
+  `/tmp/np1207-{guards.lean,full.log,verified.json}`.
+- **Ending state and next target.** Verified on `work` tracking `main`.
+  Run memory records the resulting commit and live push check. Next extend
+  `CountFits.routine` over the eighth stack at the outer header. On success,
+  wire the retained digits and scratch to `CountHeader.hornLoop_exits` with
+  its accumulator at the outer counter, then call `CanonicalRowBody.routine`.
+  Charge expansion only under the checked count-fit bound. At the complete
+  CNF boundary, also check that the returned suffix is empty.

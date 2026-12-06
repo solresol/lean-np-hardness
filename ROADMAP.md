@@ -478,8 +478,11 @@ for those membership results.
   to marks and checks one canonical natural frame per mark. The first bad
   frame clears the remaining marks. `CanonicalNatList.raw_exits` combines
   both stages within `N * (11N + 37) + 22` steps and leaves the unread suffix
-  in place. Next lift this list recognizer to the outer count of a nested
-  clause list, keeping that count separate from the inner clause's marks.
+  in place. `CanonicalRowBody.raw_exits` checks the body of a nested
+  clause list with preloaded row marks on a separate stack. Its first
+  rejected row supplies the final unread suffix. Next connect the outer
+  header guard and bounded digit expansion to those row marks, then test
+  suffix exhaustion at the complete formula boundary.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

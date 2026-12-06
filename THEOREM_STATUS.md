@@ -137,6 +137,7 @@ the separate routine framework, as recorded in the main result table.
 | Bounding a raw count by the unread body length | Complete | `BinaryNatLists.decodeBoundedCountPrefix_eq_some_iff` characterizes a canonical header for `n` followed by at least `n` bits. The seven-stack TM2 routine `CountFits.checkBody_exits` restores the body on both exits. `CountFits.raw_exits` includes header validation, retains the count digits only on success, and preserves caller output below the verdict. `steps_le` gives a bound of `N * (6N + 22) + 16` in the complete raw word length. |
 | Strict decoding of a counted natural-list prefix | Complete | `BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff` identifies exactly `encodeNatList xs ++ rest`, preserving occurrence order and the unread suffix. Its rejection and strict-progress theorems cover arbitrary bits. `decodeCountedBody_of_length_lt` rejects oversized counts before reading entries. `decodeCountedBody_eq_some_iff` also applies to any strict reader for nonempty entry encodings. |
 | Finite TM2 recognition of a counted natural-list prefix | Complete | `CountedNatEntries.raw_exits` checks a preloaded count of `n` frames in at most `2B + 7n + 4` steps for `B` body bits, clearing the remaining marks at the first malformed frame. `fromDigits_exits` includes expansion of a validated count. `CanonicalNatList.raw_exits` runs the bounded header and entry loop on arbitrary raw words in at most `N * (11N + 37) + 22` steps. `inspect_eq_decode` identifies success and its exact unread suffix with the strict list decoder. |
+| Finite TM2 recognition of a nested-list body with preloaded row count | Complete | `CanonicalRowBody.inspect_eq_true_iff` and `inspect_eq_decode` identify success and exact unread suffix with the counted row decoder, including empty and repeated rows. `raw_exits` checks `n` requested rows on `B` body bits in at most `n * (B * (11B + 37) + 25) + 6` steps. Failure preserves the first bad row's suffix and clears every work stack. `bounded_exits` gives the cubic body-length bound when `n ≤ B`. Loading the outer count from raw bits remains open. |
 | Strict recognition of complete binary CNF words | Complete | `CNF.Formula.decodeCanonical_eq_some_iff` proves that the strict decoder returns `some F` exactly on `F.encode`. Its `_eq_none_iff` theorem identifies all rejected words. The nested-list prefix reader preserves the exact suffix, and `Literal.toNat_ofNat` accounts for every packed natural. A TM2 bound for validation on arbitrary bits remains open. |
 | Framing and raw-field conversion | Complete | `MachinePrimitives.framedNatComputableInPolyTime`, `framedNatListComputableInPolyTime`, `unframedNatListsComputableInPolyTime`, and `sourceOrderRawFieldsComputableInPolyTime`. |
 | Binary arithmetic | Complete | `MachinePrimitives.binarySuccComputableInPolyTime`, `binaryPredComputableInPolyTime`, `binaryLEComputableInPolyTime`, and `binaryAddComputableInPolyTime`; the latter two use `BinaryNatPair.finEncoding`. |
@@ -1379,3 +1380,10 @@ The source tree contains no `sorry`, `admit`, project-defined `axiom`, or
   reports, including 12 axiom-free declarations. The 183-file Lean source
   scan found only the explanatory `proof_wanted` comment at
   `PolytimeReduction.lean:43`.
+
+- **2026-12-06 UTC (7 December Sydney) — recognizing a counted row body.**
+  The four `CanonicalRowBody` audits for `inspect_eq_true_iff`, `inspect_eq_decode`,
+  `raw_exits` and `bounded_exits` report only `propext`, `Classical.choice`
+  and `Quot.sound`. Full `lake build` passed 2,524 jobs. All 1,049 axiom
+  reports matched their queries, with 12 axiom-free. The scan of 184 Lean
+  files found only the explanatory `proof_wanted` comment in `PolytimeReduction.lean`.
