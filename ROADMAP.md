@@ -480,9 +480,12 @@ for those membership results.
   both stages within `N * (11N + 37) + 22` steps and leaves the unread suffix
   in place. `CanonicalRowBody.raw_exits` checks the body of a nested
   clause list with preloaded row marks on a separate stack. Its first
-  rejected row supplies the final unread suffix. Next connect the outer
-  header guard and bounded digit expansion to those row marks, then test
-  suffix exhaustion at the complete formula boundary.
+  rejected row supplies the final unread suffix. `CanonicalCNF.prefix_exits`
+  now loads those row marks from the checked outer header. `raw_exits`
+  tests for suffix exhaustion in one further step, and `accepts_iff`
+  characterizes the accepted words as exactly the formula encodings. Next
+  bound and drain the unread suffix on rejection and package the routine
+  as a standalone polynomial-time Boolean function on raw words.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

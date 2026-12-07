@@ -947,6 +947,11 @@ The initial checked layer contains:
   An independent stack holds one mark per row. The first rejected row's suffix
   survives cleanup. For `n` rows and `B` body bits the bound is
   `n * (B * (11B + 37) + 25) + 6` steps.
+  `CanonicalCNF.prefix_exits` checks the outer binary count before expanding
+  it into row marks. `CanonicalCNF.raw_exits` also tests the final suffix
+  for exhaustion. On any `N`-bit word it returns a verdict within
+  `N * (N * (11N + 48) + 53) + 25` steps. By `CanonicalCNF.accepts_iff`,
+  that verdict is true exactly for the words emitted by the formula encoder.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

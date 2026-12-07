@@ -7604,3 +7604,66 @@ avoid failed routes, and choose a materially different experiment when blocked.
   its accumulator at the outer counter, then call `CanonicalRowBody.routine`.
   Charge expansion only under the checked count-fit bound. At the complete
   CNF boundary, also check that the returned suffix is empty.
+
+## 2026-12-07 UTC (8 December Sydney) — recognize whole binary CNF words on a finite TM2
+
+- **Starting point.** The saved workspace had one clean worktree, on generated
+  `work` at `d57008f626cbce7c95df8ad093539867847c3989`. No concurrent
+  local Lean build was running. Fetched `solresol/lean-np-hardness` and
+  verified the snapshot was 17 commits behind its direct descendant,
+  `aa8a11fc71950b6bb2f0f8713c0c78082719d2c4`. Kept `work` at the snapshot
+  and created local `main` at the research tip, tracking `origin/main`. Shared memory was absent, so the fetched journal supplied continuity.
+- **Readiness.** Verified the deployed START and runtime guard, sourced the
+  shared environment, and matched the toolchain, manifest and Lake options
+  to the research tip. Lean 4.35.0 (`eb6cafb7290e`), Lake 5.0.0-src+eb6cafb
+  and elan 4.2.4 passed. Installed the nine exact manifest revisions into
+  this target's own `.lake`, checked each origin and clean tracked sources,
+  reused 2,325 archives and checked all nine direct Mathlib imports. The
+  published guard enforced two Lean threads, a 2 GiB disk reserve, 12 GiB
+  process-group RSS and 30 minutes per command.
+- **Result.** In `CanonicalCNFMachine.lean`, `prefix_exits` connects the
+  outer `CountFits` guard, Horner expansion on the eighth stack and the
+  row checker. Only a count bounded by the unread body reaches expansion.
+  `inspect_eq_decode` agrees with the strict nested-list prefix decoder,
+  including its successful suffix. `CanonicalNatList.lean` now factors
+  the guard via `decodeCountedPrefix_eq_bounded` for any entry reader.
+  One final TM2 step checks the previous verdict and input exhaustion.
+  `raw_exits` gives a bound of `N * (N * (11N + 48) + 53) + 25` on all
+  raw words of length `N`, retaining the unread tail and caller output.
+  `accepts_iff` identifies success with exactly the image of the formula
+  encoder. Added the imports, five audits, and documentation in the README,
+  roadmap and theorem status.
+- **Comparison and proof experiments.** The Coq sibling's `SourceAdapter.v`
+  preserves typed clause occurrences and `CompilerComplexity.v` bounds
+  counts by encoding size. Read the exact complexity library at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in a separate read-only
+  checkout. `TM/Code/DecodeList.v` uses an element check inside a list
+  loop, and `CheckTapeContains.M` in `Decode.v` performs its own end check
+  after the prefix machine. Lean uses a peek for the empty raw suffix.
+  Unfolding the entire stack layout in that final step left the guard's
+  private representation opaque. Two projection lemmas and the output-update
+  equation proved it without opening the guard's internals.
+- **Verification.** The final targeted build passed 1,466 jobs without
+  warnings in the changed modules. Full `lake build` passed 2,525 jobs.
+  All 1,054 axiom reports matched their queries and used only standard
+  axioms, with 12 axiom-free. The source scan of 185 Lean files found only
+  the existing explanatory `proof_wanted` comment at
+  `PolytimeReduction.lean:43`. Nine executable guards ran the actual
+  prefix and complete-word routines against an independent parser that
+  splits each frame by width and re-encodes the numeric value. They
+  checked all eight stacks and the proved deadlines on all 8,191 words
+  through 12 bits and eight further cases, including repeated rows,
+  trailing zero and one, noncanonical or truncated inner data, 256
+  requested rows, and outer and inner counts of 2^128. The test interpreter
+  uses a typed Boolean-list equality for the dependent stack projections.
+  Checked pins and dependency sources again. Evidence is in
+  `/tmp/np1208-{target.log,full.log,guards.lean,verified.json}`.
+- **Ending state.** Verified on tracking `main`. The live branch still
+  matched the starting commit before committing. Shared run memory records
+  the resulting commit and live push comparison.
+- **Next experiment.** Prove the returned tail has length at most the input
+  length on both verdicts, including the first bad frame inside a row.
+  Drain that tail after computing the Boolean verdict and charge its steps
+  in the original input length. This supplies the empty input stack needed
+  for standalone `TM2OutputsInTime` and polynomial-time packaging on
+  `RawBoolList.finEncoding`.

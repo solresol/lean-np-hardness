@@ -108,6 +108,18 @@ def decodeCountedPrefix (read : List Bool → Option (α × List Bool))
   | some (count, body) => decodeCountedBody read count body
   | none => none
 
+/-- Factoring out the bounded header preserves any counted prefix reader. -/
+theorem decodeCountedPrefix_eq_bounded (read : List Bool → Option (α × List Bool))
+    (word : List Bool) :
+    decodeCountedPrefix read word =
+      (decodeBoundedCountPrefix word).bind fun p =>
+        decodeCountedBody read p.1 p.2 := by
+  unfold decodeCountedPrefix decodeBoundedCountPrefix
+  cases decodeCanonicalNatPrefix word with
+  | none => rfl
+  | some p =>
+    cases h : countFits p.2 p.1 <;> simp [Option.filter, decodeCountedBody, h]
+
 /-- A counted prefix consists of a canonical count and the entries in source order. -/
 theorem decodeCountedPrefix_eq_some_iff {read : List Bool → Option (α × List Bool)}
     {encodeEntry : α → List Bool}
@@ -138,12 +150,8 @@ def decodeCanonicalNatListPrefix (input : List Bool) : Option (List ℕ × List 
 theorem decodeCanonicalNatListPrefix_eq_bounded (word : List Bool) :
     decodeCanonicalNatListPrefix word =
       (decodeBoundedCountPrefix word).bind fun p =>
-        decodeCountedBody decodeCanonicalNatPrefix p.1 p.2 := by
-  unfold decodeCanonicalNatListPrefix decodeCountedPrefix decodeBoundedCountPrefix
-  cases decodeCanonicalNatPrefix word with
-  | none => rfl
-  | some p =>
-    cases h : countFits p.2 p.1 <;> simp [Option.filter, decodeCountedBody, h]
+        decodeCountedBody decodeCanonicalNatPrefix p.1 p.2 :=
+  decodeCountedPrefix_eq_bounded _ _
 
 theorem decodeCanonicalNatListPrefix_eq_some_iff {input rest : List Bool} {xs : List ℕ} :
     decodeCanonicalNatListPrefix input = some (xs, rest) ↔ input = encodeNatList xs ++ rest :=
