@@ -952,6 +952,11 @@ The initial checked layer contains:
   for exhaustion. On any `N`-bit word it returns a verdict within
   `N * (N * (11N + 48) + 53) + 25` steps. By `CanonicalCNF.accepts_iff`,
   that verdict is true exactly for the words emitted by the formula encoder.
+  The standalone machine drains the unread suffix in exactly two steps per
+  bit plus one. `CanonicalCNF.outputsInTime` gives a canonical halt with
+  the single verdict bit within `N * (N * (11N + 48) + 55) + 26` steps,
+  including on malformed input. `CanonicalCNF.language_inP` places the
+  language of well-formed binary CNF words in P.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

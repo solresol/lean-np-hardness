@@ -7667,3 +7667,60 @@ avoid failed routes, and choose a materially different experiment when blocked.
   in the original input length. This supplies the empty input stack needed
   for standalone `TM2OutputsInTime` and polynomial-time packaging on
   `RawBoolList.finEncoding`.
+
+## 2026-12-08 UTC (9 December Sydney) — standalone Boolean decider for binary CNF words
+
+- **Start and readiness.** The single clean worktree in `solresol/lean-np-hardness`
+  was on generated `work` at `814d4f936a82985b1f15c787c7d91e2077bde26f`,
+  identical to fetched and live `main`. Preserved `work` and established
+  tracking `main`. The other live branch ends with October README and
+  licence commits. No concurrent local Lean build was running. Run memory
+  was absent in this snapshot, so the fetched journal supplied continuity.
+  Verified the shared Start deployment, the three project configuration file
+  hashes, Lean 4.35.0 (`eb6cafb7290e`), Lake 5.0.0-src+eb6cafb and elan
+  4.2.4. Restored the nine exact dependencies into this checkout, checked
+  their origins and clean tracked sources, and loaded all nine direct
+  mathlib imports from 2,325 cached archives. Ran builds with the published
+  two-thread, 2 GiB disk reserve, 12 GiB group RSS and 30-minute guard.
+- **Proof and machine.** In `CanonicalCNFDecider.lean`, `inspect_suffix`
+  proves that even a bad header or a rejected literal in a later row leaves
+  a suffix of the original word. The same bounded-header lemma applies at
+  the row and formula boundaries. `cleanup_exits` preserves the output and
+  drains the suffix in exactly `2L + 1` steps. After the full-word verdict
+  has been recorded, `outputsInTime` gives canonical halt with only that
+  bit and bound `N * (N * (11N + 48) + 55) + 26` in original input bits.
+  `computableInPolyTime` uses the identity word encoding and singleton
+  Boolean encoding. `language_inP` applies this witness and the existing
+  `accepts_iff` to the image of the formula encoder. Updated the root and
+  audit imports, README, roadmap and theorem status.
+- **Comparison and proof experiment.** The Coq sibling's `SourceAdapter.v`
+  uses lists of clause occurrences and `CompilerComplexity.v` bounds their
+  sizes separately. Read `theories/TM/Code/Decode.v` at its complexity
+  library pin `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in an independent
+  read-only checkout. `CheckTapeContains.Terminates` charges the final tape
+  traversal to the original right-tape length. The Lean proof uses
+  `List.IsSuffix.trans` at each nested return and `IsSuffix.length_le`
+  once at the final drain. Bundling the machine initially failed to infer
+  finiteness of the inner stack index through `binaryPredComputer.K`.
+  Installing its existing `kFin` field as a local instance solved the
+  packaging obligation.
+- **Verification.** Targeted build passed 1,467 jobs with no warning in the
+  new module. Full `lake build` passed 2,526 jobs. All 1,059 axiom reports
+  matched their queries, including 12 axiom-free reports. Each of the five
+  new audits uses only `propext`, `Classical.choice` and `Quot.sound`.
+  The 186-file Lean/config scan found only the explanatory `proof_wanted`
+  comment at `PolytimeReduction.lean:43`. Executed the bundled machine on all
+  4,095 words through 11 bits and 12 targeted cases, checking all eight stacks
+  at halt against an independent width-splitting, re-encoding parser within
+  the claimed deadline. Cases cover repeated rows and literals, a truncated
+  literal, trailing bits, a noncanonical second literal with 64 unread bits,
+  and oversized outer and inner counts of `2^128`. Rechecked pins,
+  dependency origins and clean tracked sources. Evidence is in
+  `/tmp/np1209-{guards.lean,full.log,verified.json}`.
+- **Ending state and next experiment.** Verified on tracking `main`.
+  Live main still matched the starting revision before commit. Run memory
+  records the resulting commit and push comparison. No proof blocker remains
+  for this checker. Next give a raw-to-typed adapter the semantics
+  `(CNF.Formula.decodeCanonical word).getD [[]]`. Prove valid encodings
+  pass through, malformed words map to an unsatisfiable formula, and then
+  charge preserving the original bits during the Boolean check.

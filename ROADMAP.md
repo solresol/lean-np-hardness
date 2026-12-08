@@ -483,9 +483,13 @@ for those membership results.
   rejected row supplies the final unread suffix. `CanonicalCNF.prefix_exits`
   now loads those row marks from the checked outer header. `raw_exits`
   tests for suffix exhaustion in one further step, and `accepts_iff`
-  characterizes the accepted words as exactly the formula encodings. Next
-  bound and drain the unread suffix on rejection and package the routine
-  as a standalone polynomial-time Boolean function on raw words.
+  characterizes the accepted words as exactly the formula encodings.
+  `CanonicalCNF.inspect_suffix` bounds the unread bits even on rejection.
+  After draining them, `computableInPolyTime` computes the singleton
+  Boolean verdict within `N * (N * (11N + 48) + 55) + 26` steps, and
+  `language_inP` proves polynomial-time decidability of well-formedness.
+  Next construct a raw-to-typed CNF adapter that copies a valid word and
+  emits the encoding of the fixed unsatisfiable formula `[[]]` on rejection.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational
