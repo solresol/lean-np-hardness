@@ -488,8 +488,11 @@ for those membership results.
   After draining them, `computableInPolyTime` computes the singleton
   Boolean verdict within `N * (N * (11N + 48) + 55) + 26` steps, and
   `language_inP` proves polynomial-time decidability of well-formedness.
-  Next construct a raw-to-typed CNF adapter that copies a valid word and
-  emits the encoding of the fixed unsatisfiable formula `[[]]` on rejection.
+  `MachineAdapters.RawCNF.computableInPolyTime` now converts every raw word
+  into a typed binary CNF formula. The machine preserves the original
+  encoding on success and emits the encoding of `[[]]` on rejection.
+  Next bundle raw binary SAT and exact 3-SAT as languages and construct
+  the reductions in both directions using this adapter and the formula encoder.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

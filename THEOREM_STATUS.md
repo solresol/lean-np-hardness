@@ -141,6 +141,7 @@ the separate routine framework, as recorded in the main result table.
 | Strict recognition of complete binary CNF words | Complete | `CNF.Formula.decodeCanonical_eq_some_iff` proves that the strict decoder returns `some F` exactly on `F.encode`. Its `_eq_none_iff` theorem identifies all rejected words. The nested-list prefix reader preserves the exact suffix, and `Literal.toNat_ofNat` accounts for every packed natural. |
 | Finite TM2 recognition of complete binary CNF words | Complete | `CanonicalCNF.prefix_exits` validates the binary row count and runs the nested-list prefix checker. `inspect_eq_decode` characterizes its successful suffix. `raw_exits` tests that suffix for exhaustion and returns a verdict within `N * (N * (11N + 48) + 53) + 25` steps on arbitrary `N`-bit inputs. `accepts_iff` identifies success with the image of the formula encoder. Unread bits on rejection are available to the caller. |
 | Polynomial-time decidability of canonical binary CNF words | Complete | `CanonicalCNF.inspect_suffix` covers both verdicts. `cleanup_exits` drains the unread suffix in exactly `2L + 1` steps. `outputsInTime` gives canonical halt with a singleton Boolean output within `N * (N * (11N + 48) + 55) + 26` steps for every raw word of length `N`. `computableInPolyTime` packages the machine and `language_inP` proves membership in P for the image of the CNF encoder. |
+| Total raw-bit adapter to typed binary CNF | Complete | `RawCNF.toFormula_encode` recovers each original formula. `toFormula_of_malformed` returns `[[]]` and `not_satisfiable_of_malformed` proves rejection. `satisfiable_iff` characterizes all raw SAT yes-instances. `encode_toFormula` identifies the output bits. `outputsInTime` and `computableInPolyTime` give a finite TM2 with bound `N * (N * (11N + 48) + 61) + 31` on every raw word of length `N`, including the saved copy and cleanup. |
 | Framing and raw-field conversion | Complete | `MachinePrimitives.framedNatComputableInPolyTime`, `framedNatListComputableInPolyTime`, `unframedNatListsComputableInPolyTime`, and `sourceOrderRawFieldsComputableInPolyTime`. |
 | Binary arithmetic | Complete | `MachinePrimitives.binarySuccComputableInPolyTime`, `binaryPredComputableInPolyTime`, `binaryLEComputableInPolyTime`, and `binaryAddComputableInPolyTime`; the latter two use `BinaryNatPair.finEncoding`. |
 | Separate-stack binary equality kernel | Complete | `MachinePrimitives.BinaryEquality.computer` is a finite three-stack TM2 machine. `scan_run` and `whole_list` prove exact execution in `max left.length right.length + 1` steps, exhausting both input words, preserving the output suffix, and restoring initial control. `natural_run` specializes to canonical `Computability.encodeNat`; `evalsToInTime` and `natural_evalsToInTime` bound runtime by the sum of supplied bit lengths plus one. Complete encoded-certificate traversal is checked in `CertificateMembership`; serialized query loading is checked in `SerializedMembership`; full verifier integration remains pending. |
@@ -1405,3 +1406,12 @@ The source tree contains no `sorry`, `admit`, project-defined `axiom`, or
   2,526 jobs. All 1,059 reports matched their queries, including 12
   axiom-free results. The 186-file source scan found only the existing
   explanatory `proof_wanted` comment in `PolytimeReduction.lean`.
+
+- **2026-12-09 UTC (10 December Sydney) — total raw-to-typed binary CNF adapter.**
+  The audit covers `CanonicalCNF.standalone_exits` and seven `RawCNF`
+  declarations for decoding, malformed input, satisfiability, bit output
+  and the polynomial-time machine. All eight report only `propext`,
+  `Classical.choice` and `Quot.sound`. Full `lake build` passed 2,527 jobs.
+  All 1,067 axiom reports matched their queries, including 12 axiom-free
+  results. The 187-file source scan found only the existing explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43`.

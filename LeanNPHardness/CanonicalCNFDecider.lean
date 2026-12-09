@@ -87,6 +87,16 @@ def computer : FinTM2 := toMachine standaloneRoutine inputStack outputStack
 noncomputable def timePolynomial : Polynomial ℕ :=
   Polynomial.X * (Polynomial.X * (11 * Polynomial.X + 48) + 55) + 26
 
+/-- The standalone checker also preserves any bits already below the verdict on output. -/
+theorem standalone_exits (word out : List Bool) :
+    standaloneRoutine.ExitsLE (CanonicalRowBody.contents word 0 out)
+      (timePolynomial.eval word.length) (CanonicalRowBody.contents [] 0 (accepts word :: out)) := by
+  apply (seq_exitsLE _ _ (raw_exits word out)
+    (cleanup_exits (inspect word).2 (accepts word :: out)).le).mono
+  simp only [prefixBound, timePolynomial, Polynomial.eval_add, Polynomial.eval_mul,
+    Polynomial.eval_X, Polynomial.eval_ofNat]
+  nlinarith only [(inspect_suffix word).length_le]
+
 /-- The standalone TM2 halts with reset control, one verdict bit, and all other stacks empty. -/
 noncomputable def outputsInTime (word : List Bool) :
     TM2OutputsInTime computer word (some [accepts word]) (timePolynomial.eval word.length) := by
@@ -99,10 +109,7 @@ noncomputable def outputsInTime (word : List Bool) :
     rcases k with (k | k) | ⟨⟩ <;> first | rfl | (cases k <;> rfl)
   change standaloneRoutine.ExitsLE (initList computer word).stk _ (haltList computer _).stk
   rw [initial, final]
-  apply (seq_exitsLE _ _ (raw_exits word []) (cleanup_exits (inspect word).2 [accepts word]).le).mono
-  simp only [prefixBound, timePolynomial, Polynomial.eval_add, Polynomial.eval_mul,
-    Polynomial.eval_X, Polynomial.eval_ofNat]
-  nlinarith only [(inspect_suffix word).length_le]
+  exact standalone_exits word []
 
 /-- A total polynomial-time Boolean checker on the identity encoding of raw bits. -/
 noncomputable def computableInPolyTime :

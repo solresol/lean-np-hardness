@@ -7724,3 +7724,63 @@ avoid failed routes, and choose a materially different experiment when blocked.
   `(CNF.Formula.decodeCanonical word).getD [[]]`. Prove valid encodings
   pass through, malformed words map to an unsatisfiable formula, and then
   charge preserving the original bits during the Boolean check.
+
+## 2026-12-09 UTC (10 December Sydney) — convert arbitrary bit strings to typed binary CNF
+
+- **Start and readiness.** Live `main` in `solresol/lean-np-hardness` was
+  `923974bca82b0eec418cba527e1551b6ac7aa571`. The single clean worktree
+  started on generated `work`, 19 commits behind at `d57008f`. Preserved
+  that branch and established tracking `main` at its verified descendant.
+  The other remote branch ends with an October README change. No concurrent
+  local build was running. Created absent run memory and used the fetched
+  journal for continuity. Verified the saved Start deployment, toolchain,
+  manifest and Lake options, elan 4.2.4, Lean 4.35.0 (`eb6cafb7290e`), and
+  Lake 5.0.0-src+eb6cafb. Installed the nine pinned dependency revisions
+  into the target's own `.lake`, verified their origins and clean tracked
+  sources, restored 2,325 cached archives, and checked all nine direct
+  mathlib imports. The published build guard enforced two Lean threads,
+  2 GiB disk reserve, 12 GiB group RSS and 30 minutes per command.
+- **Increment.** `MachineAdapters.RawCNF.toFormula` uses the strict decoder
+  with default `[[]]`. `toFormula_encode`, `toFormula_of_malformed`,
+  `not_satisfiable_of_malformed` and `satisfiable_iff` give the typed
+  semantics. `encode_toFormula` identifies the bit string on either verdict.
+  Exposed `CanonicalRowBody.set_out` and generalized the decider's cleanup
+  proof to `CanonicalCNF.standalone_exits` with an arbitrary output suffix.
+  The adapter copies the input to output in exactly `4N + 2` steps, using
+  the initially empty row counter as scratch. The checker leaves its verdict
+  above the saved word. Dispatch pops that bit, keeps the saved word on true,
+  or drains it and emits the constant on false. `outputsInTime` and
+  `computableInPolyTime` bound the full eight-stack TM2 by
+  `N * (N * (11N + 48) + 61) + 31` in raw input bits.
+- **Design and proof experiment.** In the Coq sibling, `CompilerSyntax.v`
+  branches to a fixed rejecting instance and `CompilerComplexity.v` bounds
+  its size separately. Read `theories/NP/SAT/SAT.v` at the pinned library
+  revision `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in a separate
+  read-only checkout. Its empty disjunction evaluates to false and its empty
+  conjunction to true. Lean uses its own empty-clause lemma and TM2 proof.
+  Reconstructing an output update with `change` left a dependent list
+  append ambiguous. Rewriting the two concrete stack projections in the
+  existing routine theorem avoided reconstructing the append.
+- **Verification.** Imported the module in the root and Audit. Updated the
+  README, roadmap and theorem status. The targeted build passed 1,468 jobs.
+  The executable check compared the machine's eight stacks at halt with a
+  permissive decoder followed by exact re-encoding. All 4,095 words through
+  11 bits and 12 targeted cases passed within the proved deadline. Cases
+  include the empty conjunction, the rejecting singleton, repeated rows and
+  literals, both trailing bits, truncation, a noncanonical literal followed
+  by 64 unread bits, and inner and outer counts of `2^128`. The temporary
+  interpreter needs `Turing.initList` for the canonical start configuration.
+  Full `lake build` passed 2,527 jobs. All 1,067 axiom reports matched their
+  queries, with 12 axiom-free. All eight new reports use only `propext`,
+  `Classical.choice` and `Quot.sound`. The 187-file proof scan found only
+  the existing explanatory `proof_wanted` comment at `PolytimeReduction.lean:43`.
+  Final configuration hashes, dependency origins, exact revisions and
+  tracked sources passed. Evidence is in `/tmp/np1210-{target4,full,guards2}.log`
+  and `/tmp/np1210-verified.json`.
+- **Ending state and next experiment.** Verified on tracking `main`, with
+  the starting commit still live before commit. The shared run memory
+  records the resulting commit and push comparison. No proof blocker.
+  Bundle raw binary SAT and raw exact 3-SAT as languages. Use the adapter
+  for the raw-to-typed reductions and the existing bit-preserving identity
+  machine for the typed encoder in the reverse direction. The empty-clause
+  fallback also rules out malformed yes-instances for every exact width.

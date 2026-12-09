@@ -27,6 +27,7 @@ import LeanNPHardness.CanonicalNatListMachine
 import LeanNPHardness.CanonicalRowBodyMachine
 import LeanNPHardness.CanonicalCNFMachine
 import LeanNPHardness.CanonicalCNFDecider
+import LeanNPHardness.RawCNFAdapter
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
@@ -518,6 +519,14 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalCNF.outputsInTime
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalCNF.computableInPolyTime
 #print axioms LeanNPHardness.MachinePrimitives.CanonicalCNF.language_inP
+#print axioms LeanNPHardness.MachinePrimitives.CanonicalCNF.standalone_exits
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toFormula_encode
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toFormula_of_malformed
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.not_satisfiable_of_malformed
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.satisfiable_iff
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.encode_toFormula
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.outputsInTime
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.computableInPolyTime
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_of_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff

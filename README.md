@@ -957,6 +957,10 @@ The initial checked layer contains:
   the single verdict bit within `N * (N * (11N + 48) + 55) + 26` steps,
   including on malformed input. `CanonicalCNF.language_inP` places the
   language of well-formed binary CNF words in P.
+  `MachineAdapters.RawCNF.computableInPolyTime` converts any raw word to
+  a typed formula. Its machine leaves a valid encoding unchanged and emits
+  the encoding of one empty clause on malformed input. `RawCNF.satisfiable_iff`
+  identifies the words whose resulting formula is satisfiable.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

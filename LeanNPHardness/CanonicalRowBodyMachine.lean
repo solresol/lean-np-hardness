@@ -86,7 +86,8 @@ private def body : Routine Alphabet := dispatch output afterVerdict
 /-- Start with an accepting verdict, including when there are no rows. -/
 def routine : Routine Alphabet := seq (pushList output [true]) (loop remaining body)
 
-private theorem set_out (word : List Bool) (n : ℕ) (out newOut : List Bool) :
+/-- Replace the caller output while leaving the unread input and row count intact. -/
+theorem set_out (word : List Bool) (n : ℕ) (out newOut : List Bool) :
     Function.update (contents word n out) output newOut = contents word n newOut := by
   funext k
   rcases k with (k | k) | u
