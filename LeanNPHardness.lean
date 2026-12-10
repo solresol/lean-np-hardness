@@ -113,6 +113,7 @@ import LeanNPHardness.CanonicalRowBodyMachine
 import LeanNPHardness.CanonicalCNFMachine
 import LeanNPHardness.CanonicalCNFDecider
 import LeanNPHardness.RawCNFAdapter
+import LeanNPHardness.RawCNFReductions
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding

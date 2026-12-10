@@ -7784,3 +7784,60 @@ avoid failed routes, and choose a materially different experiment when blocked.
   for the raw-to-typed reductions and the existing bit-preserving identity
   machine for the typed encoder in the reverse direction. The empty-clause
   fallback also rules out malformed yes-instances for every exact width.
+
+## 2026-12-10 UTC (11 December Sydney) — polynomial reductions between raw and typed SAT
+
+- **Start and readiness.** Fetched live `main` at
+  `2a84a83ef3792614b399cdc5b79fda4938fb4c58` in `solresol/lean-np-hardness`.
+  The clean generated `work` branch was 20 commits behind it. Preserved
+  `work` and established tracking `main` at the verified descendant in the
+  sole worktree. The other live branch still ended with the October README
+  change. No other local Lean build was running. Created absent run memory
+  and used the fetched journal for continuity. Verified the saved Start
+  deployment and sourced the shared runtime. Toolchain, manifest and Lake
+  configuration matched the starting revision. Verified elan 4.2.4, Lean
+  4.35.0 (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Installed the nine
+  pinned dependencies only in this target's `.lake`, verified all origins,
+  revisions and clean tracked sources, reused 2,325 cached archives and
+  checked all nine direct mathlib imports. Builds used the published runner
+  with two Lean threads, 2 GiB disk reserve, 12 GiB group RSS and a
+  30-minute command limit.
+- **Increment.** In `RawCNFReductions.lean`, `wordLanguage` defines
+  membership independently of normalization as the image of the typed
+  yes-instances under `Formula.encode`. Encoder injectivity gives
+  `accepts_encode_iff`. For every fixed width, `exactKSAT_toFormula_iff`
+  uses satisfiability of a normalized yes-instance to recover its original
+  formula. This covers malformed words and retains the positive-width guard
+  and repeated occurrences. `satToTyped` and `exactKToTyped` reuse the
+  cubic normalizer. In the opposite direction, `encodeComputableInPolyTime`
+  instantiates mathlib's identity machine on the already supplied bits with
+  polynomial `1`. It witnesses `satToRaw` and `exactKToRaw`. The two width-three
+  specializations transport the exact 3-SAT verifier and hardness theorem.
+  `rawSAT_NPComplete` and `rawExactThreeSAT_NPComplete` give both
+  classifications over arbitrary bit strings. Updated root and audit
+  imports, README, roadmap and theorem status.
+- **Comparison and proof experiment.** Read the Coq sibling's
+  `SourceAdapter.v` and `CompilerComplexity.v` and the separate read-only
+  complexity library checkout at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`.
+  Its `kSAT.v` uses the same positive-width guard and counts literal
+  occurrences. Lean's bit-level cost and correctness use Lean witnesses.
+  The new module built on the first attempt. An auxiliary edge-case check
+  initially tried field notation on a list literal, which elaborated as
+  `List.encode`. Using `Formula.encode []` and `Formula.encode [[]]` and
+  specifying the predicates in those examples resolved the elaboration errors.
+- **Verification.** Targeted build passed 1,470 jobs and full `lake build`
+  passed 2,528 jobs. All 1,078 axiom queries matched their reports, including
+  12 axiom-free declarations. All eleven new audits use only `propext`,
+  `Classical.choice` and `Quot.sound`. The 188-file Lean/config scan found
+  only the existing explanatory `proof_wanted` comment at
+  `PolytimeReduction.lean:43`. Six auxiliary Lean examples checked the
+  empty conjunction, width zero, a canonical empty clause, repeated literals,
+  a satisfiable width-two clause and a trailing-bit rejection at every width.
+  Evidence is in `/tmp/np1211-target.log`, `/tmp/np1211-full.log`,
+  `/tmp/np1211-verified.json` and `/tmp/np1211-cases2.log`.
+- **Ending state and next experiment.** Verified on tracking `main` with no
+  proof blocker. The shared run memory records the commit and remote comparison
+  after push. Next compose the explicit raw SAT to raw exact 3-SAT map through
+  normalization, dense renaming, the unary `ChainMachine.reduction`, binary
+  conversion and final encoding. Identify its output on arbitrary raw inputs
+  and carry the composed polynomial bound in their original bit length.

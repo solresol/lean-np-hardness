@@ -491,8 +491,11 @@ for those membership results.
   `MachineAdapters.RawCNF.computableInPolyTime` now converts every raw word
   into a typed binary CNF formula. The machine preserves the original
   encoding on success and emits the encoding of `[[]]` on rejection.
-  Next bundle raw binary SAT and exact 3-SAT as languages and construct
-  the reductions in both directions using this adapter and the formula encoder.
+  `RawCNF.satToTyped` and `satToRaw` now give both polynomial reductions
+  for SAT. `exactKToTyped` and `exactKToRaw` do the same at each fixed width.
+  Typed-to-raw encoding takes one TM2 step on the existing formula bits.
+  `rawSAT_NPComplete` and `rawExactThreeSAT_NPComplete` transfer the typed
+  results to languages on all bit strings.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

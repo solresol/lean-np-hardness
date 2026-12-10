@@ -28,6 +28,7 @@ import LeanNPHardness.CanonicalRowBodyMachine
 import LeanNPHardness.CanonicalCNFMachine
 import LeanNPHardness.CanonicalCNFDecider
 import LeanNPHardness.RawCNFAdapter
+import LeanNPHardness.RawCNFReductions
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
@@ -527,6 +528,17 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.encode_toFormula
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.outputsInTime
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.computableInPolyTime
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.accepts_encode_iff
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exactKSAT_toFormula_iff
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.encodeComputableInPolyTime
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.satToTyped
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.satToRaw
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exactKToTyped
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exactKToRaw
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exactThreeToTyped
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exactThreeToRaw
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.rawSAT_NPComplete
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.rawExactThreeSAT_NPComplete
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_of_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff

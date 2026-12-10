@@ -961,6 +961,11 @@ The initial checked layer contains:
   a typed formula. Its machine leaves a valid encoding unchanged and emits
   the encoding of one empty clause on malformed input. `RawCNF.satisfiable_iff`
   identifies the words whose resulting formula is satisfiable.
+  `RawCNF.rawSAT` and `RawCNF.rawExactKSAT k` accept precisely the canonical
+  encodings of typed yes-instances. The normalizer and one-step identity
+  machine give polynomial reductions in both directions. Pulling back the
+  typed verifiers and transporting typed hardness yields
+  `RawCNF.rawSAT_NPComplete` and `RawCNF.rawExactThreeSAT_NPComplete`.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.
