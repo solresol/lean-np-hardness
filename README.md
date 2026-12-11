@@ -966,6 +966,11 @@ The initial checked layer contains:
   machine give polynomial reductions in both directions. Pulling back the
   typed verifiers and transporting typed hardness yields
   `RawCNF.rawSAT_NPComplete` and `RawCNF.rawExactThreeSAT_NPComplete`.
+  The explicit reduction `RawCNF.satToExactThree` maps a canonical input
+  to the binary encoding of `Chain.chainThree f.denseRename`. Malformed
+  input maps to the same transformation of the unsatisfiable `[[]]`.
+  `RawCNF.toExactThreeOutputsInTime` bounds the complete computation in
+  the length of the original word, including binary conversion and transfers.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

@@ -7841,3 +7841,62 @@ avoid failed routes, and choose a materially different experiment when blocked.
   normalization, dense renaming, the unary `ChainMachine.reduction`, binary
   conversion and final encoding. Identify its output on arbitrary raw inputs
   and carry the composed polynomial bound in their original bit length.
+
+## 2026-12-11 UTC (12 December Sydney) — raw SAT to raw exact 3-SAT in original input bits
+
+- **Start and readiness.** Verified live `solresol/lean-np-hardness` main at
+  `6a64bef0cd8980114162c75c92df2599c5094292`. The sole worktree was clean.
+  Preserved generated `work` at `d57008f` after checking ancestry and
+  established tracking `main`. No concurrent local researcher was evident.
+  The fresh snapshot lacked run memory, so this run created it and read
+  the fetched journal. Verified the saved Start deployment, sourced the
+  published runtime, checked Lean 4.35.0 (`eb6cafb7290e`), Lake
+  5.0.0-src+eb6cafb, elan 4.2.4 and all three configuration hashes. Installed
+  the nine exact manifest revisions in this checkout's own `.lake`, checked
+  their origins and clean tracked sources, and restored 2,325 existing
+  archives. All nine direct mathlib imports passed. The published build
+  guard used two Lean threads, 2 GiB reserve, 12 GiB group RSS and 30 minutes.
+- **Increment.** In `RawSATToThreeSAT.lean`, executable `RawCNF.toExactThree`
+  maps a canonical formula to the binary encoding of
+  `Chain.chainThree f.denseRename`. Malformed input maps to the chain for
+  one empty clause. `toExactThree_spec` identifies the strict decode and
+  proves width three, and `toExactThree_correct` proves the independent
+  membership equivalence. `typedToExactThreeWordComputableInPolyTime`
+  composes dense renaming, unary splitting, binary conversion and encoding.
+  The normalized input has at most `N + 4` bits, since its fallback is four
+  bits. For original input length `N`, `toExactThreeOutputsInTime` bounds
+  the canonical TM2 halt by `T(N + 4) + 4(N + 4) + 4 + D(N)`, where `T` is
+  the typed composition polynomial and `D` the cubic normalizer bound.
+  `satToExactThree` packages the word map, equivalence and machine.
+  Updated root and audit imports, README, roadmap and theorem status.
+- **Comparison and proof experiments.** Consulted the sibling's
+  `SourceAdapter.v` and `CompilerComplexity.v` and the separate read-only
+  complexity checkout at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`.
+  Its `kSAT.v` counts literal occurrences and `kSAT_to_SAT.v` uses a fixed
+  rejecting instance and charges encoded size. The Lean bit and TM2
+  bounds use local proofs. Inferring the final typed composition from its
+  expected result unfolded `Formula.encode` too far. Naming the intermediate
+  encoding and the component maps fixed elaboration. The outer step uses
+  `compositionMachine_outputsInTime` with the actual normalized word.
+  Applying polynomial monotonicity at its explicit endpoints and adding the
+  transfer inequality avoids an arithmetic tactic treating beta-equivalent
+  evaluations as independent. Specifying the concrete machine and original
+  word length resolved the remaining alphabet and encoding projections.
+- **Verification and ending state.** Targeted build passed 1,516 jobs and
+  full `lake build` passed 2,529. All 1,087 axiom reports matched their
+  queries. Twelve are axiom-free and all nine new reports use only
+  `propext`, `Classical.choice` and `Quot.sound`. Scanned 189 Lean/config
+  files. The only match was the existing explanatory `proof_wanted` comment
+  at `PolytimeReduction.lean:43`. Executable checks used permissive decode
+  plus exact re-encoding, clause lengths and exhaustive assignments on
+  occurring variables. All 1,023 bit strings of lengths zero through nine,
+  seven targeted formulas and both trailing bits on each passed. Cases
+  include empty conjunction and clause, opposite units, repeats and a
+  sparse variable numbered `2^128`. Build and audit evidence is in
+  `/tmp/np1212-{target4,full,final-build}.log` and
+  `/tmp/np1212-verified.json`. Verified increment on tracking `main`.
+  Run memory records its commit and live post-push comparison.
+- **Next experiment.** Prove the chain emits exactly two tail clauses, three
+  more per source clause, and one per literal occurrence. Combine that
+  count with bounds on dense and fresh variable indices to give a direct
+  bound on the final binary output length in the original raw bits.

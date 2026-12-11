@@ -495,7 +495,10 @@ for those membership results.
   for SAT. `exactKToTyped` and `exactKToRaw` do the same at each fixed width.
   Typed-to-raw encoding takes one TM2 step on the existing formula bits.
   `rawSAT_NPComplete` and `rawExactThreeSAT_NPComplete` transfer the typed
-  results to languages on all bit strings.
+  results to languages on all bit strings. `RawCNF.satToExactThree` now
+  reduces between the two raw languages directly. It normalizes the word,
+  renames variables densely, splits each clause and emits canonical binary
+  exact 3-CNF. Its finite TM2 bound is evaluated at the original bit length.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational
