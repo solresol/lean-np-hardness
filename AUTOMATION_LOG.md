@@ -7900,3 +7900,59 @@ avoid failed routes, and choose a materially different experiment when blocked.
   more per source clause, and one per literal occurrence. Combine that
   count with bounds on dense and fresh variable indices to give a direct
   bound on the final binary output length in the original raw bits.
+
+## 2026-12-12 UTC (13 December Sydney) — direct binary size of the raw exact-three reduction
+
+- **Start and readiness.** Fetched `solresol/lean-np-hardness` main at
+  `7c033475bbf28c8ecb3533f7dcba83084182c1f6`. The sole worktree was
+  clean and no local build was active. Preserved generated `work` at
+  `d57008f` and established tracking `main` after checking ancestry.
+  Created missing run memory and used the fetched journal for continuity.
+  Verified the Start deployment and sourced the published runtime. Elan
+  4.2.4, Lean 4.35.0 (`eb6cafb7290e`), Lake 5.0.0-src+eb6cafb and all
+  three configuration hashes matched. Installed the nine exact manifest
+  revisions only in this checkout's `.lake`, checked their origins and
+  clean tracked sources, reused 2,325 cached archives, and checked the nine
+  direct mathlib imports. Used the published two-thread runner with its
+  2 GiB disk reserve, 12 GiB process-group RSS cap and 30-minute limit.
+- **Increment.** In `RawSATToThreeSATSize.lean`, `Chain.chainThree_length`
+  counts one output clause per literal occurrence, three per input clause
+  and two for the tail. With `L` occurrences and `C` clauses,
+  `chainThree_dense_var_le` bounds the index of every emitted variable by
+  `2L + 4C + 3`. The source headers and frames give
+  `Formula.length_add_vars_length_le_encodedSize`.
+  `Formula.exactThree_encode_length_le` charges one outer count frame,
+  a five-bit header per triple and three framed packed literals per triple.
+  For `N` original bits and `K = max(5, 3N + 2)`,
+  `RawCNF.toExactThree_length_le` gives at most
+  `2 · bits(K) + 1 + K · (8 + 6 · bits(4K + 1))` output bits.
+  The five-row fallback covers even the zero-length input. Added the root
+  and audit imports and updated the README, roadmap and theorem status.
+- **Comparison and proof experiments.** Read the Coq sibling's
+  `SourceAdapter.v` and `CompilerComplexity.v`, and `kSAT.v` in a separate
+  read-only checkout of the pinned library at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8`. They distinguish occurrence
+  width from numeric variable bounds. Lean's binary bound uses its own
+  encoder. Unfolding `Literal.var` globally hid the induction hypothesis
+  on arbitrary literals. Splitting membership at the row append first
+  preserved it. Keeping the tail's sum of `Clause.encodedSize` folded
+  let occurrence and header bounds add directly in the source-size proof.
+- **Verification and ending state.** Targeted build passed 1,517 jobs with
+  no new-module warnings. Full `lake build` passed 2,530 jobs. All 1,092
+  axiom queries matched their reports, including 12 axiom-free declarations.
+  The clause-count theorem uses only `propext` and `Quot.sound`. The four
+  other new reports also use `Classical.choice`. The scan of 190 Lean/config
+  files found only the existing explanatory `proof_wanted` comment at
+  `PolytimeReduction.lean:43`. Checked all 2,047 bit strings through length
+  ten and 21 targeted canonical and trailing-bit cases, including repeated
+  empty clauses, repeated literals and a variable numbered `2^128`. Each
+  output passed independent re-encoding, clause count, exact width, maximum
+  index and bit-bound checks. The empty raw word emitted 139 bits.
+  Evidence is in `/tmp/np1213-full.log`, `/tmp/np1213-final-cases.log` and
+  `/tmp/np1213-verification.json`. Verified on tracking `main` with no proof
+  blocker. Run memory records the commit and post-push remote comparison.
+- **Next experiment.** Test sharpness on `List.replicate n []`. Its canonical
+  input uses one bit per empty clause plus the outer count frame. Each
+  successive block starts four variable indices higher. Lower-bound the
+  frames in the last half of the blocks to establish a matching worst-case
+  binary output-size lower bound.

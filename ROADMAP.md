@@ -499,6 +499,9 @@ for those membership results.
   reduces between the two raw languages directly. It normalizes the word,
   renames variables densely, splits each clause and emits canonical binary
   exact 3-CNF. Its finite TM2 bound is evaluated at the original bit length.
+  `RawCNF.toExactThree_length_le` gives a direct output-size bound of order
+  `N log N` for `N` original bits. It charges the exact clause count and the
+  binary digit lengths of dense and fresh variable indices.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

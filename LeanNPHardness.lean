@@ -115,6 +115,7 @@ import LeanNPHardness.CanonicalCNFDecider
 import LeanNPHardness.RawCNFAdapter
 import LeanNPHardness.RawCNFReductions
 import LeanNPHardness.RawSATToThreeSAT
+import LeanNPHardness.RawSATToThreeSATSize
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding

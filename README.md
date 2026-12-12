@@ -971,6 +971,11 @@ The initial checked layer contains:
   input maps to the same transformation of the unsatisfiable `[[]]`.
   `RawCNF.toExactThreeOutputsInTime` bounds the complete computation in
   the length of the original word, including binary conversion and transfers.
+  `RawCNF.toExactThree_length_le` bounds the output itself. For `N` input
+  bits, let `K = max(5, 3N + 2)`. The word has at most
+  `2 · bits(K) + 1 + K · (8 + 6 · bits(4K + 1))` bits, where `bits`
+  is the binary digit count. Each literal occurrence contributes one output
+  clause, each source clause contributes three more, and the tail adds two.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.
