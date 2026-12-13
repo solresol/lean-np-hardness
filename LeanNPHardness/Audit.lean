@@ -31,6 +31,7 @@ import LeanNPHardness.RawCNFAdapter
 import LeanNPHardness.RawCNFReductions
 import LeanNPHardness.RawSATToThreeSAT
 import LeanNPHardness.RawSATToThreeSATSize
+import LeanNPHardness.RawSATToThreeSATLowerBound
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
@@ -555,6 +556,9 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Formula.length_add_vars_length_le_encodedSize
 #print axioms LeanNPHardness.CNF.Formula.exactThree_encode_length_le
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_length_le
+#print axioms LeanNPHardness.CNF.Formula.encode_replicate_empty_length
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_replicate_empty_length_ge
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exists_replicate_empty_toExactThree_length_ge
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_of_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff

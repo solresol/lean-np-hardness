@@ -976,6 +976,12 @@ The initial checked layer contains:
   `2 · bits(K) + 1 + K · (8 + 6 · bits(4K + 1))` bits, where `bits`
   is the binary digit count. Each literal occurrence contributes one output
   clause, each source clause contributes three more, and the tail adds two.
+  The worst-case output size on inputs of at most `N` bits is
+  of order `N log N`. For every `N ≥ 13`,
+  `RawCNF.exists_replicate_empty_toExactThree_length_ge` gives a canonical
+  input within budget whose output has at least `N · (2 · bits(N) + 1)`
+  bits. Each empty clause costs one input body bit and introduces nine
+  literal frames, with fresh variable indices increasing by four per block.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

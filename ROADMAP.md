@@ -502,6 +502,9 @@ for those membership results.
   `RawCNF.toExactThree_length_le` gives a direct output-size bound of order
   `N log N` for `N` original bits. It charges the exact clause count and the
   binary digit lengths of dense and fresh variable indices.
+  `RawCNF.exists_replicate_empty_toExactThree_length_ge` matches that
+  order for every input budget `N ≥ 13`. Repeated empty clauses fit in
+  the budget and force at least `N · (2 · bits(N) + 1)` output bits.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

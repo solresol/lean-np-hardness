@@ -7956,3 +7956,63 @@ avoid failed routes, and choose a materially different experiment when blocked.
   successive block starts four variable indices higher. Lower-bound the
   frames in the last half of the blocks to establish a matching worst-case
   binary output-size lower bound.
+
+## 2026-12-13 UTC (14 December Sydney) — sharp worst-case bit size of the raw exact-three map
+
+- **Start and readiness.** The sole worktree of `solresol/lean-np-hardness`
+  was clean at `6129b567bd65cb06e1c6b1148fba2f60a0973901`, also the live
+  main. Preserved generated `work` at that commit and established tracking
+  `main` after checking ancestry. The shared run memory was absent on this
+  snapshot. Created it and read the fetched journal. Verified the saved
+  Start deployment, the toolchain, manifest and Lake options against the
+  starting commit, elan 4.2.4, Lean 4.35.0 at `eb6cafb7290e` and Lake
+  5.0.0-src+eb6cafb. Installed all nine exact revisions in this target's
+  own `.lake`. All origins matched the archive receipt and all tracked
+  dependency sources were clean. Restored 2,325 existing archives, with
+  no downloads, and checked all nine direct mathlib imports. Builds used
+  the published two-thread runner, 2 GiB disk reserve, 12 GiB process-group
+  RSS cap and 30-minute limit.
+- **Increment.** In `RawSATToThreeSATLowerBound.lean`,
+  `Formula.encode_replicate_empty_length` gives exactly
+  `n + 2 · bits(n) + 1` input bits for `n` empty clauses.
+  `RawCNF.toExactThree_replicate_empty_length_ge` charges nine literal
+  frames per block for any suffix of that family. After skipping `s`
+  empty clauses the next fresh base is `1 + 4s`, so each of those packed
+  literals costs at least the frame for `2(1 + 4s)`.
+  `RawCNF.exists_replicate_empty_toExactThree_length_ge` gives, for every
+  budget `N ≥ 13`, a canonical word of length at most `N` whose output has
+  at least `N · (2 · bits(N) + 1)` bits. Take `m = (N − 1) / 6` with
+  natural division and charge the last half of `2m` empty clauses.
+  The first half ensures each charged packed code is at least `N`, and the
+  last half supplies at least `N` such frames. The prior upper bound now
+  gives tight worst-case output size for inputs of at most `N` bits.
+  Added root and audit imports and synchronized README, roadmap and status.
+- **Comparison and proof route.** Consulted the sibling's `SourceAdapter.v`
+  and `CompilerComplexity.v` plus the separate Coq comparison checkout of
+  `kSAT.v` at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`. The Coq
+  occurrence-width and encoded-size measures distinguish different costs.
+  The lower bound uses the Lean chain, packed indices and binary frames.
+  Tracking the sum of encoded row bodies makes prefix removal monotone
+  without comparing changing outer headers. The suffix induction works for
+  every split, and `Nat.size_le.mpr Nat.lt_two_pow_self` bounds the input
+  header in the final budget calculation. The first targeted build passed.
+- **Verification and ending state.** The targeted build passed 1,518 jobs
+  and full `lake build` passed 2,531 jobs. All 1,095 axiom queries matched
+  their reports. Twelve are axiom-free. All three new declarations use only
+  `propext`, `Classical.choice` and `Quot.sound`. The scan of 191 Lean/config
+  files found only the existing explanatory `proof_wanted` comment at
+  `PolytimeReduction.lean:43`. Checked the bundled map's definitional
+  agreement with the executable entry point. An independent encoder using
+  bit tests compared every output bit on 72 empty-clause counts and checked
+  every split at each count. Executable checks covered 250 budgets from 13
+  through selected power-of-two boundaries at 1,025 and the malformed empty
+  word. At budget 13 the witness has four empty clauses, 11 input bits and
+  489 output bits. Evidence is in `/tmp/np1214-{target,full,cases}.log`.
+  The increment was verified on tracking `main` with no proof blocker.
+  Run memory records the commit and post-push live comparison.
+- **Next experiment.** Use
+  `MachineRuntime.outputsInTime_output_length_le` on the same witnesses.
+  For a fixed finite TM2 computing this exact map, subtract the input
+  allowance and bound `time · machinePushBound` below by
+  `2 · N · bits(N)` in the worst case. State the resulting machine runtime
+  lower bound separately from emitted size.
