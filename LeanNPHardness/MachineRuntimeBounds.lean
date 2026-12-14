@@ -195,6 +195,13 @@ theorem outputsInTime_output_length_le (tm : FinTM2)
     Nat.add_le_add_right initialOutputLength _
   simpa [haltList] using boundedRun.trans relaxedBound
 
+/-- Output growth charged to the actual halting step count. -/
+theorem outputs_output_length_le {tm : FinTM2}
+    {input : List (tm.Γ tm.k₀)} {output : List (tm.Γ tm.k₁)}
+    (run : TM2Outputs tm input (some output)) :
+    output.length ≤ input.length + run.steps * machinePushBound tm :=
+  outputsInTime_output_length_le tm input output run.steps ⟨run, le_rfl⟩
+
 /-- Polynomial-time computation in mathlib's TM2 model entails an explicit
 encoded-result-size bound. The multiplier is a constant determined solely by
 the finite machine program. -/

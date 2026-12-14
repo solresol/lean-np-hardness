@@ -505,6 +505,10 @@ for those membership results.
   `RawCNF.exists_replicate_empty_toExactThree_length_ge` matches that
   order for every input budget `N ≥ 13`. Repeated empty clauses fit in
   the budget and force at least `N · (2 · bits(N) + 1)` output bits.
+  `RawCNF.exists_replicate_empty_toExactThree_steps_ge` charges the
+  excess bits to actual TM2 steps using each machine's per-step push
+  bound. `exists_replicate_empty_toExactThree_steps_gt_affine` gives a
+  canonical counterexample to every affine time bound for the word map.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

@@ -8016,3 +8016,56 @@ avoid failed routes, and choose a materially different experiment when blocked.
   allowance and bound `time · machinePushBound` below by
   `2 · N · bits(N)` in the worst case. State the resulting machine runtime
   lower bound separately from emitted size.
+
+## 2026-12-14 UTC (15 December Sydney) — actual TM2 step lower bound for the raw exact-three map
+
+- **Start and readiness.** Fetched `solresol/lean-np-hardness` main at
+  `29e2e642c58e3670f5bd0a965107a0f8fa1a2fb9`. The only worktree was
+  clean, with no concurrent build. Preserved generated `work` at
+  `d57008f` and established tracking `main` after checking ancestry.
+  Recreated missing run memory from the fetched journal. Verified the
+  Start deployment, sourced the shared runtime, and checked elan 4.2.4,
+  Lean 4.35.0 (`eb6cafb7290e`), Lake 5.0.0-src+eb6cafb and the three
+  config hashes. Installed nine exact dependency revisions in this
+  checkout's own `.lake`. Their origins and HEADs match the shared archive
+  receipt and their tracked sources are clean. Restored 2,325 existing
+  archives and checked the nine direct mathlib imports. Used the published
+  two-thread guard with 2 GiB disk reserve, 12 GiB RSS and 30 minutes per command.
+- **Increment.** `MachineRuntime.outputs_output_length_le` specializes the
+  stack-growth bound to the exact count in a `TM2Outputs` halting witness.
+  In `RawSATToThreeSATRuntimeLowerBound.lean`,
+  `RawCNF.exists_replicate_empty_toExactThree_steps_ge` gives one canonical
+  word for every bit budget `N ≥ 13`, independently of the machine. Its input
+  fits the budget and every finite TM2 computing the specified word map
+  satisfies `steps · machinePushBound ≥ 2 · N · bits(N)` on it. The input
+  allowance covers coincident input and output stacks. For any fixed
+  machine, slope and intercept, `exists_replicate_empty_toExactThree_steps_gt_affine`
+  gives a canonical input exceeding that affine bound in its own bit length.
+  Added root and Audit imports and updated README, roadmap and theorem status.
+- **Comparison and proof route.** Consulted the Coq sibling's
+  `CompilerComplexity.v` and `SourceAdapter.v` and the library's
+  `Complexity/Definitions.v` at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`
+  in a separate comparison checkout. Coq packages encoded result size and
+  time separately. The Lean lower bound uses the TM2 step witness directly.
+  In the first target build, `omega` treated steps on a local word and its
+  expanded encoding as distinct terms. Commuting the input allowance and
+  cancelling it with `Nat.le_of_add_le_add_right` resolved the goal.
+  For the affine corollary, a power-of-two budget makes its digit count
+  exceed the affine coefficients times the machine push bound.
+- **Verification and ending state.** Targeted build passed 1,519 jobs and
+  full `lake build` passed 2,532 jobs. Matched all 1,098 axiom queries to
+  their reports. Twelve are axiom-free and the three new reports use only
+  `propext`, `Classical.choice` and `Quot.sound`. Scanned 192 Lean/config
+  files. The sole match was the existing explanatory `proof_wanted` comment
+  in `PolytimeReduction.lean:43`. Integration checks specialized both
+  the actual-count bound and the obstruction to an affine time envelope
+  to the published machine. Executable checks confirmed excess output
+  length at 17 budgets from 13 through 257, including power-of-two
+  boundaries. At budget 13 the witness has 11 input bits and 489 output bits.
+  The build logs and integration check are in `/tmp/np1215-{target2,full,integration}.log`.
+  Verified on tracking `main` with no proof blocker. Run memory records the
+  resulting commit and live post-push comparison.
+- **Next experiment.** Prove a matching step lower bound on satisfiable
+  inputs using repeated positive unit clauses on variable zero. Each
+  source row has fixed encoded length and advances the chain's fresh base
+  by six. Charge the fresh literal frames in the last half of the blocks.

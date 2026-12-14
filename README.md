@@ -982,6 +982,11 @@ The initial checked layer contains:
   input within budget whose output has at least `N · (2 · bits(N) + 1)`
   bits. Each empty clause costs one input body bit and introduces nine
   literal frames, with fresh variable indices increasing by four per block.
+  On that same input, every finite TM2 computing this word map takes
+  enough steps that `steps · machinePushBound ≥ 2 · N · bits(N)`. The
+  input can already occupy the output stack, so only the growth beyond
+  its original length is charged. Each machine has a fixed push bound,
+  giving a worst-case running time of at least order `N log N`.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.
