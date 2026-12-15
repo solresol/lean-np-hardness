@@ -509,6 +509,10 @@ for those membership results.
   excess bits to actual TM2 steps using each machine's per-step push
   bound. `exists_replicate_empty_toExactThree_steps_gt_affine` gives a
   canonical counterexample to every affine time bound for the word map.
+  `RawCNF.exists_replicate_positiveUnit_toExactThree_steps_ge` now gives
+  the same step bound and budget threshold on satisfiable inputs. A single
+  assignment satisfies every repeated positive unit clause, while the
+  increasing fresh indices force the emitted frames to grow.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

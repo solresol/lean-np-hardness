@@ -19,16 +19,43 @@ theorem CNF.Formula.encode_replicate_empty_length (n : ℕ) :
     List.map_replicate, empty, List.sum_replicate_nat, Nat.mul_one,
     natWireSize, encodeNat_length_eq_size, Nat.add_comm n]
 
-namespace MachineAdapters.RawCNF
+namespace CNF.Chain
 
-private def emptyBodyBits (v n : ℕ) : ℕ :=
-  ((Chain.out v (List.replicate n [])).map Clause.encodedSize).sum
+private def bodyBits (c : Clause ℕ) (v n : ℕ) : ℕ :=
+  ((out v (List.replicate n c)).map Clause.encodedSize).sum
 
-private theorem emptyBodyBits_succ (v n : ℕ) :
-    emptyBodyBits v (n + 1) =
-      ((Chain.block v []).map Clause.encodedSize).sum + emptyBodyBits (v + 4) n := by
-  rw [emptyBodyBits, List.replicate_succ, Chain.out, List.map_append, List.sum_append_nat]
+private theorem bodyBits_succ (c : Clause ℕ) (v n : ℕ) :
+    bodyBits c v (n + 1) =
+      ((block v c).map Clause.encodedSize).sum + bodyBits c (v + 2 * (c.length + 2)) n := by
+  rw [bodyBits, List.replicate_succ, out, List.map_append, List.sum_append_nat]
   rfl
+
+/-- Skip a prefix of repeated clauses, then charge a uniform bit cost to each
+remaining block. The closing rows and the bits in the skipped prefix are free. -/
+theorem replicate_suffix_bits_le (c : Clause ℕ) (v skip n cost : ℕ)
+    (charge : ∀ w, v + 2 * (c.length + 2) * skip ≤ w →
+      cost ≤ ((block w c).map Clause.encodedSize).sum) :
+    n * cost ≤ ((out v (List.replicate (skip + n) c)).map Clause.encodedSize).sum := by
+  change n * cost ≤ bodyBits c v (skip + n)
+  induction skip generalizing v with
+  | zero =>
+    simp only [Nat.mul_zero, Nat.add_zero, Nat.zero_add] at *
+    induction n generalizing v with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.succ_mul, bodyBits_succ, Nat.add_comm (n * cost)]
+      exact Nat.add_le_add (charge v le_rfl) (ih _ (fun w hw => charge w (by omega)))
+  | succ skip ih =>
+    rw [Nat.succ_add, bodyBits_succ]
+    apply Nat.le_trans ?_ (Nat.le_add_left _ _)
+    apply ih
+    intro w hw
+    apply charge
+    simpa only [Nat.mul_succ, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using hw
+
+end CNF.Chain
+
+namespace MachineAdapters.RawCNF
 
 private theorem emptyBlock_frames_le (v code : ℕ) (h : code ≤ 2 * v) :
     9 * natWireSize code ≤ ((Chain.block v []).map Clause.encodedSize).sum := by
@@ -41,23 +68,6 @@ private theorem emptyBlock_frames_le (v code : ℕ) (h : code ≤ 2 * v) :
     Literal.toNat]
   omega
 
-private theorem emptyBody_frames_le (v n code : ℕ) (h : code ≤ 2 * v) :
-    n * (9 * natWireSize code) ≤ emptyBodyBits v n := by
-  induction n generalizing v with
-  | zero => simp
-  | succ n ih =>
-    rw [Nat.succ_mul, emptyBodyBits_succ, Nat.add_comm (n * _)]
-    exact Nat.add_le_add (emptyBlock_frames_le v code h) (ih (v + 4) (by omega))
-
-private theorem emptyBody_skip_le (v skip n : ℕ) :
-    emptyBodyBits (v + 4 * skip) n ≤ emptyBodyBits v (skip + n) := by
-  induction skip generalizing v with
-  | zero => simp
-  | succ skip ih =>
-    rw [Nat.succ_add, emptyBodyBits_succ,
-      show v + 4 * (skip + 1) = (v + 4) + 4 * skip by omega]
-    exact (ih (v + 4)).trans (Nat.le_add_left _ _)
-
 /-- After skipping the first empty blocks, charge all nine literal frames
 per remaining block at the smallest packed index in that suffix. -/
 theorem toExactThree_replicate_empty_length_ge (skip n : ℕ) :
@@ -65,8 +75,12 @@ theorem toExactThree_replicate_empty_length_ge (skip n : ℕ) :
       (toExactThree (Formula.encode (List.replicate (skip + n) []))).length := by
   rw [toExactThree_encode, Formula.encode_length, Formula.encodedSize_eq]
   simp only [Formula.denseRename, Formula.rename, List.map_replicate, List.map_nil]
-  exact ((emptyBody_frames_le (1 + 4 * skip) n _ (Nat.le_refl _)).trans
-    (emptyBody_skip_le 1 skip n)).trans (Nat.le_add_left _ _)
+  apply Nat.le_trans ?_ (Nat.le_add_left _ _)
+  apply Chain.replicate_suffix_bits_le
+  intro w hw
+  apply emptyBlock_frames_le
+  change 1 + 4 * skip ≤ w at hw
+  omega
 
 /-- For every bit budget of at least thirteen, some canonical input consisting
 of empty clauses fits the budget and emits at least `budget * (2 * budget.size + 1)` bits. -/

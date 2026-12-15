@@ -8069,3 +8069,56 @@ avoid failed routes, and choose a materially different experiment when blocked.
   inputs using repeated positive unit clauses on variable zero. Each
   source row has fixed encoded length and advances the chain's fresh base
   by six. Charge the fresh literal frames in the last half of the blocks.
+
+## 2026-12-15 UTC (16 December Sydney) — the raw exact-three step lower bound on satisfiable inputs
+
+- **Start.** Fetched clean `solresol/lean-np-hardness` main at
+  `3d3eae544c26371680972b9a5667a6a26df182a4` after checking ancestry
+  from generated `work` at `d57008f`. Preserved that branch. The published
+  snapshot lacked run memory and a target `.lake`. Created the memory file,
+  read the fetched journal, verified the Start deployment, and sourced
+  the shared runtime. The toolchain, manifest and Lake options matched
+  the starting commit. Elan 4.2.4, Lean 4.35.0, Lake and all nine exact
+  dependency revisions and origins checked out. Their tracked sources were
+  clean. Restored 2,325 existing archives with zero downloads and checked
+  all nine direct mathlib imports. Used the published two-thread runner
+  with a 2 GiB disk reserve, 12 GiB RSS limit and 30 minutes per command.
+- **Checked increment.** `RawCNF.exists_replicate_positiveUnit_toExactThree_steps_ge`
+  gives, for each budget `N ≥ 13`, one raw SAT yes-instance of at most
+  `N` bits on which every finite TM2 computing the exact word map needs
+  `steps · machinePushBound ≥ 2 · N · bits(N)`. The affine corollary
+  quantifies over the machine's own slope and intercept. The new
+  `RawSATToThreeSATUnitLowerBound` module proves acceptance by the
+  all-true assignment, the exact input length and the separate output
+  lower bound. Each unit block has eleven fresh literal occurrences and
+  advances the fresh base by six. For `N ≥ 101` take twice
+  `m = (N − 1) / 10` rows and charge the last `m`. Two, five and ten
+  rows cover budgets 13–26, 27–48 and 49–100 respectively. The generalized
+  `Chain.replicate_suffix_bits_le` also recovers the earlier empty-clause
+  bound. Updated the root, Audit, README, roadmap and theorem status.
+- **Comparison and experiments.** Read the sibling's `SourceAdapter.v`
+  and `CompilerComplexity.v`, and `SAT.v` and `kSAT.v` in a separate
+  comparison checkout at the pinned `14b5f413d2fb7adecde79c5451b483f9a1af59a8`.
+  Their list semantics preserve repeated clauses and literal occurrences.
+  The eleven-frame estimate is uniform in the renamed source literal,
+  so it needs no dictionary-index computation. A build started before the
+  new module was wired in missed its import and was rerun. Reducing whole
+  output bit lists for the three short-budget checks exceeded Lean's
+  recursion depth. Rewriting to `Formula.encodedSize_eq` let ordinary
+  kernel `decide` check all three within the default limits.
+- **Verification and ending state.** Target build passed 1,520 jobs and the
+  full build passed 2,533. Matched all 1,105 axiom reports to their
+  queries. Twelve are axiom-free and the seven new reports use only
+  `propext`, `Classical.choice` and `Quot.sound`. The scan of 193 Lean
+  and configuration files found only the pre-existing explanatory
+  `proof_wanted` comment. Independent frame counts, decoded width and an
+  explicit output assignment agreed for 0–48 rows. All 159 budget tests
+  passed, including the three interval changes and power-of-two boundaries.
+  At budget 13 two rows use 13 input bits and emit 313 bits. The actual-step
+  theorem specialized to the published polynomial-time machine. Evidence is
+  in `/tmp/np1216-{target2,full,cases}.log`. Verified on tracking `main`
+  with no proof blocker. Run memory records the commit and post-push comparison.
+- **Next experiment.** Try a single long satisfiable clause containing
+  repeated positive literals on zero. Count the two fresh literal frames
+  per link in `Chain.chain` to test whether the same asymptotic obstruction
+  persists with only one source clause.

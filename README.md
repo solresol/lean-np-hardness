@@ -987,6 +987,11 @@ The initial checked layer contains:
   input can already occupy the output stack, so only the growth beyond
   its original length is charged. Each machine has a fixed push bound,
   giving a worst-case running time of at least order `N log N`.
+  The same bound holds on satisfiable inputs alone. For every budget
+  `N ≥ 13`, `RawCNF.exists_replicate_positiveUnit_toExactThree_steps_ge`
+  gives a witness made of repeated positive unit clauses on variable zero.
+  Each clause costs four input bits and emits eleven fresh literal frames.
+  At budget 13, two such clauses use 13 bits and emit 313 bits.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.
