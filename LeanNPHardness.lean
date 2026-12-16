@@ -117,6 +117,7 @@ import LeanNPHardness.RawCNFReductions
 import LeanNPHardness.RawSATToThreeSAT
 import LeanNPHardness.RawSATToThreeSATSize
 import LeanNPHardness.RawSATToThreeSATLowerBound
+import LeanNPHardness.RawSATToThreeSATClauseLowerBound
 import LeanNPHardness.RawSATToThreeSATUnitLowerBound
 import LeanNPHardness.RawSATToThreeSATRuntimeLowerBound
 import LeanNPHardness.CanonicalNatList

@@ -8122,3 +8122,61 @@ avoid failed routes, and choose a materially different experiment when blocked.
   repeated positive literals on zero. Count the two fresh literal frames
   per link in `Chain.chain` to test whether the same asymptotic obstruction
   persists with only one source clause.
+
+## 2026-12-16 UTC (17 December Sydney) — the raw exact-three lower bound within one clause
+
+- **Starting state.** Live and fetched `solresol/lean-np-hardness` main agreed at
+  `954dcff7d97d43724b97981b458df8f5a3acf55c`. Verified clean state and
+  ancestry from the sole checkout's generated `work` at `d57008f`, preserved
+  that branch, and established tracking `main`. Found no concurrent research.
+  The fresh snapshot lacked run memory. Created it and used the fetched log.
+- **Readiness.** Verified the Start deployment, sourced the published runtime
+  and checked elan 4.2.4, Lean 4.35.0 (`eb6cafb7290e`), Lake 5.0.0-src+eb6cafb
+  and the toolchain, manifest and Lake options against the starting commit.
+  Installed the nine exact dependency revisions under this target's `.lake`.
+  All origins and revisions matched the shared archive receipt, all tracked
+  sources were clean, and all nine direct mathlib imports passed. Reused
+  2,325 archives with zero downloads. The published guard enforced two Lean
+  threads, a 2 GiB disk reserve, 12 GiB process-group RSS and 30 minutes per command.
+- **Checked result.** `RawSATToThreeSATClauseLowerBound.lean` proves the source
+  length `n + 2 · bits(n) + 4` for one clause of `n` positive zero literals
+  and acceptance for every positive width. `Chain.chain_suffix_frames_le`
+  charges the two fresh frames of each suffix link independently of the
+  source literal. `RawCNF.toExactThree_singleton_suffix_length_ge` carries
+  that estimate through dense renaming for arbitrary prefixes and suffixes.
+  For every budget `N ≥ 7`, `exists_singleton_replicate_positive_toExactThree_length_ge`
+  gives at least `N · (2 · bits(N) + 1)` output bits on an input within budget.
+  In `RawSATToThreeSATRuntimeLowerBound.lean`, the separately named
+  `exists_singleton_replicate_positive_toExactThree_steps_ge` charges excess
+  output to actual halting steps on that word for every machine computing
+  this map. Its affine corollary defeats every slope and intercept on the
+  same family. Seven is its minimum input length.
+- **Proof and comparison.** For `N ≥ 96`, take a clause of width `6m` with
+  `m = 13 + (N − 96) / 8` using natural division. After the first `2m`
+  links, the last `4m` emit `8m ≥ N` fresh frames whose packed indices are
+  each at least `N`. Five fixed widths cover the smaller budgets. Lean
+  reserves `prefix` as syntax. Also, simplifying symbolic and constant
+  frame widths together hid the concrete zero and one bit costs. Rewriting
+  those constants first, and reducing the initial link index `1 + 2`
+  to `3` before applying `omega`, closed the goals. Used the Coq sibling's
+  `SourceAdapter.v` and `CompilerComplexity.v` and the separate read-only
+  comparison checkout at pin `14b5f413d2fb7adecde79c5451b483f9a1af59a8`.
+  Its `SAT.v` and `kSAT.v` count literal occurrences, including repetitions.
+  All binary size and TM2 step proofs use Lean declarations.
+- **Verification and ending state.** Targeted build passed 1,521 jobs and
+  full `lake build` passed 2,534. The root and Audit import the new module,
+  and README, roadmap and theorem status record its bounds. Matched all
+  1,113 audit queries to reports. Twelve were axiom-free and all eight new
+  reports used only `propext`, `Classical.choice` and `Quot.sound`. Scanned
+  194 Lean/config files, finding only the existing explanatory `proof_wanted`
+  comment in `PolytimeReduction.lean:43`. Field counts and decoded row
+  widths agreed for source widths 0–64. All 257 budget checks passed and
+  the step theorem specialized to the published machine. The smallest
+  witness has 7 input bits and 169 output bits. Evidence is in
+  `/workspace/scratch/np1217-{target3,full,cases}.log`. Verified increment
+  ready for ordinary commit and push on tracking `main`. Run memory records
+  the resulting commit and live ref check. No proof blocker.
+- **Next experiment.** Bound output length linearly in input bits for the
+  single clause of distinct positive variables `0, …, n−1`. First show
+  dense renaming preserves those indices. Then compare each link's two
+  fresh frames to its source frame and account for the closing rows.

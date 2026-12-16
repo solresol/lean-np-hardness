@@ -992,6 +992,12 @@ The initial checked layer contains:
   gives a witness made of repeated positive unit clauses on variable zero.
   Each clause costs four input bits and emits eleven fresh literal frames.
   At budget 13, two such clauses use 13 bits and emit 313 bits.
+  A single satisfiable clause also attains the bound. For every `N ≥ 7`,
+  `RawCNF.exists_singleton_replicate_positive_toExactThree_steps_ge` uses
+  a clause containing only copies of positive variable zero. Every literal
+  occurrence costs one input payload bit and creates two fresh literal frames
+  in its chain link. With one occurrence the input has seven bits, the
+  minimum for this family, and the output has 169 bits.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

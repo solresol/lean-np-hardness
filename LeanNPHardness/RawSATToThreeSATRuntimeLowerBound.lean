@@ -1,4 +1,5 @@
 import LeanNPHardness.MachineRuntimeBounds
+import LeanNPHardness.RawSATToThreeSATClauseLowerBound
 import LeanNPHardness.RawSATToThreeSATUnitLowerBound
 
 /-!
@@ -103,5 +104,29 @@ theorem exists_replicate_positiveUnit_toExactThree_steps_gt_affine
     obtain ⟨n, _, fits, cost⟩ := exists_replicate_positiveUnit_toExactThree_steps_ge budget h
     exact ⟨n, fits, cost computer⟩) slope intercept
   exact ⟨n, accepts_replicate_positiveUnit n, slow⟩
+
+/-- One satisfiable clause on one variable forces the same actual-step bound. -/
+theorem exists_singleton_replicate_positive_toExactThree_steps_ge (budget : ℕ) (h : 7 ≤ budget) :
+    ∃ n : ℕ,
+      let word := Formula.encode [List.replicate (n + 1) (.positive 0)]
+      rawSAT.accepts word ∧ word.length ≤ budget ∧
+        ∀ computer : TM2Computable RawBoolList.finEncoding RawBoolList.finEncoding toExactThree,
+          2 * budget * budget.size ≤
+            (computer.outputsFun word).steps * machinePushBound computer.tm := by
+  obtain ⟨n, fits, emitted⟩ := exists_singleton_replicate_positive_toExactThree_length_ge budget h
+  exact ⟨n, accepts_singleton_replicate_positive n, fits, steps_ge_of_output_bits budget _ fits emitted⟩
+
+/-- Every affine actual-step bound fails already on the one-clause yes-instances. -/
+theorem exists_singleton_replicate_positive_toExactThree_steps_gt_affine
+    (computer : TM2Computable RawBoolList.finEncoding RawBoolList.finEncoding toExactThree)
+    (slope intercept : ℕ) :
+    ∃ n : ℕ,
+      let word := Formula.encode [List.replicate (n + 1) (.positive 0)]
+      rawSAT.accepts word ∧ slope * word.length + intercept < (computer.outputsFun word).steps := by
+  let family (n : ℕ) := Formula.encode [List.replicate (n + 1) (.positive 0)]
+  obtain ⟨n, slow⟩ := exists_steps_gt_affine family computer (fun budget h => by
+    obtain ⟨n, _, fits, cost⟩ := exists_singleton_replicate_positive_toExactThree_steps_ge budget (by omega)
+    exact ⟨n, fits, cost computer⟩) slope intercept
+  exact ⟨n, accepts_singleton_replicate_positive n, slow⟩
 
 end LeanNPHardness.MachineAdapters.RawCNF

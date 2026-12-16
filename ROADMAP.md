@@ -513,6 +513,10 @@ for those membership results.
   the same step bound and budget threshold on satisfiable inputs. A single
   assignment satisfies every repeated positive unit clause, while the
   increasing fresh indices force the emitted frames to grow.
+  `RawCNF.exists_singleton_replicate_positive_toExactThree_steps_ge` attains
+  the same bound with one clause and one source variable for every `N ≥ 7`.
+  The suffix of a single chain already contributes two growing fresh frames
+  per literal occurrence.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational
