@@ -33,6 +33,7 @@ import LeanNPHardness.RawSATToThreeSAT
 import LeanNPHardness.RawSATToThreeSATSize
 import LeanNPHardness.RawSATToThreeSATLowerBound
 import LeanNPHardness.RawSATToThreeSATClauseLowerBound
+import LeanNPHardness.RawSATToThreeSATRangeSize
 import LeanNPHardness.RawSATToThreeSATUnitLowerBound
 import LeanNPHardness.RawSATToThreeSATRuntimeLowerBound
 import LeanNPHardness.CanonicalNatList
@@ -580,6 +581,14 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.exists_singleton_replicate_positive_toExactThree_length_ge
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.exists_singleton_replicate_positive_toExactThree_steps_ge
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.exists_singleton_replicate_positive_toExactThree_steps_gt_affine
+#print axioms LeanNPHardness.CNF.Formula.variableDictionary_positiveRange
+#print axioms LeanNPHardness.CNF.Formula.denseRename_positiveRange
+#print axioms LeanNPHardness.CNF.Formula.encode_positiveRange_length
+#print axioms LeanNPHardness.CNF.Chain.positiveRange_chain_size_le
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.accepts_positiveRange
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_positiveRange_length_overhead
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_positiveRange_length_le
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_positiveRange_length_le_all
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_of_length_lt
 #print axioms LeanNPHardness.BinaryNatLists.decodeCountedBody_eq_some_iff
 #print axioms LeanNPHardness.BinaryNatLists.decodeCanonicalNatListPrefix_eq_some_iff

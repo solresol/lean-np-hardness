@@ -8180,3 +8180,65 @@ avoid failed routes, and choose a materially different experiment when blocked.
   single clause of distinct positive variables `0, …, n−1`. First show
   dense renaming preserves those indices. Then compare each link's two
   fresh frames to its source frame and account for the closing rows.
+
+## 2026-12-17 UTC (18 December Sydney) — linear raw output on a consecutive clause
+
+- **Starting state.** Fetched and live `solresol/lean-np-hardness` main agreed
+  at `562e92f968460afa61e407c3d4f94c9727c9a1bd`. Checked the sole worktree,
+  clean status and ancestry, preserved generated `work` at `d57008f` and
+  established tracking `main`. Found no concurrent local research process.
+  The fresh snapshot lacked run memory. Created it and used the fetched log.
+- **Readiness.** Verified the deployed Start and guard, sourced the shared
+  runtime and used absolute Lean 4.35.0 (`eb6cafb7290e`) and Lake
+  5.0.0-src+eb6cafb with elan 4.2.4. Toolchain, manifest and Lake option
+  hashes matched the starting commit. Installed all nine exact dependency
+  revisions only in the target's `.lake` and verified their origins and
+  clean tracked sources. Reused 2,325 published archives with zero downloads.
+  All nine direct mathlib imports passed. Costly commands used the published
+  runner with two Lean threads, a 2 GiB disk reserve, a 12 GiB process-group
+  RSS cap and a 30-minute limit per command.
+- **Checked result.** New `RawSATToThreeSATRangeSize.lean` defines
+  `Formula.positiveRange n`, one clause listing positive variables
+  `0, …, n−1`. Its dictionary is `List.range n`, dense renaming is the
+  identity, and every positive width is a raw SAT yes-instance. With
+  `W(k) = 2 · bits(k) + 1`, the canonical input length is
+  `L = 3 + W(n) + ∑ᵢ W(2i)` for `0 ≤ i < n`. At position `i` the three
+  link frames cost at most `W(2i) + 2`, `W(2i) + 8` and `W(2i) + 6`.
+  The row header adds five bits. `toExactThree_positiveRange_length_overhead`
+  bounds the full raw output by `3L + 21n + 7W(n) + 126`, including all
+  five additional rows and the output count. `toExactThree_positiveRange_length_le`
+  gives `25L` for nonempty clauses and its `_all` companion gives `35L`
+  including width zero. These are bit counts for the existing word map.
+- **Proof and comparison.** Read the sibling's `SourceAdapter.v` and
+  `CompilerComplexity.v`, and `SAT.v` and `kSAT.v` in the separate
+  read-only comparison checkout at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`.
+  They count list occurrences and distinguish signs from names. Lean's
+  proof derives the packed sizes from its binary encoder. On the first
+  target build, ordinary simplification left a range lookup indexed by
+  `(List.range n)[i]`. An explicit `rw [List.getElem_range]` after
+  `Nodup.idxOf_getElem` closed the identity proof. Exposing local let
+  bindings before rewriting and expressing the successor width as `n + 2`
+  made the final arithmetic use the same bit counts on both sides.
+- **Verification and ending state.** Added the root and Audit imports, eight
+  axiom queries, and synchronized the README, roadmap and theorem status.
+  The target passed 1,518 jobs with no new-module warnings. Full `lake build`
+  passed 2,535 jobs. Matched all 1,121 audit queries with reports, allowing
+  for line-wrapped axiom lists. Twelve are axiom-free and the eight new
+  reports use only `propext`, `Classical.choice` and `Quot.sound`. The scan of
+  195 Lean/config sources found only the pre-existing explanatory
+  `proof_wanted` comment. For widths 0–64, 127–129 and 255–257, an independent
+  binary frame count agreed with Lean for both input and output, and every
+  decoded output had exactly `n+5` three-literal rows. Widths zero and one
+  take 4 → 139 and 7 → 169 bits, respectively, so 35 and 25 are the smallest
+  possible integer factors for their scopes. Rechecked pins, dependency
+  sources and the live base. Evidence is in `/workspace/scratch/np-distinct/`
+  (`target2.log`, `full.log`, `cases.log`, `review.txt`). Verified on tracking
+  `main` for ordinary commit and push. Run memory records the resulting
+  commit and post-push live ref comparison.
+- **Next experiment.** Generalize to a single clause with pairwise distinct
+  variables in any order and with either sign. Dense renaming should send
+  each occurrence to its position. Sort the original names for the size
+  comparison only: the name at sorted position `i` is at least `i`. This
+  would charge the dense payload against the original total even when
+  a particular literal has a small name at a late position. Runtime on
+  these inputs remains open.

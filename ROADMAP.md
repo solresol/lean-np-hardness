@@ -517,6 +517,11 @@ for those membership results.
   the same bound with one clause and one source variable for every `N ≥ 7`.
   The suffix of a single chain already contributes two growing fresh frames
   per literal occurrence.
+  For a single clause listing positive variables `0, …, n−1` in order,
+  `RawCNF.toExactThree_positiveRange_length_le` now bounds output bits by
+  25 times input bits at every positive width. The next size question is
+  whether one clause with pairwise distinct variables admits the same
+  linear order for arbitrary names, signs and source order.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

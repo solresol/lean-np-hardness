@@ -998,6 +998,14 @@ The initial checked layer contains:
   occurrence costs one input payload bit and creates two fresh literal frames
   in its chain link. With one occurrence the input has seven bits, the
   minimum for this family, and the output has 169 bits.
+  On one clause listing positive variables `0, …, n−1` in order, dense
+  renaming fixes every index. At position `i`, the three output literal
+  frames cost at most 2, 8 and 6 extra bits over the source frame for
+  `2i`. Including the five-bit row header adds at most 21 bits to three
+  copies of that frame. `RawCNF.toExactThree_positiveRange_length_le`
+  bounds the whole output by 25 times the original bit length for every
+  nonempty clause in this family. Width one takes 7 bits to 169. Including
+  width zero, which takes 4 bits to 139, gives a uniform factor of 35.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.
