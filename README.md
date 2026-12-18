@@ -1006,6 +1006,14 @@ The initial checked layer contains:
   bounds the whole output by 25 times the original bit length for every
   nonempty clause in this family. Width one takes 7 bits to 169. Including
   width zero, which takes 4 bits to 139, gives a uniform factor of 35.
+  Both factors hold for a single clause on any pairwise distinct variable
+  names, in any order and with either sign. Sorting the names in the size
+  proof shows that the consecutive positive clause minimizes the input bits
+  at each width. Dense renaming preserves source order and gives each
+  occurrence its position. Consequently `RawCNF.toExactThree_distinct_length_eq`
+  gives the same output length as the positive range of that width, plus
+  exactly two bits when the first literal is negative. Only the zero index
+  changes binary digit length when its polarity bit changes.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

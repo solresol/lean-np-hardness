@@ -8242,3 +8242,64 @@ avoid failed routes, and choose a materially different experiment when blocked.
   would charge the dense payload against the original total even when
   a particular literal has a small name at a late position. Runtime on
   these inputs remains open.
+
+## 2026-12-18 UTC (19 December Sydney) — linear output for a signed clause on distinct names
+
+- **Starting state.** Fetched `solresol/lean-np-hardness` main at
+  `d74e2cc84b19d17ebb65700c3cdd17ab4bd27e09`. The sole worktree was clean,
+  and generated `work` at `d57008f` was its ancestor. Preserved that branch
+  and established tracking `main`. No concurrent local Lean or Git process
+  was present at startup. Run memory was absent in the snapshot and was
+  created. The fetched roadmap and log supplied continuity.
+- **Readiness.** Verified the deployed Start and guard, the three pin/config
+  hashes against the base, elan 4.2.4, Lean 4.35.0 (`eb6cafb7290e`) and
+  Lake 5.0.0-src+eb6cafb. Installed all nine pinned Git revisions in the
+  target's own `.lake`. Verified their origins and clean tracked sources
+  before and after the work. All nine direct mathlib imports passed with
+  2,325 published cache files and zero archive downloads. Used the guarded
+  runner with two Lean threads, 2 GiB disk reserve, 12 GiB process-group
+  RSS and a 30-minute limit per command.
+- **Checked result.** In `RawSATToThreeSATDistinctSize.lean`,
+  `Formula.denseRename_vars_singleton_of_nodup` identifies the dense
+  variables with source positions. `encode_positiveRange_length_le_singleton`
+  proves the consecutive positive clause minimizes input bits at each width.
+  Only the proof sorts the names. The sorted name at position `i` is at
+  least `i`, so a monotone frame cost summed in sorted order also bounds
+  the original total. `RawCNF.toExactThree_distinct_length_eq` gives the
+  positive range's output length at the same width plus exactly two bits
+  for a negative first literal. The zero code gains a digit and a prefix
+  bit; all other dense original indices have the same frame size for both
+  signs. The unchanged fresh rows cancel. Strengthened the range estimate
+  by two bits in `RawSATToThreeSATRangeSize.lean`, yielding the sharp
+  integer factors 25 for nonempty distinct-variable clauses and 35
+  including the empty clause. These bounds concern output bits.
+- **Comparison and proof experiments.** Consulted the sibling's
+  `SourceAdapter.v` and `CompilerComplexity.v` and read `SAT.v` and
+  `kSAT.v` in the separate comparison checkout at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8`. They separate signs from
+  names and count list occurrences. All binary size results here use Lean.
+  Projecting fields from a singleton list caused Lean to look under `List`;
+  explicit `Formula.encode [c]` and a typed dense clause resolved this.
+  Rewrite with `vars_rename` before unfolding `Formula.vars`. For the size
+  comparison, `sortedLT_of_nodup` supplies strict order and
+  `(perm.map w).sum_nat` transports the cost without reordering the input.
+- **Verification and ending state.** Added root and Audit imports and updated
+  README, roadmap and theorem status. Target build passed 1,519 jobs without
+  new-module warnings. Full `lake build` passed 2,536 jobs. Matched all
+  1,127 audit queries to declarations. Twelve are axiom-free. The six new
+  reports use only standard axioms; the positional renaming lemma uses
+  just `propext` and `Quot.sound`. The scan of 196 Lean/config sources
+  found only the existing explanatory `proof_wanted` comment. An
+  independent row and frame calculation agreed with the actual Lean output
+  on 649 cases, including every order and sign pattern up to width four on
+  four fixed names and sparse reversed inputs up to width 65. The empty
+  clause takes 4 → 139 bits, positive zero 7 → 169 and negative zero
+  9 → 171. Evidence is in `/workspace/scratch/np-distinct-signed/`
+  (`target4.log`, `full.log`, `examples.log`, `oracle.py`, `audits.py`).
+  Verified increment ready for an ordinary commit and push on tracking
+  `main`. Run memory records the resulting commit and live branch check.
+- **Next experiment.** Allow each variable at most twice in one clause.
+  In sorted occurrence order the name at position `i` is at least
+  `⌊i/2⌋`. Compare that lower bound on the source cost with the fresh
+  frames and with dense names, whose order now follows last occurrences.
+  Linear TM2 runtime on distinct-variable clauses remains open.

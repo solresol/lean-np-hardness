@@ -519,9 +519,13 @@ for those membership results.
   per literal occurrence.
   For a single clause listing positive variables `0, …, n−1` in order,
   `RawCNF.toExactThree_positiveRange_length_le` now bounds output bits by
-  25 times input bits at every positive width. The next size question is
-  whether one clause with pairwise distinct variables admits the same
-  linear order for arbitrary names, signs and source order.
+  25 times input bits at every positive width. For arbitrary distinct
+  names and signs, `RawCNF.toExactThree_distinct_length_le` proves the
+  same factor. The factor is 35 when width zero is included. The exact
+  output length differs from the positive range only by two bits for a
+  negative first literal. Next, test whether linear output size persists
+  for one clause when each name occurs at most twice. A time upper bound
+  linear in input bits on these restricted families remains open.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

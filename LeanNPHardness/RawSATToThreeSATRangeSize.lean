@@ -119,10 +119,11 @@ theorem toExactThree_positiveRange_length_overhead (n : ℕ) :
   dsimp only [last, tailBase] at lastPos tailNeg tailPos tailNext
   omega
 
-/-- On nonempty range clauses, every output uses at most 25 bits per input bit. -/
-theorem toExactThree_positiveRange_length_le (n : ℕ) :
+/-- The factor of 25 on nonempty range clauses also covers the two extra bits
+that a negative first literal can require after positional renaming. -/
+theorem toExactThree_positiveRange_length_add_two_le (n : ℕ) :
     let word := (Formula.positiveRange (n + 1)).encode
-    (toExactThree word).length ≤ 25 * word.length := by
+    (toExactThree word).length + 2 ≤ 25 * word.length := by
   cases n with
   | zero =>
     dsimp only
@@ -138,9 +139,15 @@ theorem toExactThree_positiveRange_length_le (n : ℕ) :
     have header := natWireSize_mono (show 2 ≤ n + 2 by omega)
     change 5 ≤ natWireSize (n + 2) at header
     dsimp only at bound
-    change (toExactThree (Formula.positiveRange (n + 2)).encode).length ≤
+    change (toExactThree (Formula.positiveRange (n + 2)).encode).length + 2 ≤
       25 * (Formula.positiveRange (n + 2)).encode.length
     omega
+
+/-- On nonempty range clauses, every output uses at most 25 bits per input bit. -/
+theorem toExactThree_positiveRange_length_le (n : ℕ) :
+    let word := (Formula.positiveRange (n + 1)).encode
+    (toExactThree word).length ≤ 25 * word.length :=
+  (Nat.le_add_right _ 2).trans (toExactThree_positiveRange_length_add_two_le n)
 
 /-- Including the empty clause, a uniform factor of 35 covers every width. -/
 theorem toExactThree_positiveRange_length_le_all (n : ℕ) :
