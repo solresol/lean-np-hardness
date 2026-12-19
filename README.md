@@ -1014,6 +1014,9 @@ The initial checked layer contains:
   gives the same output length as the positive range of that width, plus
   exactly two bits when the first literal is negative. Only the zero index
   changes binary digit length when its polarity bit changes.
+  If each name occurs at most twice across both signs, the positive sequence
+  `0, 0, 1, 1, …` truncated to the clause width attains the minimum canonical
+  input length (`Formula.encode_positivePairedRange_length_le_singleton`).
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

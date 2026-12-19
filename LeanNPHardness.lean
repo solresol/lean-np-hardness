@@ -27,6 +27,7 @@ import LeanNPHardness.MachineRoutineStackMap
 import LeanNPHardness.MachineRoutineCall
 import LeanNPHardness.PairDuplication
 import LeanNPHardness.CNFNormalization
+import LeanNPHardness.CNFPairedClauseSize
 import LeanNPHardness.CNFConstraint
 import LeanNPHardness.CNFSplitting
 import LeanNPHardness.CNFRegisterConstraint

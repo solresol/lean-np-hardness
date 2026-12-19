@@ -8303,3 +8303,61 @@ avoid failed routes, and choose a materially different experiment when blocked.
   `⌊i/2⌋`. Compare that lower bound on the source cost with the fresh
   frames and with dense names, whose order now follows last occurrences.
   Linear TM2 runtime on distinct-variable clauses remains open.
+
+## 2026-12-19 UTC (20 December Sydney) — shortest single-clause input with two occurrences per name
+
+- **Starting state.** The clean, sole checkout of `solresol/lean-np-hardness`
+  and fetched/live `main` agreed at `861fb123142a5c90fe3ee966c17c51890c72e24c`.
+  Checked ancestry, preserved generated `work` at that commit and established
+  tracking `main`. No concurrent local research process was active. The
+  published snapshot lacked run memory. Created it and used the fetched log.
+- **Readiness.** Verified the saved Start and deployed guard. The toolchain,
+  manifest and Lake option hashes matched the base. The shared elan 4.2.4
+  supplied Lean 4.35.0 (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb.
+  Installed the nine manifest revisions in the target's own `.lake`, checked
+  their origins and clean tracked sources, and passed all nine direct import
+  checks. Extracted 2,325 published archives with zero downloads. Used the
+  guarded runner with two Lean threads, 2 GiB disk reserve, 12 GiB group
+  RSS cap and a 30-minute limit per command.
+- **Checked result.** In `CNFPairedClauseSize.lean`,
+  `Clause.positivePairedRange n` lists the first `n` positive literals on
+  names `0, 0, 1, 1, …`. Its width is exactly `n`, and
+  `count_vars_positivePairedRange_le_two` bounds every name's multiplicity.
+  For the canonical encoding of this single clause,
+  `Formula.encode_positivePairedRange_length` counts
+  `3 + W(n) + ∑ᵢ W(2⌊i/2⌋)` bits over `0 ≤ i < n`, where
+  `W(x) = 2 · bits(x) + 1`.
+  `encode_positivePairedRange_length_le_singleton` proves this is the
+  minimum among all signed clauses of width `n` with each name used at
+  most twice across both signs. The result includes the empty clause.
+- **Proof and comparison.** Sort the names for the input-size comparison.
+  The prefix through position `i`, ending in `x`, fits into two copies of
+  `List.range (x+1)` by `List.subperm_ext_iff`. Hence `⌊i/2⌋ ≤ x`.
+  Monotonicity of frame length, preservation of sums by permutation and
+  the sign-bit comparison lift this inequality to the entire encoded word.
+  For the attaining clause, an initial combined simplification expanded a
+  count to a filter before moving it through a map. Rewriting
+  `List.countP_map` first gives a filter on positions, confined to
+  `2x` and `2x+1`. Consulted the Coq sibling's `SourceAdapter.v` and
+  `CompilerComplexity.v` and the separate comparison checkout of
+  `SAT.v` and `kSAT.v` at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`.
+  They count signed list entries. The binary frame calculation is proved in Lean.
+- **Verification and ending state.** Added root and Audit imports and updated
+  README, roadmap and theorem status. The target built in 1,298 jobs without
+  warnings in the new module. Full `lake build` passed 2,537 jobs. All 1,131
+  axiom queries matched their reports. The new width lemma uses only
+  `propext`. The other three use `propext`, `Classical.choice` and
+  `Quot.sound`. Scanned 197 Lean/config files and found only the existing
+  explanatory `proof_wanted` comment. Independent frame counts matched
+  the Lean encoder for all 9,331 signed clauses of widths 0–5 over three
+  names. The 3,979 satisfying the occurrence cap attained minima of 4, 7,
+  10, 15, 22 and 29 bits by width. Also checked 72 paired widths through
+  257 and four additional sparse or mixed-sign cases. Evidence is in
+  `/workspace/scratch/np-dec20/` (target2.log, full.log, audit-results.txt,
+  case-results.txt and scan.txt). Verified increment prepared on tracking
+  `main` for ordinary commit and push. Run memory records the resulting
+  commit and post-push live ref check.
+- **Next experiment.** Compare the two fresh frames of each existing output
+  link at position `i` with the reference input frame for name `⌊i/2⌋`.
+  Charging the renamed source literal frames remains a separate output-size
+  question. No input-encoding blocker.

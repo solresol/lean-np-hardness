@@ -523,9 +523,13 @@ for those membership results.
   names and signs, `RawCNF.toExactThree_distinct_length_le` proves the
   same factor. The factor is 35 when width zero is included. The exact
   output length differs from the positive range only by two bits for a
-  negative first literal. Next, test whether linear output size persists
-  for one clause when each name occurs at most twice. A time upper bound
-  linear in input bits on these restricted families remains open.
+  negative first literal. For one clause with at most two occurrences
+  per name, `Formula.encode_positivePairedRange_length_le_singleton`
+  gives the exact minimum input size at fixed width. The positive clause
+  on names `0, 0, 1, 1, …`, truncated to that width, attains it.
+  Next, compare the fresh output frames of the existing single-clause map
+  with these paired input frames. The full linear output-size bound for
+  this family and a linear time bound on the restricted families remain open.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational
