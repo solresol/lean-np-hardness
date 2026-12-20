@@ -41,16 +41,6 @@ theorem encode_positiveRange_length (n : ℕ) :
 
 end CNF.Formula
 
-/-- A packed code below `2^k * (b+1)` costs at most `2k` extra bits over
-the frame for `b`, counting both the payload and its unary length prefix. -/
-private theorem frame_le_shift {x b k : ℕ} (h : x < (b + 1) * 2 ^ k) :
-    natWireSize x ≤ natWireSize b + 2 * k := by
-  have digits : x.size ≤ b.size + k := Nat.size_le.mpr (by
-    rw [pow_add]
-    exact h.trans_le (Nat.mul_le_mul_right _ (Nat.lt_size_self b)))
-  simp only [natWireSize, encodeNat_length_eq_size]
-  omega
-
 private theorem triple_encodedSize (a b c : Literal ℕ) :
     Clause.encodedSize [a, b, c] =
       5 + natWireSize a.toNat + natWireSize b.toNat + natWireSize c.toNat := by
@@ -66,11 +56,11 @@ theorem positiveRange_chain_size_le (i n : ℕ) :
   induction n generalizing i with
   | zero => simp [chain]
   | succ n ih =>
-    have source := frame_le_shift (b := 2 * i) (k := 1)
+    have source := natWireSize_le_add_of_lt_shift (b := 2 * i) (k := 1)
       (x := 2 * (2 * i)) (by omega)
-    have next := frame_le_shift (b := 2 * i) (k := 4)
+    have next := natWireSize_le_add_of_lt_shift (b := 2 * i) (k := 4)
       (x := 2 * (2 * i + 3 + 2) + 1) (by omega)
-    have previous := frame_le_shift (b := 2 * i) (k := 3)
+    have previous := natWireSize_le_add_of_lt_shift (b := 2 * i) (k := 3)
       (x := 2 * (2 * i + 3)) (by omega)
     have rest := ih (i + 1)
     rw [show 2 * (i + 1) + 3 = 2 * i + 3 + 2 by omega] at rest
@@ -96,9 +86,9 @@ theorem toExactThree_positiveRange_length_overhead (n : ℕ) :
   have links := Chain.positiveRange_chain_size_le 0 n
   rw [← List.range_eq_range'] at links
   simp only [Nat.mul_zero, Nat.zero_add] at links
-  have header := frame_le_shift (b := n) (k := 3) (x := n + 5) (by omega)
+  have header := natWireSize_le_add_of_lt_shift (b := n) (k := 3) (x := n + 5) (by omega)
   have finalFrame (x : ℕ) (hx : x ≤ 4 * n + 15) : natWireSize x ≤ natWireSize n + 8 :=
-    frame_le_shift (k := 4) (by omega)
+    natWireSize_le_add_of_lt_shift (k := 4) (by omega)
   let last := 1 + 2 * (n + 1)
   let tailBase := 1 + 2 * (n + 2)
   have lastPos := finalFrame (2 * last) (by dsimp [last]; omega)

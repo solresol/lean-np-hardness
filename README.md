@@ -1017,6 +1017,10 @@ The initial checked layer contains:
   If each name occurs at most twice across both signs, the positive sequence
   `0, 0, 1, 1, …` truncated to the clause width attains the minimum canonical
   input length (`Formula.encode_positivePairedRange_length_le_singleton`).
+  For a clause of width `n` with `P` bits in its packed literal frames,
+  `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
+  across all chain links by `2P + 16n` bits. Including the link headers
+  gives `2P + 21n` plus the exact size of the doubled, renamed literals.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

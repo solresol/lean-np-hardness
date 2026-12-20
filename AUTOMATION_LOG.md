@@ -8361,3 +8361,62 @@ avoid failed routes, and choose a materially different experiment when blocked.
   link at position `i` with the reference input frame for name `⌊i/2⌋`.
   Charging the renamed source literal frames remains a separate output-size
   question. No input-encoding blocker.
+
+## 2026-12-20 UTC — count the fresh frames in single-clause chain links
+
+- **Start and readiness.** The clean, sole checkout of
+  `solresol/lean-np-hardness` started at snapshot
+  `d57008f626cbce7c95df8ad093539867847c3989`. Preserved generated `work`,
+  checked ancestry and fast-forwarded to fetched/live `origin/main` at
+  `a33ba39a5dce41f3b272bc0bdc0d8c5978ca2279` before work. No concurrent
+  local Lean build. Created the missing run memory and followed the fetched
+  journal. Read the deployed Start instructions, verified the deployment and
+  sourced the shared runtime. The toolchain, manifest and Lake options matched
+  both commits. All nine target-local dependencies matched their pinned
+  revisions and origins, with clean tracked sources. Elan 4.2.4 supplied
+  Lean 4.35.0 (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb.
+  The cache restored 2,325 archives with zero downloads, and all nine
+  direct Mathlib imports passed. Builds used the standard guard with two Lean
+  threads, 2 GiB disk reserve, 12 GiB group RSS and 30 minutes per command.
+- **Checked increment.** In `CNFChainFreshFrames.lean`,
+  `Chain.chain_encodedSize_from_position` counts the existing link rows
+  from any position in a single clause. Each row writes a five-bit count,
+  its doubled source literal, then the two frames measured by `freshPairSize`.
+  At position `i` their packed values are `4i + 11` and `4i + 6`.
+  `freshPairSize_le_paired` charges these to two copies of the positive
+  frame for name `⌊i/2⌋`, plus sixteen bits. The additive allowance is
+  attained at position one. For width `n` and original packed literal
+  payload `P`, `freshPairSize_sum_le_of_count_le_two` gives `2P + 16n`
+  for these frames if each name occurs at most twice across both signs.
+  `chain_rename_encodedSize_le_of_count_le_two` includes the link headers
+  and leaves the doubled, renamed literal cost exact for any renaming.
+- **Proof and comparison.** Moved the existing shift estimate from
+  `RawSATToThreeSATRangeSize.lean` to `BinaryNatLists.natWireSize_le_add_of_lt_shift`.
+  Both fresh codes are below `16 * (2⌊i/2⌋ + 1)`. The previous minimum-input
+  theorem supplies the payload comparison after cancellation of both common
+  headers. The first targeted build needed an explicit `CNFRenaming`
+  import for `Literal.rename`. Mathlib's `List.sum_map_add` and
+  `List.sum_map_mul_left` then replaced a separate induction for summing
+  the pointwise estimate. Compared the sibling's `SourceAdapter.v` and
+  `CompilerComplexity.v` with `SAT.v` and `kSAT.v` at Coq library pin
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in a separate comparison
+  checkout. Those list definitions count literal occurrences. The specific
+  packed bit costs follow from the Lean encoder and chain definitions.
+- **Verification and ending state.** Registered the module in the root and
+  Audit and updated README, roadmap and theorem status. Targeted build passed
+  1,303 jobs with no new-module warnings. Full `lake build` passed 2,538
+  jobs. All 1,136 axiom queries matched reports, including 12 axiom-free.
+  All five new reports use only `propext`, `Classical.choice`, `Quot.sound`.
+  The 198-file Lean/config scan found only the historical `proof_wanted`
+  comment at `PolytimeReduction.lean:43`. Executable checks compared
+  serialized rows and their last two fields on 9,331 signed clauses of
+  widths 0–5, including all 3,979 meeting the cap. They also covered 72
+  suffix start/width combinations and the tight position-one bound.
+  Logs and executable checks reside in `/workspace/scratch/np_full.log`,
+  `np_verification.txt` and `np_fresh_examples.lean`. Live `main` still
+  matched the starting research commit before the ordinary commit and push.
+  Run memory records the resulting hash and remote verification.
+- **Next experiment.** For the dense-renaming instance, group the doubled
+  literal frames by dictionary index and use the two-occurrence cap to
+  bound their total in original bits. The outer count and fixed rows
+  remain for the whole-output estimate. No setup or proof blocker.

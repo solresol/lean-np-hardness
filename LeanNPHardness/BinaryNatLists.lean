@@ -196,6 +196,16 @@ theorem natWireSize_mono : Monotone natWireSize := by
   simp only [natWireSize, encodeNat_length_eq_size]
   exact Nat.add_le_add_right (Nat.mul_le_mul_left 2 (Nat.size_le_size h)) 1
 
+/-- A packed code below `2^k * (b+1)` costs at most `2k` extra bits over
+the frame for `b`, counting both the payload and its unary length prefix. -/
+theorem natWireSize_le_add_of_lt_shift {x b k : ℕ} (h : x < (b + 1) * 2 ^ k) :
+    natWireSize x ≤ natWireSize b + 2 * k := by
+  have digits : x.size ≤ b.size + k := Nat.size_le.mpr (by
+    rw [pow_add]
+    exact h.trans_le (Nat.mul_le_mul_right _ (Nat.lt_size_self b)))
+  simp only [natWireSize, encodeNat_length_eq_size]
+  omega
+
 /-- Removing list entries cannot enlarge either the binary count frame or
 the total framed payload. No bound on the numeric values is required. -/
 theorem listWireSize_le_of_sublist {xs ys : List ℕ} (h : xs.Sublist ys) :

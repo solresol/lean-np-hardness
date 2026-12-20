@@ -527,9 +527,13 @@ for those membership results.
   per name, `Formula.encode_positivePairedRange_length_le_singleton`
   gives the exact minimum input size at fixed width. The positive clause
   on names `0, 0, 1, 1, …`, truncated to that width, attains it.
-  Next, compare the fresh output frames of the existing single-clause map
-  with these paired input frames. The full linear output-size bound for
-  this family and a linear time bound on the restricted families remain open.
+  `Chain.freshPairSize_sum_le_of_count_le_two` bounds the fresh link frames
+  by `2P + 16n` bits for width `n` and original packed literal payload `P`.
+  Including the row headers costs another `5n` bits.
+  Next, bound the doubled, densely renamed literal frames in
+  `Chain.chain_rename_encodedSize_le_of_count_le_two`, accounting for
+  dictionary order when names repeat. The outer framing and fixed rows
+  also enter the full output-size bound. Restricted-family runtime remains open.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational
