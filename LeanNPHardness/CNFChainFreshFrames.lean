@@ -56,10 +56,7 @@ theorem freshPairSize_sum_le_of_count_le_two (c : Clause ℕ) (counts : ∀ x, c
     (fun i _ => freshPairSize_le_paired i)
   rw [List.sum_map_add, List.sum_map_mul_left, List.map_const', List.sum_const_nat,
     List.length_range, Nat.mul_comm c.length 16] at links
-  have input := Formula.encode_positivePairedRange_length_le_singleton c counts
-  rw [Formula.encode_positivePairedRange_length, Formula.encode_length, Formula.encodedSize_eq] at input
-  simp only [List.length_cons, List.length_nil, List.map_cons, List.map_nil, List.sum_cons,
-    List.sum_nil, Nat.add_zero, Clause.encodedSize, show natWireSize 1 = 3 from rfl] at input
+  have input := c.pairedFrameSum_le_of_count_le_two counts
   omega
 
 /-- Budget for the emitted link rows after any variable renaming, in particular

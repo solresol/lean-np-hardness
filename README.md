@@ -1019,8 +1019,13 @@ The initial checked layer contains:
   input length (`Formula.encode_positivePairedRange_length_le_singleton`).
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
-  across all chain links by `2P + 16n` bits. Including the link headers
-  gives `2P + 21n` plus the exact size of the doubled, renamed literals.
+  across all chain links by `2P + 16n` bits. The doubled source frames after
+  dense renaming use at most `P + 6n` bits
+  (`Chain.doubledDenseFrameSum_le_of_count_le_two`). In sorted order the
+  dense name at position `i` is at most `i`, because every smaller name
+  already occurs. This counts every occurrence even if repeated names change
+  dictionary order. Including the five-bit headers gives `3P + 27n` bits
+  across the link rows.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

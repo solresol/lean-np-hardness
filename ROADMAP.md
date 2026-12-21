@@ -529,11 +529,11 @@ for those membership results.
   on names `0, 0, 1, 1, …`, truncated to that width, attains it.
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the fresh link frames
   by `2P + 16n` bits for width `n` and original packed literal payload `P`.
-  Including the row headers costs another `5n` bits.
-  Next, bound the doubled, densely renamed literal frames in
-  `Chain.chain_rename_encodedSize_le_of_count_le_two`, accounting for
-  dictionary order when names repeat. The outer framing and fixed rows
-  also enter the full output-size bound. Restricted-family runtime remains open.
+  `Chain.doubledDenseFrameSum_le_of_count_le_two` bounds the doubled
+  source frames after dictionary renaming by `P + 6n` bits. Together with
+  the five-bit link headers, this gives `3P + 27n` bits for the link rows.
+  The next output-size step is to account for the outer count and the
+  five fixed rows. Restricted-family runtime remains open.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

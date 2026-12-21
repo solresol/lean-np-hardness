@@ -152,6 +152,7 @@ import LeanNPHardness.PairDuplication
 import LeanNPHardness.CNFNormalization
 import LeanNPHardness.CNFPairedClauseSize
 import LeanNPHardness.CNFChainFreshFrames
+import LeanNPHardness.CNFChainDenseFrames
 
 namespace LeanNPHardness.Audit
 
@@ -595,6 +596,7 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_positiveRange_length_add_two_le
 #print axioms LeanNPHardness.CNF.Formula.denseRename_vars_singleton_of_nodup
 #print axioms LeanNPHardness.CNF.Formula.encode_positiveRange_length_le_singleton
+#print axioms LeanNPHardness.CNF.Clause.pairedFrameSum_le_of_count_le_two
 #print axioms LeanNPHardness.CNF.Clause.length_positivePairedRange
 #print axioms LeanNPHardness.CNF.Clause.count_vars_positivePairedRange_le_two
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length
@@ -604,6 +606,7 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Chain.freshPairSize_le_paired
 #print axioms LeanNPHardness.CNF.Chain.freshPairSize_sum_le_of_count_le_two
 #print axioms LeanNPHardness.CNF.Chain.chain_rename_encodedSize_le_of_count_le_two
+#print axioms LeanNPHardness.CNF.Chain.doubledDenseFrameSum_le_of_count_le_two
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_distinct_length_eq
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_distinct_length_le
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_distinct_length_le_all

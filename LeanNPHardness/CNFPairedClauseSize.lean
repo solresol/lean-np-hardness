@@ -47,6 +47,10 @@ theorem encode_positivePairedRange_length (n : ℕ) :
     List.map_map, Function.comp_def, Literal.toNat, show natWireSize 1 = 3 from rfl,
     Nat.add_assoc]
 
+end Formula
+
+namespace Clause
+
 /-- In a sorted list with at most two copies of a name, the prefix through
 position `i` fits into two copies of the range through that name. -/
 private theorem half_index_le_name (xs : List ℕ) (hs : xs.SortedLE)
@@ -65,12 +69,11 @@ private theorem half_index_le_name (xs : List ℕ) (hs : xs.SortedLE)
   simp only [names, List.length_take, List.length_append, List.length_range] at size
   omega
 
-/-- The paired positive clause minimizes canonical input length among single
-clauses of the same width with at most two occurrences of each variable. -/
-theorem encode_positivePairedRange_length_le_singleton (c : Clause ℕ)
-    (counts : ∀ x, c.vars.count x ≤ 2) :
-    (Formula.encode [Clause.positivePairedRange c.length]).length ≤
-      (Formula.encode [c]).length := by
+/-- The paired reference frames give a lower bound for the literal payload
+before the formula and clause headers are added. -/
+theorem pairedFrameSum_le_of_count_le_two (c : Clause ℕ) (counts : ∀ x, c.vars.count x ≤ 2) :
+    ((List.range c.length).map fun i => natWireSize (2 * (i / 2))).sum ≤
+      (c.map fun l => natWireSize l.toNat).sum := by
   let w := fun x => natWireSize (2 * x)
   let xs := c.vars.mergeSort (· ≤ ·)
   have perm : xs.Perm c.vars := List.mergeSort_perm _ _
@@ -90,10 +93,22 @@ theorem encode_positivePairedRange_length_le_singleton (c : Clause ℕ)
       apply natWireSize_mono
       cases l <;> simp [Literal.var, Literal.toNat])
   simp only [Clause.vars, List.map_map, Function.comp_def] at bound
+  exact bound.trans signs
+
+end Clause
+
+namespace Formula
+
+/-- The paired positive clause minimizes canonical input length among single
+clauses of the same width with at most two occurrences of each variable. -/
+theorem encode_positivePairedRange_length_le_singleton (c : Clause ℕ)
+    (counts : ∀ x, c.vars.count x ≤ 2) :
+    (Formula.encode [Clause.positivePairedRange c.length]).length ≤
+      (Formula.encode [c]).length := by
+  have payload := c.pairedFrameSum_le_of_count_le_two counts
   rw [encode_positivePairedRange_length, encode_length, encodedSize_eq]
   simp only [List.length_cons, List.length_nil, List.map_cons, List.map_nil, List.sum_cons,
     List.sum_nil, Nat.add_zero, Clause.encodedSize, show natWireSize 1 = 3 from rfl]
-  dsimp only [w] at bound signs
   omega
 
 end Formula

@@ -8420,3 +8420,62 @@ avoid failed routes, and choose a materially different experiment when blocked.
   literal frames by dictionary index and use the two-occurrence cap to
   bound their total in original bits. The outer count and fixed rows
   remain for the whole-output estimate. No setup or proof blocker.
+
+## 2026-12-21 UTC — bound the doubled dense literal frames
+
+- **Start and readiness.** The clean generated `work` branch at
+  `d57008f626cbce7c95df8ad093539867847c3989` was 31 commits behind
+  `origin/main` with no local-only commits. Preserved `work`, confirmed
+  ancestry, and established tracking `main` at fetched/live
+  `95c31b9e7d33fa4ccda20513677cbc2596a29f34`. One worktree, no concurrent
+  build. The snapshot lacked shared run memory, so created it and used
+  this fetched journal for continuity. Verified the deployed Start and guard,
+  sourced runtime `env.sh`, and checked the toolchain, manifest and Lake
+  options against both commits. Verified elan 4.2.4, Lean 4.35.0
+  (`eb6cafb7290e`), Lake 5.0.0-src+eb6cafb, and all nine exact dependency
+  revisions, origins and clean tracked sources in the target's own `.lake`.
+  The cache restored 2,325 archives with zero downloads. All nine direct
+  Mathlib imports passed. The build guard used two Lean threads, a 2 GiB
+  disk reserve, a 12 GiB group RSS limit and 30 minutes per command.
+- **Increment.** `Chain.doubledDenseFrameSum_le_of_count_le_two` in
+  `CNFChainDenseFrames.lean` bounds the doubled source frames for the
+  singleton formula's actual dense dictionary by `P + 6n` bits. Here `n`
+  is the clause width, each name occurs at most twice counting both signs,
+  and `P` counts all original framed literal codes. Sort the dense names
+  only for the proof. If the name at position `i` is `x`, then every
+  member of `range x` occurs in the preceding prefix, so `x ≤ i`.
+  Either sign gives a packed code at most `4x + 1`, below
+  `8(2⌊i/2⌋+1)`. The shift estimate costs six bits over the paired
+  reference frame. Factored the existing input payload inequality into
+  `Clause.pairedFrameSum_le_of_count_le_two` in `CNFPairedClauseSize.lean`
+  and used it directly in both the new proof and `CNFChainFreshFrames.lean`.
+  Updated root and Audit imports, README, roadmap and theorem status.
+- **Proof and comparison.** A first build of the old fresh-frame module
+  overlapped the helper extraction and saw the previous dependency artifact.
+  Rebuilding in dependency order resolved it. The first new-module build
+  unfolded the singleton variable list before the renaming rewrite could
+  match. Applying `Formula.vars_rename` explicitly before simplification
+  closed the goal. Consulted the Coq sibling's `SourceAdapter.v` and
+  `CompilerComplexity.v`, plus `SAT.v` and `kSAT.v` in a separate read-only
+  comparison checkout at `14b5f413d2fb7adecde79c5451b483f9a1af59a8`.
+  Those sources distinguish signs and count list occurrences. The packed
+  frame estimate uses the pinned Lean encoder.
+- **Verification and ending state.** Targeted build passed 1,304 jobs with
+  no warnings in the new module. Full `lake build` passed 2,539 jobs.
+  All 1,138 axiom reports matched their queries, including 12 axiom-free
+  reports. Each new declaration uses only `propext`, `Classical.choice` and
+  `Quot.sound`. The scan of 199 Lean/config files found only the existing
+  explanatory `proof_wanted` comment. Checked the actual encoded first
+  fields of the link rows for all 3,979 capped clauses among 9,331 signed
+  clauses of widths 0–5 over three names. Added spot checks in the scratch
+  harness for opposite dictionary/source orders, repeated negative zero,
+  a 131-bit name and 13 mixed-sign widths through 256. Final pins, tracked
+  dependency sources and `git diff --check` passed. Evidence is in
+  `/workspace/scratch/np-dec21/` (target2.log, full.log, axioms.txt,
+  scan.txt, examples.lean and examples.log). The verified increment is ready
+  for ordinary commit and push on tracking `main`. Run memory records
+  the resulting hash and the local/tracking/live ref comparison.
+- **Next experiment.** The established fresh and doubled-source bounds
+  together with the headers give `3P + 27n` bits for all link rows.
+  Account for the outer count and the five fixed rows to bound the entire
+  serialised output on this family. No blocker for the literal-frame bound.
