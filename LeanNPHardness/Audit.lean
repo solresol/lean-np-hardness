@@ -35,6 +35,7 @@ import LeanNPHardness.RawSATToThreeSATLowerBound
 import LeanNPHardness.RawSATToThreeSATClauseLowerBound
 import LeanNPHardness.RawSATToThreeSATRangeSize
 import LeanNPHardness.RawSATToThreeSATDistinctSize
+import LeanNPHardness.RawSATToThreeSATCountTwoSize
 import LeanNPHardness.RawSATToThreeSATUnitLowerBound
 import LeanNPHardness.RawSATToThreeSATRuntimeLowerBound
 import LeanNPHardness.CanonicalNatList
@@ -607,6 +608,11 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Chain.freshPairSize_sum_le_of_count_le_two
 #print axioms LeanNPHardness.CNF.Chain.chain_rename_encodedSize_le_of_count_le_two
 #print axioms LeanNPHardness.CNF.Chain.doubledDenseFrameSum_le_of_count_le_two
+#print axioms LeanNPHardness.CNF.Chain.encode_chainThree_singleton_length
+#print axioms LeanNPHardness.CNF.Chain.singletonFramingSize_le
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_length_le_of_count_le_two
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_count_le_two_length_le
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_count_le_two_length_le_all
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_distinct_length_eq
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_distinct_length_le
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_distinct_length_le_all

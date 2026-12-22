@@ -532,8 +532,14 @@ for those membership results.
   `Chain.doubledDenseFrameSum_le_of_count_le_two` bounds the doubled
   source frames after dictionary renaming by `P + 6n` bits. Together with
   the five-bit link headers, this gives `3P + 27n` bits for the link rows.
-  The next output-size step is to account for the outer count and the
-  five fixed rows. Restricted-family runtime remains open.
+  `Chain.encode_chainThree_singleton_length` separates these links from
+  the outer count and five fixed rows. Their combined cost is at most
+  `10 * natWireSize n + 135`. `RawCNF.toExactThree_count_le_two_length_le`
+  bounds the whole raw output by 25 times the original input for positive
+  width. `toExactThree_count_le_two_length_le_all` gives 35 at all widths.
+  Restricted-family runtime remains open. A next step is to measure the
+  unary intermediate word on the paired positive range in original input
+  bits, before bounding the machine steps that produce it.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

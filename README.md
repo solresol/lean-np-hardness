@@ -1025,7 +1025,13 @@ The initial checked layer contains:
   dense name at position `i` is at most `i`, because every smaller name
   already occurs. This counts every occurrence even if repeated names change
   dictionary order. Including the five-bit headers gives `3P + 27n` bits
-  across the link rows.
+  across the link rows. The outer count and five other rows depend only on
+  the width. Together they cost at most `10 * natWireSize n + 135` bits.
+  `RawCNF.toExactThree_count_le_two_length_le` bounds the complete output by
+  25 times the input length for a nonempty clause. Including the empty clause,
+  `toExactThree_count_le_two_length_le_all` gives a factor of 35. The
+  seven-bit positive-zero input produces 169 bits, and the four-bit empty-clause
+  input produces 139. These examples make both integer factors sharp.
   For a whole formula, `CNF.Formula.decodeCanonical_eq_some_iff` proves that
   decoding returns `some F` exactly when the input is `F.encode`. It checks
   the outer count, clause counts and literal frames, and rejects trailing bits.

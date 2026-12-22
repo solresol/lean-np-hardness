@@ -8479,3 +8479,73 @@ avoid failed routes, and choose a materially different experiment when blocked.
   together with the headers give `3P + 27n` bits for all link rows.
   Account for the outer count and the five fixed rows to bound the entire
   serialised output on this family. No blocker for the literal-frame bound.
+
+## 2026-12-22 UTC — whole binary output for a clause with at most two occurrences per name
+
+- **Start and readiness.** GitHub identified repository 1311652678 as
+  `solresol/lean-np-hardness` with default branch `main`. The clean generated
+  `work` at `d57008f626cbce7c95df8ad093539867847c3989` was an ancestor of
+  fetched and live `main`, 32 commits behind with no local-only commits. Preserved
+  it and created tracking `main` at `3e621d33d1ff500018c5ed620e17b758a74a5d4e`
+  in the existing worktree. This snapshot lacked shared run memory, so created
+  it and resumed from the fetched journal. The Cloud source matched the current
+  published config. The deployed Start checks passed. Sourced runtime `env.sh`
+  and verified unchanged toolchain, manifest and Lake option hashes from
+  the generated branch through the starting commit. Elan 4.2.4, Lean 4.35.0
+  (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb matched. Installed the nine
+  missing packages at their exact manifest commits in the target's own
+  `.lake`. Their URLs and revisions matched the shared archive receipt, and
+  tracked dependency sources were clean before and after the build. All
+  nine direct Mathlib imports passed. The cache restored 2,325 archives
+  without downloading any. The published runner used two Lean threads,
+  a 2 GiB disk reserve, 12 GiB process-group RSS and 30 minutes per command.
+- **Checked result.** In `RawSATToThreeSATRangeSize.lean`,
+  `Chain.encode_chainThree_singleton_length` separates the exact sum of
+  link-row sizes from `singletonFramingSize n` for any width-`n` clause.
+  The outer frame encodes `n + 5`. The two opening rows cost 42 bits, and
+  the three closing rows contribute 15 header bits plus nine literal frames.
+  `singletonFramingSize_le` bounds the total outside the links by
+  `10 * natWireSize n + 135`. The existing range-clause proof now uses the
+  same framing theorem. In `RawSATToThreeSATCountTwoSize.lean`,
+  `RawCNF.toExactThree_length_le_of_count_le_two` adds the link budget
+  `3P + 27n`, with `P` the original framed literal payload. The public
+  `toExactThree_count_le_two_length_le` bounds the complete raw output
+  by 25 times the original input for positive width.
+  `toExactThree_count_le_two_length_le_all` gives 35 at all widths.
+  The least possible integer factors are witnessed by positive zero
+  (7 input bits, 169 output bits) and the empty clause (4 and 139).
+  Added root and Audit imports and synchronized README, roadmap and theorem status.
+- **Proof and design comparison.** The only one-bit packed literal is
+  positive zero. Charging a two-bit deficit to each occurrence of name
+  zero gives `3n ≤ P + 2 * c.vars.count 0`, even for a mixed-sign clause.
+  With the cap, `3n ≤ P + 4`. At width at least two the source width header
+  contributes at least five bits. The existing distinct-name result handles
+  width one. Read the Coq sibling's `SourceAdapter.v` and
+  `CompilerComplexity.v`. Upstream `SAT.v` and `kSAT.v` at the sibling's
+  pin `14b5f413d2fb7adecde79c5451b483f9a1af59a8` count list entries,
+  including repeats. The binary bit counts here use the pinned Lean serializer.
+- **Verification and obstacles.** The initial targeted proof built with
+  one deprecation warning. Replaced `if_pos` with `ite_eq_left`. The final
+  target passed 1,523 jobs and full `lake build` passed 2,540, with no
+  warnings in either touched proof module. Matched all 1,143 axiom queries
+  to their reports, including 12 axiom-free reports. All five new reports
+  list `propext`, `Classical.choice` and `Quot.sound`. The audit log wraps
+  some axiom lists and two existing names end in a question mark. The scratch
+  verifier handles both before comparing the full query and report multisets.
+  The 200-file source/config scan found the existing explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43` and no other hits.
+  Executable checks serialized and counted the five non-link rows separately
+  on all 9,331 clauses of widths 0–5 over three signed names, including
+  all 3,979 capped clauses. They checked the link and ratio bounds for the
+  capped cases, both sharpness examples, and 17 further widths through 256
+  with paired mixed-sign names offset by `2^130`. Final pin,
+  dependency and diff checks passed. Local evidence is in
+  `/workspace/scratch/np-dec22/` (target2.log, full.log, axioms.txt,
+  scan.txt, examples.lean, examples-final.log and final-pins.log).
+- **Ending state and next target.** Verified increment prepared for an
+  ordinary commit and push on tracking `main`. Run memory records the exact
+  resulting commit and the local, tracking and live comparison after push.
+  The whole-output size estimate is complete on the capped singleton family.
+  Next measure the unary intermediate produced by dense renaming on the paired
+  positive range in original binary input bits. This gives a concrete target
+  for a separate restricted-family runtime analysis.

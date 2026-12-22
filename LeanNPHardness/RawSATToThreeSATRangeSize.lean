@@ -1,9 +1,10 @@
 import LeanNPHardness.RawSATToThreeSATSize
 
 /-!
-# Output size on a single clause of consecutive positive variables
+# Framing a single clause and bounding the output on a positive range
 
-At position `i`, the source frame encodes `2*i`. Each of the three literals
+For every singleton the non-link framing depends only on the width.
+For a clause of consecutive positive variables, at position `i`, the source frame encodes `2*i`. Each of the three literals
 in the corresponding chain row costs at most a constant number of extra
 bits over this source frame. The last three rows refer to the clause width,
 whose frame is already present in the source.
@@ -48,6 +49,41 @@ private theorem triple_encodedSize (a b c : Literal ℕ) :
 
 namespace CNF.Chain
 
+/-- The outer count and five non-link rows for one clause of width `n`.
+The first two rows cost 42 bits. The last three contribute 15 header bits
+and nine literal frames at the final fresh indices. -/
+def singletonFramingSize (n : ℕ) : ℕ :=
+  natWireSize (n + 5) + 57 + 3 * natWireSize (4 * n + 6) +
+    3 * natWireSize (4 * n + 11) + 2 * natWireSize (4 * n + 10) + natWireSize (4 * n + 15)
+
+/-- All dependence on the source literals lies in the link rows. -/
+theorem encode_chainThree_singleton_length (c : Clause ℕ) :
+    (chainThree [c]).encode.length =
+      singletonFramingSize c.length + ((chain 3 c).map Clause.encodedSize).sum := by
+  have count : (chainThree [c]).length = c.length + 5 := by
+    simp [chainThree_length, Formula.vars, Clause.vars]
+  rw [Formula.encode_length, Formula.encodedSize_eq, count]
+  simp only [singletonFramingSize, chainThree, out, block, tail, List.map_cons, List.map_nil,
+    List.map_append, List.sum_append_nat, List.sum_cons, List.sum_nil, Nat.add_zero,
+    triple_encodedSize, Literal.toNat, Nat.reduceAdd, Nat.reduceMul,
+    show natWireSize 3 = 5 from rfl, show natWireSize 2 = 5 from rfl,
+    show natWireSize 7 = 7 from rfl]
+  ring_nf
+
+/-- Charge the outer count and the nine width-dependent frames to the original
+clause-width header. This bound applies at width zero as well. -/
+theorem singletonFramingSize_le (n : ℕ) :
+    singletonFramingSize n ≤ 10 * natWireSize n + 135 := by
+  have header := natWireSize_le_add_of_lt_shift (b := n) (k := 3) (x := n + 5) (by omega)
+  have frame (x : ℕ) (hx : x ≤ 4 * n + 15) : natWireSize x ≤ natWireSize n + 8 :=
+    natWireSize_le_add_of_lt_shift (k := 4) (by omega)
+  have lastPos := frame (4 * n + 6) (by omega)
+  have tailNeg := frame (4 * n + 11) (by omega)
+  have tailPos := frame (4 * n + 10) (by omega)
+  have tailNext := frame (4 * n + 15) (by omega)
+  unfold singletonFramingSize
+  omega
+
 /-- Compare the three output frames of each link to the literal at its
 position in an increasing range. This also applies to a suffix starting at `i`. -/
 theorem positiveRange_chain_size_le (i n : ℕ) :
@@ -86,27 +122,11 @@ theorem toExactThree_positiveRange_length_overhead (n : ℕ) :
   have links := Chain.positiveRange_chain_size_le 0 n
   rw [← List.range_eq_range'] at links
   simp only [Nat.mul_zero, Nat.zero_add] at links
-  have header := natWireSize_le_add_of_lt_shift (b := n) (k := 3) (x := n + 5) (by omega)
-  have finalFrame (x : ℕ) (hx : x ≤ 4 * n + 15) : natWireSize x ≤ natWireSize n + 8 :=
-    natWireSize_le_add_of_lt_shift (k := 4) (by omega)
-  let last := 1 + 2 * (n + 1)
-  let tailBase := 1 + 2 * (n + 2)
-  have lastPos := finalFrame (2 * last) (by dsimp [last]; omega)
-  have tailNeg := finalFrame (2 * tailBase + 1) (by dsimp [tailBase]; omega)
-  have tailPos := finalFrame (2 * tailBase) (by dsimp [tailBase]; omega)
-  have tailNext := finalFrame (2 * (tailBase + 2) + 1) (by dsimp [tailBase]; omega)
-  have count : (Chain.chainThree (Formula.positiveRange n)).length = n + 5 := by
-    simp [Chain.chainThree_length, Formula.positiveRange, Formula.vars, Clause.vars]
+  have framing := Chain.singletonFramingSize_le n
   dsimp only
   rw [Formula.encode_positiveRange_length, toExactThree_encode, Formula.denseRename_positiveRange,
-    Formula.encode_length, Formula.encodedSize_eq, count]
-  simp only [Formula.positiveRange, Chain.chainThree, Chain.out, Chain.block, Chain.tail,
-    List.length_map, List.length_range, List.map_cons, List.map_nil, List.map_append,
-    List.sum_append_nat, List.sum_cons, List.sum_nil, Nat.add_zero]
-  simp only [triple_encodedSize, Literal.toNat, Nat.reduceAdd, Nat.reduceMul,
-    show natWireSize 3 = 5 from rfl, show natWireSize 2 = 5 from rfl,
-    show natWireSize 7 = 7 from rfl]
-  dsimp only [last, tailBase] at lastPos tailNeg tailPos tailNext
+    Formula.positiveRange, Chain.encode_chainThree_singleton_length]
+  simp only [List.length_map, List.length_range]
   omega
 
 /-- The factor of 25 on nonempty range clauses also covers the two extra bits
