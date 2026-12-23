@@ -152,6 +152,7 @@ import LeanNPHardness.MachineRoutineCall
 import LeanNPHardness.PairDuplication
 import LeanNPHardness.CNFNormalization
 import LeanNPHardness.CNFPairedClauseSize
+import LeanNPHardness.CNFPairedUnarySize
 import LeanNPHardness.CNFChainFreshFrames
 import LeanNPHardness.CNFChainDenseFrames
 
@@ -602,6 +603,10 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Clause.count_vars_positivePairedRange_le_two
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length_le_singleton
+#print axioms LeanNPHardness.CNF.Formula.variableDictionary_positivePairedRange
+#print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange
+#print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange_unary_length
+#print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange_unary_length_lower
 #print axioms LeanNPHardness.BinaryNatLists.natWireSize_le_add_of_lt_shift
 #print axioms LeanNPHardness.CNF.Chain.chain_encodedSize_from_position
 #print axioms LeanNPHardness.CNF.Chain.freshPairSize_le_paired

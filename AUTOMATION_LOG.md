@@ -8549,3 +8549,61 @@ avoid failed routes, and choose a materially different experiment when blocked.
   Next measure the unary intermediate produced by dense renaming on the paired
   positive range in original binary input bits. This gives a concrete target
   for a separate restricted-family runtime analysis.
+
+## 2026-12-23 UTC — unary intermediate length on the paired positive range
+
+- **Start and readiness.** The clean generated `work` branch at
+  `d57008f626cbce7c95df8ad093539867847c3989` was 33 commits behind
+  `solresol/lean-np-hardness` main with no local-only commits. Kept it
+  and established tracking `main` at the fetched and live starting commit
+  `91c018fb21cfd83348068fddb3b72391a6be54e8` after checking ancestry,
+  configuration hashes, worktrees and local processes. Created the
+  missing shared memory and resumed from the fetched journal. Verified the
+  deployed Start files and sourced the published runtime. Elan 4.2.4, Lean
+  4.35.0 (`eb6cafb7290e`), Lake 5.0.0-src+eb6cafb and the unchanged Lake
+  options matched. Installed the nine pinned Git dependencies into the
+  target's own `.lake` and checked all origins, revisions and tracked
+  sources against the manifest and archive receipt. Restored 2,325 cached
+  archives with zero downloads and checked all nine direct Mathlib imports.
+  The published runner used two Lean threads, a 2 GiB disk reserve,
+  12 GiB process-group RSS ceiling and 30 minutes per command.
+- **Result.** In `CNFPairedUnarySize.lean`, the dictionary of the positive
+  clause on `0, 0, 1, 1, …` is the range up to `⌈n/2⌉` (exclusive).
+  `Formula.variableDictionary_positivePairedRange` and
+  `denseRename_positivePairedRange` show each occurrence keeps its
+  original name. `denseRename_positivePairedRange_unary_length` counts
+  all signs, marks and the final clause terminator. Widths `2m` and `2m+1`
+  use `m(m+1)+1` and `(m+1)²+1` symbols, respectively.
+  `denseRename_positivePairedRange_unary_length_lower` proves
+  `(N−3)² ≤ 4U · natWireSize(N)²` for `N` original input bits and `U`
+  unary symbols. Every packed literal code is at most the clause width,
+  so the width frame and payload cost at most `(n+1) · natWireSize(n)`.
+  The constant three is the outer formula header. Added the root import,
+  four permanent axiom queries, and README, roadmap and theorem status entries.
+- **Comparison and proof experiments.** Read the Coq sibling's
+  `SourceAdapter.v` and `CompilerComplexity.v`. At its exact complexity
+  pin `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, `SAT.v` defines a
+  clause as a list of signed names and `kSAT.v` measures width in list
+  entries. The unary and binary lengths here use the actual Lean encoders.
+  For dictionary order, `List.dedup_sublist` preserves sortedness and
+  `SortedLT.eq_of_mem_iff` identifies the range. In the first target build,
+  simplification distributed the sum of sign-plus-marks and canceled the
+  terminator before the closed-form lemma could rewrite it. Applying the
+  same simplification to the lemma and goal resolved the mismatch. Used
+  `ring_nf` and `omega` on each parity branch with the existing imports.
+- **Verification and ending state.** The final target passed 1,301 jobs
+  without warnings in the new module. Full `lake build` passed 2,541 jobs.
+  All 1,147 axiom reports matched the checked queries, with 12 axiom-free
+  reports. The four new theorems use only `propext`, `Classical.choice`
+  and `Quot.sound`. The 201-file Lean/configuration scan found only the
+  historical `proof_wanted` comment at `PolytimeReduction.lean:43`.
+  Executable checks measured both encoders on every width from 0 through 128
+  and on 255–257 and 511–513. Width 512 gives 8,728 binary input bits and
+  65,793 unary symbols. Final pins and tracked sources passed again.
+  Build, audit and example logs are in `/workspace/scratch/np-dec23/`.
+  The verified increment is ready for an ordinary commit and push on tracking
+  `main`. Shared memory records the resulting commit and remote comparison.
+- **Next experiment.** Apply `MachineRuntime.outputs_output_length_le` to
+  the binary-to-unary dense renamer. Charge the excess of unary symbols over
+  input bits to actual steps times the machine's per-step push bound. This
+  would give a time lower bound for machines that materialize this intermediate.

@@ -537,9 +537,13 @@ for those membership results.
   `10 * natWireSize n + 135`. `RawCNF.toExactThree_count_le_two_length_le`
   bounds the whole raw output by 25 times the original input for positive
   width. `toExactThree_count_le_two_length_le_all` gives 35 at all widths.
-  Restricted-family runtime remains open. A next step is to measure the
-  unary intermediate word on the paired positive range in original input
-  bits, before bounding the machine steps that produce it.
+  On the paired positive range, `Formula.denseRename_positivePairedRange_unary_length`
+  gives exactly `m(m+1)+1` symbols at width `2m` and `(m+1)²+1` at width
+  `2m+1`. For `N` original binary bits and `U` intermediate symbols,
+  `denseRename_positivePairedRange_unary_length_lower` proves
+  `(N−3)² ≤ 4U · natWireSize(N)²`. Next apply
+  the finite machine's per-step push bound to the emitted unary word to
+  bound the steps required by the dense-renaming stage on this family.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

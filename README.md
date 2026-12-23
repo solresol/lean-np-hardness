@@ -1017,6 +1017,12 @@ The initial checked layer contains:
   If each name occurs at most twice across both signs, the positive sequence
   `0, 0, 1, 1, …` truncated to the clause width attains the minimum canonical
   input length (`Formula.encode_positivePairedRange_length_le_singleton`).
+  On this paired sequence, dense renaming fixes every literal. Its unary
+  intermediate contains exactly `m(m+1)+1` symbols at width `2m` and
+  `(m+1)²+1` at width `2m+1`, counting the final clause marker. If the
+  source has `N` binary bits and the intermediate has `U` unary symbols,
+  `(N−3)² ≤ 4U · natWireSize(N)²`. Here `natWireSize(N)` is twice the
+  binary digit count of `N` plus one.
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
   across all chain links by `2P + 16n` bits. The doubled source frames after

@@ -28,6 +28,7 @@ import LeanNPHardness.MachineRoutineCall
 import LeanNPHardness.PairDuplication
 import LeanNPHardness.CNFNormalization
 import LeanNPHardness.CNFPairedClauseSize
+import LeanNPHardness.CNFPairedUnarySize
 import LeanNPHardness.CNFChainFreshFrames
 import LeanNPHardness.CNFChainDenseFrames
 import LeanNPHardness.CNFConstraint
