@@ -1022,7 +1022,12 @@ The initial checked layer contains:
   `(m+1)²+1` at width `2m+1`, counting the final clause marker. If the
   source has `N` binary bits and the intermediate has `U` unary symbols,
   `(N−3)² ≤ 4U · natWireSize(N)²`. Here `natWireSize(N)` is twice the
-  binary digit count of `N` plus one.
+  binary digit count of `N` plus one. A finite TM2 computing the dense
+  renaming uses separate input and output stacks because their alphabets
+  have two and four symbols. The output stack starts empty, so emitting
+  the unary word takes `T` actual steps with `U ≤ T · K`, where `K` is
+  the machine's per-step push bound. At width 512 the original
+  8,728 bits therefore force `T · K ≥ 65,793`.
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
   across all chain links by `2P + 16n` bits. The doubled source frames after

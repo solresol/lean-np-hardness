@@ -202,6 +202,14 @@ theorem outputs_output_length_le {tm : FinTM2}
     output.length ≤ input.length + run.steps * machinePushBound tm :=
   outputsInTime_output_length_le tm input output run.steps ⟨run, le_rfl⟩
 
+/-- With a separate output stack, every final symbol must be pushed during the run. -/
+theorem outputs_output_length_le_of_ne {tm : FinTM2}
+    {input : List (tm.Γ tm.k₀)} {output : List (tm.Γ tm.k₁)}
+    (separate : tm.k₁ ≠ tm.k₀) (run : TM2Outputs tm input (some output)) :
+    output.length ≤ run.steps * machinePushBound tm := by
+  simpa [initList, haltList, separate] using
+    evalsTo_stack_length_le tm (initList tm input) (haltList tm output) tm.k₁ run
+
 /-- Polynomial-time computation in mathlib's TM2 model entails an explicit
 encoded-result-size bound. The multiplier is a constant determined solely by
 the finite machine program. -/

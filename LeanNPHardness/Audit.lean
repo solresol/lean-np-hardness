@@ -153,6 +153,7 @@ import LeanNPHardness.PairDuplication
 import LeanNPHardness.CNFNormalization
 import LeanNPHardness.CNFPairedClauseSize
 import LeanNPHardness.CNFPairedUnarySize
+import LeanNPHardness.DenseFormulaRenameRuntimeLowerBound
 import LeanNPHardness.CNFChainFreshFrames
 import LeanNPHardness.CNFChainDenseFrames
 
@@ -403,6 +404,7 @@ open Computability
 #print axioms LeanNPHardness.MachineRuntime.run_stack_length_le
 #print axioms LeanNPHardness.MachineRuntime.outputsInTime_output_length_le
 #print axioms LeanNPHardness.MachineRuntime.outputs_output_length_le
+#print axioms LeanNPHardness.MachineRuntime.outputs_output_length_le_of_ne
 #print axioms LeanNPHardness.MachineRuntime.computableInPolyTime_output_length_le
 #print axioms LeanNPHardness.MachineRuntime.polynomial_eval_mono
 #print axioms LeanNPHardness.MachineComposition.outputSizePolynomial_eval
@@ -607,6 +609,9 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange
 #print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange_unary_length
 #print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange_unary_length_lower
+#print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.unary_length_le_steps_mul_pushBound
+#print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.positivePairedRange_steps_ge
+#print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.positivePairedRange_steps_lower_of_input_length
 #print axioms LeanNPHardness.BinaryNatLists.natWireSize_le_add_of_lt_shift
 #print axioms LeanNPHardness.CNF.Chain.chain_encodedSize_from_position
 #print axioms LeanNPHardness.CNF.Chain.freshPairSize_le_paired

@@ -541,9 +541,12 @@ for those membership results.
   gives exactly `m(m+1)+1` symbols at width `2m` and `(m+1)²+1` at width
   `2m+1`. For `N` original binary bits and `U` intermediate symbols,
   `denseRename_positivePairedRange_unary_length_lower` proves
-  `(N−3)² ≤ 4U · natWireSize(N)²`. Next apply
-  the finite machine's per-step push bound to the emitted unary word to
-  bound the steps required by the dense-renaming stage on this family.
+  `(N−3)² ≤ 4U · natWireSize(N)²`.
+  `DenseFormulaRename.positivePairedRange_steps_lower_of_input_length`
+  now gives `(N−3)² ≤ 4 T K · natWireSize(N)²` for every finite TM2
+  emitting this intermediate in `T` steps with per-step push bound `K`.
+  Next exhibit a paired width exceeding any specified affine step budget
+  in the original input length for a fixed dense-renaming machine.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

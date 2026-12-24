@@ -29,6 +29,7 @@ import LeanNPHardness.PairDuplication
 import LeanNPHardness.CNFNormalization
 import LeanNPHardness.CNFPairedClauseSize
 import LeanNPHardness.CNFPairedUnarySize
+import LeanNPHardness.DenseFormulaRenameRuntimeLowerBound
 import LeanNPHardness.CNFChainFreshFrames
 import LeanNPHardness.CNFChainDenseFrames
 import LeanNPHardness.CNFConstraint

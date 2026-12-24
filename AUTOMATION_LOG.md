@@ -8607,3 +8607,65 @@ avoid failed routes, and choose a materially different experiment when blocked.
   the binary-to-unary dense renamer. Charge the excess of unary symbols over
   input bits to actual steps times the machine's per-step push bound. This
   would give a time lower bound for machines that materialize this intermediate.
+
+## 2026-12-24 UTC (25 December Sydney) — halting steps for dense unary renaming
+
+- **Continuity and setup.** Confirmed `solresol/lean-np-hardness` and live
+  `main` at `a7d91a6736fc74eee0091b9970c98dce2900ba08`. The clean
+  generated `work` at `d57008f626cbce7c95df8ad093539867847c3989` was
+  34 commits behind with no local-only commits. Preserved it and established
+  tracking `main` in the sole worktree. No concurrent local build was
+  present. Created the missing run memory and resumed from the fetched log.
+  Verified the deployed Start files and guarded runner, sourced runtime
+  `env.sh`, and checked all three configuration hashes against both commits.
+  Elan 4.2.4, Lean 4.35.0 (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb
+  matched. Installed the nine exact manifest revisions in the target's
+  `.lake`. Origins and pins match the shared archive receipt. All nine
+  direct Mathlib imports passed after restoring 2,325 cached archives
+  with zero downloads. Commands used the published runner with two Lean
+  threads, a 2 GiB disk reserve, 12 GiB process-group RSS and a 30-minute limit.
+- **Result.** In `MachineRuntimeBounds.lean`, the new
+  `outputs_output_length_le_of_ne` charges the entire output length to
+  actual halting steps when the output stack starts separate from input.
+  In `DenseFormulaRenameRuntimeLowerBound.lean`, a shared stack would give
+  an equivalence between the four unary symbols and the two input bits.
+  Their cardinalities rule this out for every machine computing the
+  encoded map. Thus `unary_length_le_steps_mul_pushBound` proves `U ≤ T K`
+  for every input formula, with `U` unary output symbols, `T` actual
+  steps and `K` the machine's per-step push bound.
+  `positivePairedRange_steps_ge` gives `m(m+1)+1 ≤ T K` at width `2m`
+  and `(m+1)²+1 ≤ T K` at width `2m+1`.
+  `positivePairedRange_steps_lower_of_input_length` gives
+  `(N−3)² ≤ 4 T K · natWireSize(N)²` in original binary input bits `N`.
+  Updated root and audit imports, README, roadmap and theorem status.
+- **Proof and comparison.** Applying `evalsTo_stack_length_le` at the
+  output stack simplifies the initial length to zero. `Equiv.cast` on
+  the hypothetical stack equality and `Fintype.card_congr` supply the
+  alphabet contradiction. The first targeted proof build passed. Read
+  the Coq sibling's `SourceAdapter.v` and `CompilerComplexity.v`.
+  In a separate read-only checkout of its complexity-library pin
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8`, `SAT.v` measures
+  clause size in list entries and `kSAT.v` gives a separate cost for
+  checking width. The stack and step bounds here use Lean's TM2 model.
+- **Verification and ending state.** The target passed 1,302 jobs and the
+  full `lake build` passed 2,542. The new declarations emitted no
+  warnings. All 1,151 axiom reports matched their queries, including
+  12 axiom-free reports. Each new report lists only `propext`,
+  `Classical.choice` and `Quot.sound`. The 202-file Lean/configuration
+  scan found only the explanatory `proof_wanted` comment in
+  `PolytimeReduction.lean` at line 43. A separate Lean check applied
+  the bit-length theorem directly to the existing timed witness
+  `DenseFormulaRename.computableInPolyTime.outputsFun`. Executable
+  checks compared the actual encoders with the size formulas at widths
+  0–128, 255–257 and 511–513. Width zero emits one terminator, and
+  width 512 takes 8,728 input bits to 65,793 output symbols. Final
+  configuration hashes, dependency revisions and tracked sources passed.
+  Local evidence is in `/workspace/scratch/np-dec25/` (`target.log`,
+  `full.log`, `verification.txt`, `examples.lean`, `examples.log`
+  and `final-pins.log`). The increment is ready for ordinary commit and
+  push on tracking `main`. Run memory records the resulting hash and
+  the local, tracking and live comparison.
+- **Next experiment.** For a fixed machine, exhibit a paired positive
+  width whose actual step count exceeds any supplied `aN + b`. Combine
+  the even-width quadratic push requirement with an upper bound on
+  the binary size at widths that are powers of two.

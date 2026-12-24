@@ -1,0 +1,51 @@
+import LeanNPHardness.CNFPairedUnarySize
+import LeanNPHardness.MachineRuntimeBounds
+
+/-!
+# Halting steps for binary-to-unary dense renaming
+
+The binary input alphabet has two symbols and the unary CNF alphabet has four.
+Every finite TM2 computing the encoded map therefore starts with an empty output
+stack. On the paired positive range, the exact emitted symbol count gives a
+lower bound on actual steps, both in clause width and in original input bits.
+-/
+
+namespace LeanNPHardness.MachineAdapters.DenseFormulaRename
+
+open CNF MachineRuntime
+
+variable (computer : TM2Computable Formula.finEncoding Unary.finEncoding Formula.denseRename)
+
+/-- Charge every symbol of the materialized unary formula to the machine's pushes. -/
+theorem unary_length_le_steps_mul_pushBound (F : Formula ℕ) :
+    (Unary.encode F.denseRename).length ≤
+      (computer.outputsFun F).steps * machinePushBound computer.tm := by
+  have separate : computer.tm.k₁ ≠ computer.tm.k₀ := by
+    intro same
+    let e : Unary.Sym ≃ Bool := computer.outputAlphabet.symm.trans
+      ((Equiv.cast (congrArg computer.tm.Γ same)).trans computer.inputAlphabet)
+    exact (by decide : Fintype.card Unary.Sym ≠ Fintype.card Bool) (Fintype.card_congr e)
+  simpa only [List.length_map, Unary.finEncoding_encode] using
+    outputs_output_length_le_of_ne separate (computer.outputsFun F)
+
+/-- At width `2m` charge `m(m+1)+1` pushes, and at width `2m+1` charge `(m+1)²+1`. -/
+theorem positivePairedRange_steps_ge (n : ℕ) :
+    let F : Formula ℕ := [Clause.positivePairedRange n]
+    (n / 2 + 1) * ((n + 1) / 2) + 1 ≤
+      (computer.outputsFun F).steps * machinePushBound computer.tm := by
+  simpa only [Formula.denseRename_positivePairedRange_unary_length] using
+    unary_length_le_steps_mul_pushBound computer [Clause.positivePairedRange n]
+
+/-- For `N` original binary input bits, `T` actual steps and per-step push bound `K`,
+`(N−3)² ≤ 4 T K · natWireSize(N)²`. -/
+theorem positivePairedRange_steps_lower_of_input_length (n : ℕ) :
+    let F : Formula ℕ := [Clause.positivePairedRange n]
+    let N := F.encode.length
+    (N - 3) ^ 2 ≤ 4 * ((computer.outputsFun F).steps * machinePushBound computer.tm) *
+      BinaryNatLists.natWireSize N ^ 2 := by
+  intro F N
+  exact (Formula.denseRename_positivePairedRange_unary_length_lower n).trans
+    (Nat.mul_le_mul_right _
+      (Nat.mul_le_mul_left 4 (unary_length_le_steps_mul_pushBound computer F)))
+
+end LeanNPHardness.MachineAdapters.DenseFormulaRename
