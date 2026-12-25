@@ -48,4 +48,20 @@ theorem positivePairedRange_steps_lower_of_input_length (n : ℕ) :
     (Nat.mul_le_mul_right _
       (Nat.mul_le_mul_left 4 (unary_length_le_steps_mul_pushBound computer F)))
 
+/-- For every fixed dense-renaming TM2, some even paired clause takes more
+actual halting steps than the given affine bound in its binary input length. -/
+theorem exists_positivePairedRange_steps_gt_affine (slope intercept : ℕ) :
+    ∃ m : ℕ, let F : Formula ℕ := [Clause.positivePairedRange (2 * m)]
+      slope * F.encode.length + intercept < (computer.outputsFun F).steps := by
+  let K := machinePushBound computer.tm
+  obtain ⟨m, growth⟩ := Formula.exists_positivePairedRange_unary_length_gt_affine
+    (slope * K) (intercept * K)
+  let F : Formula ℕ := [Clause.positivePairedRange (2 * m)]
+  refine ⟨m, Nat.lt_of_mul_lt_mul_right (a := K) ?_⟩
+  calc
+    (slope * F.encode.length + intercept) * K =
+        (slope * K) * F.encode.length + intercept * K := by ring
+    _ < (Unary.encode F.denseRename).length := growth
+    _ ≤ (computer.outputsFun F).steps * K := unary_length_le_steps_mul_pushBound computer F
+
 end LeanNPHardness.MachineAdapters.DenseFormulaRename

@@ -545,8 +545,11 @@ for those membership results.
   `DenseFormulaRename.positivePairedRange_steps_lower_of_input_length`
   now gives `(N−3)² ≤ 4 T K · natWireSize(N)²` for every finite TM2
   emitting this intermediate in `T` steps with per-step push bound `K`.
-  Next exhibit a paired width exceeding any specified affine step budget
-  in the original input length for a fixed dense-renaming machine.
+  `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine` gives
+  an even paired width exceeding any specified affine step budget in the
+  original input length for a fixed dense-renaming machine.
+  Next give a threshold beyond which every paired width, including odd
+  widths, exceeds that budget.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

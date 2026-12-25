@@ -8669,3 +8669,63 @@ avoid failed routes, and choose a materially different experiment when blocked.
   width whose actual step count exceeds any supplied `aN + b`. Combine
   the even-width quadratic push requirement with an upper bound on
   the binary size at widths that are powers of two.
+
+## 2026-12-25 UTC (26 December Sydney) — paired widths exceeding affine renaming time
+
+- **Starting state.** Live `solresol/lean-np-hardness` main was
+  `4a7588ccc638e2f761b255b38cf9a024955dfc3f`. The clean generated
+  `work` was 35 commits behind with no local-only commits. Preserved it and
+  established tracking `main` after verifying ancestry, the sole worktree
+  and the absence of concurrent local research processes. The fresh snapshot
+  had no run memory, so the fetched journal supplied continuity.
+- **Readiness.** Checked the deployed Start instructions and runner,
+  sourced runtime `env.sh`, and verified the toolchain, manifest and Lake
+  options against both Git revisions. Used elan 4.2.4, Lean 4.35.0
+  (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Installed the nine exact
+  Git dependencies into the target's own `.lake`. All origins and revisions
+  matched the shared archive receipt, and all tracked dependency sources
+  were clean. All nine direct Mathlib imports passed after restoring 2,325
+  cached files with zero downloads. Builds used the published runner with two
+  Lean threads, 2 GiB free disk reserve, 12 GiB process-group RSS and 30
+  minutes per command.
+- **Result.** `CNFPairedClauseSize.lean` exposes
+  `Formula.encode_positivePairedRange_length_le`, the bound
+  `N ≤ 3 + (n+1) · natWireSize(n)` on the original binary input.
+  `CNFPairedUnarySize.lean` reuses it in the earlier square bound and in
+  `Formula.exists_positivePairedRange_unary_length_gt_affine`.
+  Given natural coefficients `s,t`, choose `k = 6s+t+2` and half-width
+  `m = 4^k`. The width header uses `4k+5` bits, so the input fits in
+  `m(12k+18)` bits. Mathlib's `Nat.two_mul_sq_add_one_le_two_pow_two_mul`
+  gives `2k²+1 ≤ m`, hence `sN+t ≤ m²`. The unary output uses exactly
+  `m(m+1)+1` symbols. In `DenseFormulaRenameRuntimeLowerBound.lean`,
+  `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine` applies
+  that output theorem with `s=aK` and `t=bK`, where `K` is the machine's
+  per-step push bound. This gives an actual halting time `T > aN+b` on one
+  canonical even-width clause. Added the three permanent queries in
+  `Audit.lean` and updated README, roadmap and theorem status.
+- **Comparison and proof experiment.** Read the sibling's `SourceAdapter.v`
+  and `CompilerComplexity.v` and its external complexity library at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in a separate comparison
+  checkout. Coq's `kCNF_clause_length` counts literal occurrences, while
+  `kCNF_decb_time_bound` measures time in its term encoding. The present
+  bounds use Lean's binary frames, unary symbols and TM2 steps. In the first
+  target build, rewriting by `pow_succ'` already closed the dyadic-width
+  equality. Removing the trailing `rfl` resolved the sole error.
+- **Verification and ending state.** The final target passed 1,302 jobs
+  and full `lake build` passed 2,542. All 1,154 axiom reports matched
+  their queries, with 12 axiom-free reports. Each new declaration uses
+  only `propext`, `Classical.choice` and `Quot.sound`. The scan of 202
+  project Lean/configuration files found only the existing explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43`. The changed
+  modules have no warnings. A separate Lean check specialized the step
+  theorem to `DenseFormulaRename.computableInPolyTime.outputsFun`.
+  Executable guards checked the input bound at every width from 0 to 128,
+  and both actual encoder lengths at widths 0, 32, 128 and 512. All final
+  pin and dependency checks passed. Evidence is in
+  `/workspace/scratch/np-dec26/` (`target-final.log`, `full.log`,
+  `examples.lean`, `examples.log`, `verification.txt`, `final-pins.log`).
+  Verified increment ready for ordinary commit and push on tracking
+  `main`. The run memory records the resulting hash and live comparison.
+- **Next experiment.** Extend the existence result to all sufficiently
+  large paired widths. Place each width between two powers of two to bound
+  its frame size, and use the exact odd-width output formula for that case.

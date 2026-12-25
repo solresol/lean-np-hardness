@@ -47,6 +47,16 @@ theorem encode_positivePairedRange_length (n : ℕ) :
     List.map_map, Function.comp_def, Literal.toNat, show natWireSize 1 = 3 from rfl,
     Nat.add_assoc]
 
+/-- Each packed literal fits in a frame as short as the width header. -/
+theorem encode_positivePairedRange_length_le (n : ℕ) :
+    (Formula.encode [Clause.positivePairedRange n]).length ≤ 3 + (n + 1) * natWireSize n := by
+  have frames := List.sum_le_sum (l := List.range n)
+    (f := fun i => natWireSize (2 * (i / 2))) (g := fun _ => natWireSize n)
+    (fun i hi => natWireSize_mono (by have := List.mem_range.mp hi; omega))
+  simp only [List.map_const', List.sum_const_nat, List.length_range] at frames
+  rw [encode_positivePairedRange_length, Nat.add_mul, Nat.one_mul]
+  omega
+
 end Formula
 
 namespace Clause

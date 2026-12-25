@@ -604,14 +604,17 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Clause.length_positivePairedRange
 #print axioms LeanNPHardness.CNF.Clause.count_vars_positivePairedRange_le_two
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length
+#print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length_le
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length_le_singleton
 #print axioms LeanNPHardness.CNF.Formula.variableDictionary_positivePairedRange
 #print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange
 #print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange_unary_length
 #print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange_unary_length_lower
+#print axioms LeanNPHardness.CNF.Formula.exists_positivePairedRange_unary_length_gt_affine
 #print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.unary_length_le_steps_mul_pushBound
 #print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.positivePairedRange_steps_ge
 #print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.positivePairedRange_steps_lower_of_input_length
+#print axioms LeanNPHardness.MachineAdapters.DenseFormulaRename.exists_positivePairedRange_steps_gt_affine
 #print axioms LeanNPHardness.BinaryNatLists.natWireSize_le_add_of_lt_shift
 #print axioms LeanNPHardness.CNF.Chain.chain_encodedSize_from_position
 #print axioms LeanNPHardness.CNF.Chain.freshPairSize_le_paired

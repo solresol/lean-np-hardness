@@ -1028,6 +1028,10 @@ The initial checked layer contains:
   the unary word takes `T` actual steps with `U ≤ T · K`, where `K` is
   the machine's per-step push bound. At width 512 the original
   8,728 bits therefore force `T · K ≥ 65,793`.
+  For any natural slope `a` and intercept `b` chosen for the machine,
+  `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine` gives
+  an even width with `T > aN + b`. One such width is
+  `2 · 4^(6aK + bK + 2)`.
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
   across all chain links by `2P + 16n` bits. The doubled source frames after
