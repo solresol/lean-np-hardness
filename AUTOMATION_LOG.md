@@ -8729,3 +8729,68 @@ avoid failed routes, and choose a materially different experiment when blocked.
 - **Next experiment.** Extend the existence result to all sufficiently
   large paired widths. Place each width between two powers of two to bound
   its frame size, and use the exact odd-width output formula for that case.
+
+## 2026-12-26 UTC (27 December Sydney) — an affine step threshold for every paired width
+
+- **Starting state.** The fetched `solresol/lean-np-hardness` main was
+  `c74cf88fd4036e99379bd619fb6156dea659599c`. The clean generated `work`
+  at `d57008f` was its ancestor. Preserved that branch and established
+  tracking `main` after checking the sole worktree, local processes and
+  unchanged configuration. The fresh snapshot had no run memory. Created
+  the file and used the fetched journal and roadmap for continuity.
+- **Readiness.** Verified the deployed runner and Start instructions,
+  sourced `runtime/env.sh` and checked the three configuration hashes
+  against the starting commit. Used elan 4.2.4, Lean 4.35.0
+  (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Installed the nine exact
+  manifest dependencies into this target's `.lake`. All origins and HEADs
+  matched the shared archive receipt and the tracked sources were clean.
+  The nine direct Mathlib imports passed after 2,325 cached files were
+  restored with zero downloads. Guarded commands used two Lean threads,
+  2 GiB disk reserve, a 12 GiB process-group RSS cap and 30 minutes each.
+- **Increment.** In `CNFPairedUnarySize.lean`,
+  `Formula.positivePairedRange_unary_length_gt_affine_of_width` proves
+  `sN+t < U` for every width `n ≥ 2 · 4^(6s+t+2)`. With
+  `k = (n.size−2)/2` and `m = n/2`, the width frame uses at most
+  `4k+7` bits and the full binary input fits in `(m+1)(8k+17)` bits.
+  `Nat.lt_size` gives `4^k ≤ m`. Writing `k = 6s+t+2+d` and applying
+  `Nat.two_mul_sq_add_one_le_two_pow_two_mul` gives
+  `s(8k+17)+t ≤ m`. The exact output formula
+  `U = (m+1)⌊(n+1)/2⌋+1` closes both parities. This avoids an assumption
+  that the ratio of the two encoder lengths is monotone.
+  In `DenseFormulaRenameRuntimeLowerBound.lean`,
+  `DenseFormulaRename.positivePairedRange_steps_gt_affine_of_width`
+  applies the size theorem at `s=aK`, `t=bK` and charges output to the
+  machine's actual pushes. The former even witness is the inclusive
+  threshold. Both existing existence theorems now specialize the new
+  statements at equality. Added permanent queries in `Audit.lean` and
+  updated the README and roadmap.
+- **Comparison and proof experiment.** Read the sibling's
+  `SourceAdapter.v` and `CompilerComplexity.v`. The latter bounds clause
+  list length by encoded term size. In a separate read-only checkout of
+  its library pin `14b5f413d2fb7adecde79c5451b483f9a1af59a8`,
+  `SAT.v` counts clause entries and `kSAT.v` bounds the width check in
+  the term encoding. The digit-count argument here uses Lean's binary
+  frames. The first targeted build passed all 1,302 jobs.
+- **Verification and ending state.** Full `lake build` passed 2,542 jobs.
+  Each new theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+  All 1,156 audit reports matched their queries, including 12 axiom-free
+  reports. The audit parser needed to strip indentation from multiline
+  lists of axioms. The 202-file Lean/config scan found the one existing
+  explanatory `proof_wanted` comment at `PolytimeReduction.lean:43`.
+  The changed modules emitted no warnings. A separate Lean check applied
+  the step theorem directly to `DenseFormulaRename.computableInPolyTime.outputsFun`
+  and specialized the size theorem at the threshold and its odd successor
+  for arbitrary coefficients. Executable checks used the actual encoders
+  at 18 widths from 0 to 513. Widths 511, 512 and 513 respectively gave
+  8,707, 8,728 and 8,749 input bits and 65,537, 65,793 and 66,050 output
+  symbols. Rechecked all pins, dependency origins, revisions and tracked
+  sources, and updated theorem status. No proof or build blockers.
+  Local evidence is in `/workspace/scratch/np-dec27/`, including
+  `target.log`, `full.log`, `verification.txt`, `examples.lean`,
+  `examples.log` and `final-pins.log`. The verified changes are ready
+  for the ordinary commit and push to tracking main. The run memory
+  records the resulting commit and live comparison.
+- **Next experiment.** Bound the growth of the binary length between
+  consecutive paired widths, including each width-header digit transition.
+  Use it to select a width with input length in `(B/2, B]` for every
+  sufficiently large bit budget `B`.

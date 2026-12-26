@@ -101,41 +101,55 @@ theorem denseRename_positivePairedRange_unary_length_lower (n : ℕ) :
     _ = (n + 1) ^ 2 * natWireSize N ^ 2 := Nat.mul_pow ..
     _ ≤ _ := Nat.mul_le_mul_right _ square
 
+/-- At every paired width at least `2 · 4^(6s+t+2)`, the unary output
+exceeds `sN+t` for the original binary length `N`. -/
+theorem positivePairedRange_unary_length_gt_affine_of_width (slope intercept n : ℕ)
+    (large : 2 * 4 ^ (6 * slope + intercept + 2) ≤ n) :
+    let F : Formula ℕ := [Clause.positivePairedRange n]
+    slope * F.encode.length + intercept < (Unary.encode F.denseRename).length := by
+  intro F
+  -- Group widths by pairs of binary digits: 2 · 4^k ≤ n < 8 · 4^k.
+  let k := (n.size - 2) / 2
+  have digits : 2 * (6 * slope + intercept + 2) + 1 < n.size := by
+    apply Nat.lt_size.mpr
+    rw [pow_succ', pow_mul]
+    exact large
+  have hk : 6 * slope + intercept + 2 ≤ k := by dsimp [k]; omega
+  have half : 2 ^ (2 * k) ≤ n / 2 := by
+    have h := Nat.lt_size.mp (show 2 * k + 1 < n.size by dsimp [k]; omega)
+    rw [pow_succ'] at h
+    omega
+  have frame : natWireSize n ≤ 4 * k + 7 := by
+    rw [natWireSize, encodeNat_length_eq_size]
+    dsimp [k]
+    omega
+  let m := n / 2
+  have input : F.encode.length ≤ (m + 1) * (8 * k + 17) := calc
+    _ ≤ 3 + (n + 1) * natWireSize n := encode_positivePairedRange_length_le n
+    _ ≤ 3 * (m + 1) + (2 * (m + 1)) * (4 * k + 7) :=
+      Nat.add_le_add (by omega) (Nat.mul_le_mul (by dsimp [m]; omega) frame)
+    _ = _ := by ring
+  have factor : slope * (8 * k + 17) + intercept ≤ m := by
+    apply Nat.le_trans _ ((Nat.two_mul_sq_add_one_le_two_pow_two_mul k).trans half)
+    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hk
+    rw [hd]
+    ring_nf
+    omega
+  calc
+    slope * F.encode.length + intercept ≤
+        slope * ((m + 1) * (8 * k + 17)) + intercept * (m + 1) :=
+      Nat.add_le_add (Nat.mul_le_mul_left _ input) (Nat.le_mul_of_pos_right _ (by omega))
+    _ = (m + 1) * (slope * (8 * k + 17) + intercept) := by ring
+    _ ≤ (m + 1) * ((n + 1) / 2) :=
+      Nat.mul_le_mul_left _ (factor.trans (by dsimp [m]; omega))
+    _ < _ := by rw [denseRename_positivePairedRange_unary_length]; exact Nat.lt_succ_self _
+
 /-- Every affine function of the binary input length is exceeded by the unary
 output on an even paired width. The half-width is a power of four. -/
 theorem exists_positivePairedRange_unary_length_gt_affine (slope intercept : ℕ) :
     ∃ m : ℕ, let F : Formula ℕ := [Clause.positivePairedRange (2 * m)]
       slope * F.encode.length + intercept < (Unary.encode F.denseRename).length := by
-  let k := 6 * slope + intercept + 2
-  let m := 2 ^ (2 * k)
-  let F : Formula ℕ := [Clause.positivePairedRange (2 * m)]
-  have hm : 0 < m := Nat.two_pow_pos _
-  have frame : natWireSize (2 * m) = 4 * k + 5 := by
-    rw [show 2 * m = 2 ^ (2 * k + 1) by rw [pow_succ'],
-      natWireSize, encodeNat_length_eq_size, Nat.size_pow]
-    omega
-  have input : F.encode.length ≤ m * (12 * k + 18) := calc
-    _ ≤ 3 + (2 * m + 1) * natWireSize (2 * m) := encode_positivePairedRange_length_le _
-    _ ≤ 3 * m + (3 * m) * (4 * k + 5) := by
-      rw [frame]
-      exact Nat.add_le_add (by omega) (Nat.mul_le_mul_right _ (by omega))
-    _ = _ := by ring
-  -- The exponential half-width absorbs the cost per frame and the affine coefficients.
-  have factor : slope * (12 * k + 18) + intercept ≤ m := by
-    apply Nat.le_trans _ (Nat.two_mul_sq_add_one_le_two_pow_two_mul k)
-    dsimp only [k]
-    ring_nf
-    omega
-  refine ⟨m, ?_⟩
-  calc
-    slope * F.encode.length + intercept ≤ slope * (m * (12 * k + 18)) + intercept * m :=
-      Nat.add_le_add (Nat.mul_le_mul_left slope input) (Nat.le_mul_of_pos_right _ hm)
-    _ = (slope * (12 * k + 18) + intercept) * m := by ring
-    _ ≤ m * m := Nat.mul_le_mul_right m factor
-    _ < (Unary.encode F.denseRename).length := by
-      dsimp only [F]
-      rw [denseRename_positivePairedRange_unary_length,
-        show 2 * m / 2 = m by omega, show (2 * m + 1) / 2 = m by omega, Nat.add_mul]
-      omega
+  exact ⟨4 ^ (6 * slope + intercept + 2),
+    positivePairedRange_unary_length_gt_affine_of_width slope intercept _ (Nat.le_refl _)⟩
 
 end LeanNPHardness.CNF.Formula
