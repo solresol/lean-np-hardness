@@ -57,6 +57,65 @@ theorem encode_positivePairedRange_length_le (n : ℕ) :
   rw [encode_positivePairedRange_length, Nat.add_mul, Nat.one_mul]
   omega
 
+/-- Extending the clause adds the next packed literal and the increase in
+the binary frame for the width. The outer singleton header is unchanged. -/
+theorem encode_positivePairedRange_succ_length (n : ℕ) :
+    (Formula.encode [Clause.positivePairedRange (n + 1)]).length =
+      (Formula.encode [Clause.positivePairedRange n]).length + natWireSize (2 * (n / 2)) +
+        (natWireSize (n + 1) - natWireSize n) := by
+  rw [encode_positivePairedRange_length, encode_positivePairedRange_length, List.range_succ,
+    List.map_append, List.sum_append]
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero]
+  have header : natWireSize n ≤ natWireSize (n + 1) := natWireSize_mono (Nat.le_succ n)
+  omega
+
+/-- One new literal costs at most the old width frame, and a new width digit
+costs at most two further bits (one prefix bit and one payload bit). -/
+theorem encode_positivePairedRange_succ_length_le (n : ℕ) :
+    (Formula.encode [Clause.positivePairedRange (n + 1)]).length ≤
+      (Formula.encode [Clause.positivePairedRange n]).length + natWireSize n + 2 := by
+  rw [encode_positivePairedRange_succ_length]
+  have literal := natWireSize_mono (show 2 * (n / 2) ≤ n by omega)
+  have header := natWireSize_le_add_of_lt_shift (b := n) (k := 1)
+    (show n + 1 < (n + 1) * 2 ^ 1 by omega)
+  omega
+
+/-- Once a prescribed width fits, some width at least that large fits and
+uses strictly more than half the budget. -/
+theorem exists_positivePairedRange_length_in_budget_of_width (minWidth budget : ℕ)
+    (fits : (Formula.encode [Clause.positivePairedRange minWidth]).length ≤ budget) :
+    ∃ n ≥ minWidth, let N := (Formula.encode [Clause.positivePairedRange n]).length
+      N ≤ budget ∧ budget < 2 * N := by
+  let bits := fun n => (Formula.encode [Clause.positivePairedRange n]).length
+  have width_le (w : ℕ) : w ≤ bits w := by
+    simpa [bits, encode_length, vars, Clause.vars] using
+      (vars_length_le_encodedSize [Clause.positivePairedRange w])
+  let n := Nat.findGreatest (fun w => bits w ≤ budget) budget
+  have greatest (w : ℕ) (hw : bits w ≤ budget) : w ≤ n :=
+    Nat.le_findGreatest (P := fun w => bits w ≤ budget) ((width_le w).trans hw) hw
+  have within : bits n ≤ budget :=
+    Nat.findGreatest_spec (P := fun w => bits w ≤ budget) ((width_le minWidth).trans fits) fits
+  have over : budget < bits (n + 1) := by
+    apply lt_of_not_ge
+    intro h
+    exact (Nat.not_succ_le_self n) (greatest (n + 1) h)
+  refine ⟨n, greatest minWidth fits, within, ?_⟩
+  have step : bits (n + 1) ≤ bits n + natWireSize n + 2 :=
+    encode_positivePairedRange_succ_length_le n
+  have header : 3 + natWireSize n ≤ bits n := by
+    rw [show bits n = _ from encode_positivePairedRange_length n]
+    exact Nat.le_add_right _ _
+  change budget < 2 * bits n
+  omega
+
+/-- Four bits encode one empty clause. Every budget from four bits onward
+admits a paired clause whose canonical binary input uses more than half of it. -/
+theorem exists_positivePairedRange_length_in_budget (budget : ℕ) (fits : 4 ≤ budget) :
+    ∃ n, let N := (Formula.encode [Clause.positivePairedRange n]).length
+      N ≤ budget ∧ budget < 2 * N := by
+  obtain ⟨n, _, h⟩ := exists_positivePairedRange_length_in_budget_of_width 0 budget fits
+  exact ⟨n, h⟩
+
 end Formula
 
 namespace Clause

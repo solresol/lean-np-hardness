@@ -605,6 +605,10 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Clause.count_vars_positivePairedRange_le_two
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length_le
+#print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_succ_length
+#print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_succ_length_le
+#print axioms LeanNPHardness.CNF.Formula.exists_positivePairedRange_length_in_budget_of_width
+#print axioms LeanNPHardness.CNF.Formula.exists_positivePairedRange_length_in_budget
 #print axioms LeanNPHardness.CNF.Formula.encode_positivePairedRange_length_le_singleton
 #print axioms LeanNPHardness.CNF.Formula.variableDictionary_positivePairedRange
 #print axioms LeanNPHardness.CNF.Formula.denseRename_positivePairedRange

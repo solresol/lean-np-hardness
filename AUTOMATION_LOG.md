@@ -8794,3 +8794,61 @@ avoid failed routes, and choose a materially different experiment when blocked.
   consecutive paired widths, including each width-header digit transition.
   Use it to select a width with input length in `(B/2, B]` for every
   sufficiently large bit budget `B`.
+
+## 2026-12-27 UTC (28 December Sydney) — a paired clause within every binary budget from four bits
+
+- **Starting state.** Fetched and verified `solresol/lean-np-hardness`
+  (ID 1311652678), main at `8c84bfbe0b077f2aa9267b56e86aa78cc8803ca6`.
+  The clean generated `work` at `d57008f` was an ancestor. Checked the
+  sole worktree, local processes and live ref before establishing tracking
+  `main`. The fresh snapshot lacked run memory, so the fetched journal
+  supplied continuity. Created the run memory.
+- **Goal and result.** For the original binary encoding of one paired
+  positive clause, write `N(n)` for the bit length at width `n` and
+  `w(n) = natWireSize n`. In `CNFPairedClauseSize.lean`,
+  `Formula.encode_positivePairedRange_succ_length` gives the exact
+  increase `w(2⌊n/2⌋) + (w(n+1) − w(n))`. The literal frame fits
+  in `w(n)` bits. The header can gain one binary digit, which costs
+  two bits. Thus `Formula.encode_positivePairedRange_succ_length_le`
+  gives `N(n+1) ≤ N(n) + w(n) + 2`, including digit transitions.
+  `Formula.exists_positivePairedRange_length_in_budget_of_width` chooses
+  the greatest width that fits, retaining any prescribed minimum that
+  fits. Its successor exceeds the budget, and the three-bit singleton
+  header gives `3 + w(n) ≤ N(n)`. Hence `N(n) ≤ B < 2N(n)`.
+  `Formula.exists_positivePairedRange_length_in_budget` specializes this
+  to all `B ≥ 4`, using the four-bit width-zero input. Added four
+  permanent queries in `Audit.lean` and updated README, roadmap and
+  theorem status.
+- **Comparison and proof experiment.** At read-only Coq commit `4345c39`,
+  `SourceAdapter.v` counts clause entries and `CompilerComplexity.v`
+  bounds clause length by encoded term size. Lean's formula encoder
+  supplies the width frame and the new literal here. In the first target
+  build, `omega` treated `natWireSize n.succ` and `natWireSize (n+1)`
+  as distinct atoms. Giving width monotonicity the literal `n+1` type
+  in the goal closed the proof.
+- **Checks.** Verified the deployed Start instructions and guarded runner,
+  sourced `runtime/env.sh`, and checked the toolchain, manifest and Lake
+  options against both starting Git revisions. Used elan 4.2.4,
+  Lean 4.35.0 (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Installed
+  the nine pinned dependencies in this checkout's own `.lake`. Origins,
+  HEADs and clean tracked sources passed again after the build. The nine
+  direct Mathlib imports passed after restoring 2,325 archives with zero
+  downloads. Builds used two Lean threads, a 2 GiB disk reserve, a 12 GiB
+  process-group RSS limit and a 30-minute limit per command.
+  Final target build passed 1,298 jobs and full `lake build` passed 2,542.
+  All 1,160 audit queries matched, with 12 axiom-free reports. Each new
+  query used only `propext`, `Classical.choice` and `Quot.sound`. The
+  202-file scan found only the existing explanatory `proof_wanted`
+  comment at `PolytimeReduction.lean:43`. The changed modules were
+  warning-free. Lean checked the actual encoder on all 514 transitions
+  from width 0 through 513 and every intervening budget from width 0 up
+  to, but excluding, the length at width 128. Separate examples recover
+  the previous inclusive machine threshold, preserve an arbitrary unary
+  threshold when selecting the width, and verify the four-bit lower limit.
+- **Ending state and next experiment.** The verified increment is ready
+  for an ordinary push to tracking main. Local logs, checks and examples
+  are under `.scratch/daily-20261227/`. The run memory records the exact
+  resulting commit and live main check. No proof or build blockers.
+  Next apply the minimum-width theorem at the machine threshold for
+  slope `2a` to obtain actual time `T > aB+b` on an input fitting every
+  sufficiently large supplied budget `B`.

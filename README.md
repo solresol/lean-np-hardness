@@ -1034,6 +1034,13 @@ The initial checked layer contains:
   odd widths. The separate output theorem
   `Formula.positivePairedRange_unary_length_gt_affine_of_width` gives
   `U > sN + t` for all `n ≥ 2 · 4^(6s + t + 2)`.
+  For every budget `B ≥ 4`, `Formula.exists_positivePairedRange_length_in_budget`
+  gives a paired clause whose binary length satisfies `N ≤ B < 2N`.
+  Extending width `n` adds one literal frame and at most two bits to the
+  width header, so consecutive lengths differ by at most `natWireSize n + 2`.
+  For example, a budget of 8,727 bits fits width 511 at 8,707 bits. One
+  more budget bit admits width 512 at exactly 8,728 bits. A prescribed
+  minimum width can be retained whenever it fits the budget.
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
   across all chain links by `2P + 16n` bits. The doubled source frames after

@@ -550,9 +550,14 @@ for those membership results.
   `Formula.positivePairedRange_unary_length_gt_affine_of_width` proves
   the output-size threshold for both parities. The earlier even-width
   existence results follow by taking the threshold itself.
-  Next bound the input-length increase between successive paired widths,
-  to find a clause using between half and all of each sufficiently large
-  binary input budget.
+  `Formula.encode_positivePairedRange_succ_length` separates the new literal
+  frame from the change in the width header. The total increase is at most
+  `natWireSize n + 2` bits. For each budget `B ≥ 4`,
+  `Formula.exists_positivePairedRange_length_in_budget` gives an input
+  using `N ≤ B < 2N` bits. Its minimum-width version can retain the width
+  threshold above. Next use that version at slope `2a` to obtain a clause
+  in each sufficiently large budget whose renaming takes more than `aB+b`
+  steps, with the bound expressed in the supplied budget `B`.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational
