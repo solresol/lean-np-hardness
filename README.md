@@ -1041,6 +1041,10 @@ The initial checked layer contains:
   For example, a budget of 8,727 bits fits width 511 at 8,707 bits. One
   more budget bit admits width 512 at exactly 8,728 bits. A prescribed
   minimum width can be retained whenever it fits the budget.
+  Once the budget fits the threshold width for slope `2a` and intercept `b`,
+  `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine_in_budget`
+  gives a paired input with `N ≤ B < 2N` whose dense renaming takes more
+  than `aB+b` halting steps.
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
   across all chain links by `2P + 16n` bits. The doubled source frames after

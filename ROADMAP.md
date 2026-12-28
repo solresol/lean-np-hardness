@@ -554,10 +554,11 @@ for those membership results.
   frame from the change in the width header. The total increase is at most
   `natWireSize n + 2` bits. For each budget `B ≥ 4`,
   `Formula.exists_positivePairedRange_length_in_budget` gives an input
-  using `N ≤ B < 2N` bits. Its minimum-width version can retain the width
-  threshold above. Next use that version at slope `2a` to obtain a clause
-  in each sufficiently large budget whose renaming takes more than `aB+b`
-  steps, with the bound expressed in the supplied budget `B`.
+  using `N ≤ B < 2N` bits. Once the width threshold for slope `2a` fits,
+  `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine_in_budget`
+  gives such an input with actual halting time `T > aB+b` for every budget
+  from that point onward. Next express the squared step bound above in the
+  supplied budget by combining `B < 2N` with `natWireSize N ≤ natWireSize B`.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

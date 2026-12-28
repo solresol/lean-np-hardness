@@ -8852,3 +8852,61 @@ avoid failed routes, and choose a materially different experiment when blocked.
   Next apply the minimum-width theorem at the machine threshold for
   slope `2a` to obtain actual time `T > aB+b` on an input fitting every
   sufficiently large supplied budget `B`.
+
+## 2026-12-28 UTC (29 December Sydney) — dense unary renaming time in a supplied bit budget
+
+- **Starting state.** Live `solresol/lean-np-hardness` main matched the
+  28 December baseline `5addc48dd280a6adf37f2efed27fc6f318523007`.
+  The clean generated `work` branch was 38 commits behind and had no
+  commits ahead. Checked worktrees and processes, preserved that branch,
+  and established tracking `main`. The fresh snapshot lacked run memory.
+  Created it and consulted the fetched journal for continuity.
+- **Result.** In `DenseFormulaRenameRuntimeLowerBound.lean`,
+  `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine_in_budget`
+  gives one paired clause with binary length `N ≤ B < 2N` and actual
+  halting time `T > aB+b` for each sufficiently large budget `B`.
+  For a fixed finite TM2 computing binary-to-unary dense renaming and
+  per-step push bound `K`, the inclusive budget threshold is the binary
+  length at width `2 · 4^(6(2a)K + bK + 2)`. The minimum-width budget
+  theorem selects an input to which the width theorem at slope `2a`
+  applies. Multiplying `B ≤ 2N` by `a` preserves the weak inequality,
+  and the width theorem supplies the strict step bound even at `a = 0`.
+  Added the permanent query in `Audit.lean` and updated the README,
+  roadmap and theorem status.
+- **Comparison.** The read-only Coq sibling at `4345c39` keeps clause
+  occurrences in `SourceAdapter.v` and bounds their number by encoded
+  term size in `CompilerComplexity.v`. Its external library at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` expresses
+  `kCNF_clause_length` in list entries and `kCNF_decb_time_bound` in
+  term size. Used a separate comparison checkout. The Lean statement
+  measures the original binary frame and actual TM2 halting steps.
+- **Readiness.** Verified the deployed Start instructions and runner,
+  sourced `runtime/env.sh`, and checked the toolchain, manifest and Lake
+  options against both starting Git revisions. Used elan 4.2.4, Lean
+  4.35.0 (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Restored all nine
+  pinned Git packages into this checkout's own `.lake`. Their origins and
+  revisions match the shared archive receipt. The nine direct Mathlib
+  imports loaded after restoring 2,325 cached files with zero downloads.
+  The guarded builds used two Lean threads, a 2 GiB disk reserve, a
+  12 GiB process-group RSS limit and 30 minutes per command.
+- **Checks and proof experiments.** The new theorem passed the first
+  targeted build (1,302 jobs) and the full build (2,542 jobs). Both changed
+  Lean modules built without warnings. All 1,161 audit queries matched,
+  including 12 axiom-free reports. The new theorem uses only `propext`,
+  `Classical.choice` and `Quot.sound`. The scan of 202 tracked Lean files,
+  including the Lake configuration, found only the explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43`. Rechecked all
+  dependency origins, revisions and clean tracked sources after the build.
+  A separate Lean client derived the explicit quantifier order
+  `∃ B₀, ∀ B ≥ B₀, ∃ n, …` and applied the bound at the width-32 budget
+  to the concrete polynomial-time machine with `a = b = 0`. Initial
+  simplification in the concrete example left a numeric power and the
+  forgetful machine projections opaque. Deciding `2 · 4² = 32` and
+  unfolding those projections gave the bound on the original run's steps.
+- **Ending state and next experiment.** Verified increment ready for a
+  normal commit and push to tracking `main`. The run memory records the
+  resulting commit and live ref. Build logs, the separate Lean client and
+  audit evidence are under `/workspace/scratch/np-20261229/`. No remaining
+  proof or build blocker. Next use the same budget witness with
+  `positivePairedRange_steps_lower_of_input_length` to test the bound
+  `(B−6)² ≤ 16 T K · natWireSize(B)²` for every budget from four bits.

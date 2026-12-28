@@ -74,4 +74,26 @@ theorem exists_positivePairedRange_steps_gt_affine (slope intercept : ℕ) :
   exact ⟨4 ^ (6 * (slope * K) + intercept * K + 2),
     positivePairedRange_steps_gt_affine_of_width computer slope intercept _ (Nat.le_refl _)⟩
 
+/-- Once the paired width threshold for twice the slope fits in the bit budget,
+some paired input uses more than half the budget and takes more than
+`slope * budget + intercept` actual halting steps. -/
+theorem exists_positivePairedRange_steps_gt_affine_in_budget (slope intercept budget : ℕ)
+    (fits : let K := machinePushBound computer.tm
+      let minWidth := 2 * 4 ^ (6 * ((2 * slope) * K) + intercept * K + 2)
+      (Formula.encode [Clause.positivePairedRange minWidth]).length ≤ budget) :
+    ∃ n : ℕ, let F : Formula ℕ := [Clause.positivePairedRange n]
+      F.encode.length ≤ budget ∧ budget < 2 * F.encode.length ∧
+        slope * budget + intercept < (computer.outputsFun F).steps := by
+  let K := machinePushBound computer.tm
+  let minWidth := 2 * 4 ^ (6 * ((2 * slope) * K) + intercept * K + 2)
+  obtain ⟨n, large, within, half⟩ :=
+    Formula.exists_positivePairedRange_length_in_budget_of_width minWidth budget fits
+  refine ⟨n, within, half, ?_⟩
+  let N := (Formula.encode [Clause.positivePairedRange n]).length
+  calc
+    slope * budget + intercept ≤ slope * (2 * N) + intercept :=
+      Nat.add_le_add_right (Nat.mul_le_mul_left slope half.le) intercept
+    _ = (2 * slope) * N + intercept := by ac_rfl
+    _ < _ := positivePairedRange_steps_gt_affine_of_width computer (2 * slope) intercept n large
+
 end LeanNPHardness.MachineAdapters.DenseFormulaRename
