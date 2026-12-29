@@ -160,6 +160,7 @@ the separate routine framework, as recorded in the main result table.
 | Affine step bounds for materializing the paired unary intermediate | Complete | For every fixed finite TM2 computing dense renaming, `DenseFormulaRename.positivePairedRange_steps_gt_affine_of_width` proves that its actual time exceeds `aN+b` on every paired width `n ≥ 2 · 4^(6aK+bK+2)`, where `N` is the binary input length and `K` is the per-step push bound. `Formula.positivePairedRange_unary_length_gt_affine_of_width` proves the corresponding output-size threshold. The earlier even-width existence theorems follow at the threshold itself. |
 | Coverage of binary input budgets by paired positive clauses | Complete | `Formula.exists_positivePairedRange_length_in_budget` gives a width with canonical binary length `N ≤ B < 2N` for every budget `B ≥ 4`. `Formula.exists_positivePairedRange_length_in_budget_of_width` preserves any prescribed minimum width that fits. `Formula.encode_positivePairedRange_succ_length` gives the exact cost of adding the next literal and changing the width header. `Formula.encode_positivePairedRange_succ_length_le` bounds the increase by `natWireSize n + 2` bits. |
 | Dense unary renaming time in a supplied binary budget | Complete | For a fixed dense-renaming TM2 with push bound `K`, let `n₀ = 2 · 4^(6(2a)K + bK + 2)`. Once the binary encoding of the paired clause at width `n₀` fits, `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine_in_budget` gives a paired input with `N ≤ B < 2N` and actual halting time `T > aB+b`. The threshold includes equality and allows zero slope and intercept. |
+| Squared step bound for dense unary renaming at every budget from four bits | Complete | `DenseFormulaRename.positivePairedRange_steps_lower_of_budget` proves `(B−6)² ≤ 16 T K · natWireSize(B)²` for any paired input with `N ≤ B < 2N`. For every `B ≥ 4`, `exists_positivePairedRange_steps_lower_in_budget` gives one such input for all finite TM2s computing the map. The halting time `T` and push bound `K` depend on the machine. Natural subtraction gives zero on the left for `4 ≤ B ≤ 6`. |
 | Framing and raw-field conversion | Complete | `MachinePrimitives.framedNatComputableInPolyTime`, `framedNatListComputableInPolyTime`, `unframedNatListsComputableInPolyTime`, and `sourceOrderRawFieldsComputableInPolyTime`. |
 | Binary arithmetic | Complete | `MachinePrimitives.binarySuccComputableInPolyTime`, `binaryPredComputableInPolyTime`, `binaryLEComputableInPolyTime`, and `binaryAddComputableInPolyTime`; the latter two use `BinaryNatPair.finEncoding`. |
 | Separate-stack binary equality kernel | Complete | `MachinePrimitives.BinaryEquality.computer` is a finite three-stack TM2 machine. `scan_run` and `whole_list` prove exact execution in `max left.length right.length + 1` steps, exhausting both input words, preserving the output suffix, and restoring initial control. `natural_run` specializes to canonical `Computability.encodeNat`; `evalsToInTime` and `natural_evalsToInTime` bound runtime by the sum of supplied bit lengths plus one. Complete encoded-certificate traversal is checked in `CertificateMembership`; serialized query loading is checked in `SerializedMembership`; full verifier integration remains pending. |
@@ -1479,4 +1480,12 @@ The source tree contains no `sorry`, `admit`, project-defined `axiom`, or
   uses only `propext`, `Classical.choice` and `Quot.sound`. Full `lake build`
   passed 2,542 jobs. All 1,161 audit reports matched their queries, including
   12 axiom-free reports. The 202-file Lean scan found only the existing
+  `proof_wanted` comment at `PolytimeReduction.lean:43`.
+
+- **2026-12-29 UTC (30 December Sydney) — squared step bound in a supplied budget.**
+  `DenseFormulaRename.positivePairedRange_steps_lower_of_budget` and
+  `DenseFormulaRename.exists_positivePairedRange_steps_lower_in_budget`
+  use only `propext`, `Classical.choice` and `Quot.sound`. Full `lake build`
+  passed 2,542 jobs. All 1,163 audit reports matched their queries, including
+  12 axiom-free reports. The 202-file source scan found only the existing
   `proof_wanted` comment at `PolytimeReduction.lean:43`.

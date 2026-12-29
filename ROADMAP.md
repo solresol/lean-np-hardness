@@ -557,8 +557,12 @@ for those membership results.
   using `N ≤ B < 2N` bits. Once the width threshold for slope `2a` fits,
   `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine_in_budget`
   gives such an input with actual halting time `T > aB+b` for every budget
-  from that point onward. Next express the squared step bound above in the
-  supplied budget by combining `B < 2N` with `natWireSize N ≤ natWireSize B`.
+  from that point onward. For every `B ≥ 4`,
+  `DenseFormulaRename.exists_positivePairedRange_steps_lower_in_budget`
+  gives a single paired input forcing `(B−6)² ≤ 16 T K · natWireSize(B)²`
+  for all dense-renaming machines. Next show that the greatest width `n`
+  that fits satisfies `B ≤ (n+1) · natWireSize(B)`. Together with
+  `(n+1)² ≤ 4U`, this would give `B² ≤ 4 T K · natWireSize(B)²`.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

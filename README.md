@@ -1041,6 +1041,11 @@ The initial checked layer contains:
   For example, a budget of 8,727 bits fits width 511 at 8,707 bits. One
   more budget bit admits width 512 at exactly 8,728 bits. A prescribed
   minimum width can be retained whenever it fits the budget.
+  For each `B ≥ 4`, `DenseFormulaRename.exists_positivePairedRange_steps_lower_in_budget`
+  gives one paired input that forces
+  `(B−6)² ≤ 16 T K · natWireSize(B)²` on every finite TM2 computing
+  dense unary renaming. The input depends only on the budget. Subtraction
+  is in the natural numbers, so the left side is zero for budgets 4 to 6.
   Once the budget fits the threshold width for slope `2a` and intercept `b`,
   `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine_in_budget`
   gives a paired input with `N ≤ B < 2N` whose dense renaming takes more

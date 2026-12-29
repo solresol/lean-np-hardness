@@ -7,7 +7,7 @@ import LeanNPHardness.MachineRuntimeBounds
 The binary input alphabet has two symbols and the unary CNF alphabet has four.
 Every finite TM2 computing the encoded map therefore starts with an empty output
 stack. On the paired positive range, the exact emitted symbol count gives a
-lower bound on actual steps, both in clause width and in original input bits.
+lower bound on actual steps in clause width, original input bits and bit budget.
 -/
 
 namespace LeanNPHardness.MachineAdapters.DenseFormulaRename
@@ -47,6 +47,38 @@ theorem positivePairedRange_steps_lower_of_input_length (n : ℕ) :
   exact (Formula.denseRename_positivePairedRange_unary_length_lower n).trans
     (Nat.mul_le_mul_right _
       (Nat.mul_le_mul_left 4 (unary_length_le_steps_mul_pushBound computer F)))
+
+/-- A paired clause that fits and uses more than half the bit budget forces
+`(B−6)² ≤ 16 T K · natWireSize(B)²` in terms of the supplied budget `B`. -/
+theorem positivePairedRange_steps_lower_of_budget (n budget : ℕ)
+    (within : (Formula.encode [Clause.positivePairedRange n]).length ≤ budget)
+    (half : budget < 2 * (Formula.encode [Clause.positivePairedRange n]).length) :
+    let F : Formula ℕ := [Clause.positivePairedRange n]
+    (budget - 6) ^ 2 ≤ 16 * ((computer.outputsFun F).steps * machinePushBound computer.tm) *
+      BinaryNatLists.natWireSize budget ^ 2 := by
+  intro F
+  let N := F.encode.length
+  let TK := (computer.outputsFun F).steps * machinePushBound computer.tm
+  change budget < 2 * N at half
+  have shift : budget - 6 ≤ 2 * (N - 3) := by omega
+  calc
+    _ ≤ (2 * (N - 3)) ^ 2 := Nat.pow_le_pow_left shift 2
+    _ = 4 * (N - 3) ^ 2 := Nat.mul_pow ..
+    _ ≤ 4 * (4 * TK * BinaryNatLists.natWireSize N ^ 2) :=
+      Nat.mul_le_mul_left 4 (positivePairedRange_steps_lower_of_input_length computer n)
+    _ = 16 * TK * BinaryNatLists.natWireSize N ^ 2 := by ring
+    _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (BinaryNatLists.natWireSize_mono within) 2)
+
+/-- Every budget from four bits admits one paired input forcing the squared
+step bound on every finite TM2 that computes binary-to-unary dense renaming. -/
+theorem exists_positivePairedRange_steps_lower_in_budget (budget : ℕ) (fits : 4 ≤ budget) :
+    ∃ n : ℕ, let F : Formula ℕ := [Clause.positivePairedRange n]
+      F.encode.length ≤ budget ∧ budget < 2 * F.encode.length ∧
+        ∀ M : TM2Computable Formula.finEncoding Unary.finEncoding Formula.denseRename,
+          (budget - 6) ^ 2 ≤ 16 * ((M.outputsFun F).steps * machinePushBound M.tm) *
+            BinaryNatLists.natWireSize budget ^ 2 := by
+  obtain ⟨n, within, half⟩ := Formula.exists_positivePairedRange_length_in_budget budget fits
+  exact ⟨n, within, half, fun M => positivePairedRange_steps_lower_of_budget M n budget within half⟩
 
 /-- Every paired width from the stated threshold onward takes more than
 `slope * N + intercept` halting steps, where `N` is the binary input length. -/

@@ -8910,3 +8910,67 @@ avoid failed routes, and choose a materially different experiment when blocked.
   proof or build blocker. Next use the same budget witness with
   `positivePairedRange_steps_lower_of_input_length` to test the bound
   `(B−6)² ≤ 16 T K · natWireSize(B)²` for every budget from four bits.
+
+## 2026-12-29 UTC (30 December Sydney) — squared step bound in every paired input budget
+
+- **Starting state.** Fetched and live `solresol/lean-np-hardness` main
+  agreed at `6139ab8f1414a096b6865587101a3dd5e66cb07e`. The generated
+  `work` branch was clean and 39 commits behind with none ahead. After
+  checking ancestry, worktrees and processes, fast-forwarded it and
+  established local `main` tracking `origin/main`. The snapshot lacked
+  daily memory, so created the file and read the fetched journal.
+- **Result.** In `DenseFormulaRenameRuntimeLowerBound.lean`,
+  `DenseFormulaRename.positivePairedRange_steps_lower_of_budget` proves
+  `(B−6)² ≤ 16 T K · natWireSize(B)²` whenever the paired input length
+  satisfies `N ≤ B < 2N`. Here `T` counts actual halting steps and `K`
+  bounds pushes per step. `exists_positivePairedRange_steps_lower_in_budget`
+  chooses one width for each `B ≥ 4` before quantifying over all finite
+  TM2s computing binary-to-unary dense renaming. The left side uses
+  natural subtraction and is zero at budgets 4 through 6. Added both
+  queries to `Audit.lean` and updated README, roadmap and theorem status.
+- **Proof and comparison.** Squaring `B−6 ≤ 2(N−3)` costs a factor of four
+  on top of the input-length bound. `BinaryNatLists.natWireSize_mono`
+  then replaces `N` by `B` in the frame size. Initially `omega` treated
+  `F.encode.length` and the explicit singleton's length as distinct.
+  Using `change budget < 2 * N at half` aligned the two expressions.
+  In the read-only Coq sibling at `4345c39`, `SourceAdapter.v` preserves
+  repeated entries and `CompilerComplexity.v` bounds clause length by
+  encoded term size. The separate library checkout at its pin
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` likewise distinguishes
+  `kCNF_clause_length` from the term-size bound `kCNF_decb_time_bound`.
+  The Lean proof uses the canonical binary input and the TM2 run.
+- **Readiness.** Verified the deployed Start instructions and runner,
+  sourced `runtime/env.sh` and checked all three configuration hashes
+  against the snapshot and main. Used elan 4.2.4, Lean 4.35.0
+  (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Installed the nine pinned
+  Git dependencies in this checkout's own `.lake`. Origins and revisions
+  matched the archive receipt. All nine direct Mathlib imports passed
+  after restoring 2,325 cached files with zero downloads. Guarded builds
+  used two Lean threads, a 2 GiB reserve, 12 GiB process-group RSS limit
+  and a 30-minute timeout per command.
+- **Verification.** Targeted build passed 1,302 jobs and full `lake build`
+  passed 2,542. Neither changed module emitted warnings. All 1,163
+  audit reports matched their queries, including 12 axiom-free reports.
+  Both new declarations use only `propext`, `Classical.choice` and
+  `Quot.sound`. The 202-file Lean scan found only the existing explanatory
+  `proof_wanted` comment at `PolytimeReduction.lean:43`. Rechecked pins,
+  dependency origins, exact HEADs and clean tracked sources after the build.
+- **Extra checks.** Stopped a slow combined example run and split the
+  checks. `BudgetClient.lean` used the same input for the affine and squared
+  bounds, and at 8,727 bits derived `5,653 ≤ T K` on a fitting input for
+  `DenseFormulaRename.computableInPolyTime`. `Intervals.lean` bound the
+  dictionary once per formula (definitionally equal to dense renaming)
+  and checked the actual encoder lengths and squared symbol bound for
+  every budget between consecutive lengths at widths 0–128, 255–257
+  and 511–513. Both passed. Evidence is in `/workspace/scratch/np-20261230/`.
+- **Ending state and next experiment.** No remaining blocker. Verified
+  increment ready for an ordinary commit and push on tracking `main`.
+  Shared memory records the resulting hash and live comparison.
+  For the greatest fitting width `n`, try proving `B ≤ (n+1) w(B)`,
+  with `w = natWireSize`. Maximality gives `B ≤ 4 + (n+2) w(n)`.
+  For positive widths show `4n ≤ N` by induction on the frame growth,
+  then use `Nat.size_shiftLeft` to get `w(n)+4 ≤ w(B)` and
+  `natWireSize_le_two_mul_add_one` for the extra frame. Handle width zero
+  directly. The square estimate in `CNFPairedUnarySize` would then yield
+  `B² ≤ 4 T K · w(B)²`. An arithmetic check of the endpoint inequalities
+  passed for widths 0–131,071. This stronger statement remains unproved.
