@@ -80,12 +80,39 @@ theorem encode_positivePairedRange_succ_length_le (n : ℕ) :
     (show n + 1 < (n + 1) * 2 ^ 1 by omega)
   omega
 
-/-- Once a prescribed width fits, some width at least that large fits and
-uses strictly more than half the budget. -/
-theorem exists_positivePairedRange_length_in_budget_of_width (minWidth budget : ℕ)
+/-- If width `n + 1` exceeds the budget `B ≥ 4`, then `B < (n+1) · natWireSize B`. -/
+theorem positivePairedRange_budget_lt_mul_natWireSize (n budget : ℕ) (fits : 4 ≤ budget)
+    (over : budget < (Formula.encode [Clause.positivePairedRange (n + 1)]).length) :
+    budget < (n + 1) * natWireSize budget := by
+  have minimum : 7 ≤ natWireSize budget := natWireSize_mono fits
+  by_cases zero : n = 0
+  · subst n
+    change budget < 7 at over
+    simpa using over.trans_le minimum
+  by_cases small : budget < n * 4
+  · exact small.trans_le (Nat.mul_le_mul (Nat.le_succ n) (by omega))
+  -- Two more binary digits give four extra bits per frame.
+  have shift : n <<< 2 ≤ budget := by rw [Nat.shiftLeft_eq]; omega
+  have frame : natWireSize n + 4 ≤ natWireSize budget := by
+    have digits := Nat.size_le_size shift
+    rw [Nat.size_shiftLeft zero] at digits
+    simp only [natWireSize, encodeNat_length_eq_size]
+    omega
+  apply lt_of_lt_of_le _ (Nat.mul_le_mul_left (n + 1) frame)
+  rw [Nat.mul_add]
+  -- The extra 4(n+1) bits cover the outer header, new literal and header growth.
+  have input := encode_positivePairedRange_length_le n
+  have step := encode_positivePairedRange_succ_length_le n
+  have width := natWireSize_le_two_mul_add_one n
+  omega
+
+/-- Choose a fitting width at least as large as the prescribed minimum.
+Its successor exceeds the budget, and the chosen input uses more than half. -/
+theorem exists_positivePairedRange_bracketing_budget (minWidth budget : ℕ)
     (fits : (Formula.encode [Clause.positivePairedRange minWidth]).length ≤ budget) :
     ∃ n ≥ minWidth, let N := (Formula.encode [Clause.positivePairedRange n]).length
-      N ≤ budget ∧ budget < 2 * N := by
+      N ≤ budget ∧ budget < 2 * N ∧
+        budget < (Formula.encode [Clause.positivePairedRange (n + 1)]).length := by
   let bits := fun n => (Formula.encode [Clause.positivePairedRange n]).length
   have width_le (w : ℕ) : w ≤ bits w := by
     simpa [bits, encode_length, vars, Clause.vars] using
@@ -99,7 +126,7 @@ theorem exists_positivePairedRange_length_in_budget_of_width (minWidth budget : 
     apply lt_of_not_ge
     intro h
     exact (Nat.not_succ_le_self n) (greatest (n + 1) h)
-  refine ⟨n, greatest minWidth fits, within, ?_⟩
+  refine ⟨n, greatest minWidth fits, within, ?_, over⟩
   have step : bits (n + 1) ≤ bits n + natWireSize n + 2 :=
     encode_positivePairedRange_succ_length_le n
   have header : 3 + natWireSize n ≤ bits n := by
@@ -107,6 +134,16 @@ theorem exists_positivePairedRange_length_in_budget_of_width (minWidth budget : 
     exact Nat.le_add_right _ _
   change budget < 2 * bits n
   omega
+
+/-- Once a prescribed width fits, some width at least that large fits and
+uses strictly more than half the budget. -/
+theorem exists_positivePairedRange_length_in_budget_of_width (minWidth budget : ℕ)
+    (fits : (Formula.encode [Clause.positivePairedRange minWidth]).length ≤ budget) :
+    ∃ n ≥ minWidth, let N := (Formula.encode [Clause.positivePairedRange n]).length
+      N ≤ budget ∧ budget < 2 * N := by
+  obtain ⟨n, large, within, half, _⟩ :=
+    exists_positivePairedRange_bracketing_budget minWidth budget fits
+  exact ⟨n, large, within, half⟩
 
 /-- Four bits encode one empty clause. Every budget from four bits onward
 admits a paired clause whose canonical binary input uses more than half of it. -/

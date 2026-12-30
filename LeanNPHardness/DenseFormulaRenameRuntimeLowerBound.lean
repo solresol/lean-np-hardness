@@ -80,6 +80,23 @@ theorem exists_positivePairedRange_steps_lower_in_budget (budget : ℕ) (fits : 
   obtain ⟨n, within, half⟩ := Formula.exists_positivePairedRange_length_in_budget budget fits
   exact ⟨n, within, half, fun M => positivePairedRange_steps_lower_of_budget M n budget within half⟩
 
+/-- For every bit budget `B ≥ 4`, choose one paired input before the machine.
+The next width would exceed `B`, so the full budget satisfies
+`B² ≤ 4 T K · natWireSize(B)²` for every dense-renaming TM2. -/
+theorem exists_positivePairedRange_steps_lower_in_budget_unshifted (budget : ℕ)
+    (fits : 4 ≤ budget) :
+    ∃ n : ℕ, let F : Formula ℕ := [Clause.positivePairedRange n]
+      F.encode.length ≤ budget ∧ budget < 2 * F.encode.length ∧
+        ∀ M : TM2Computable Formula.finEncoding Unary.finEncoding Formula.denseRename,
+          budget ^ 2 ≤ 4 * ((M.outputsFun F).steps * machinePushBound M.tm) *
+            BinaryNatLists.natWireSize budget ^ 2 := by
+  obtain ⟨n, _, within, half, over⟩ :=
+    Formula.exists_positivePairedRange_bracketing_budget 0 budget fits
+  refine ⟨n, within, half, fun M => ?_⟩
+  have size := Formula.denseRename_positivePairedRange_unary_length_lower_of_budget n budget fits over
+  have pushes := unary_length_le_steps_mul_pushBound M [Clause.positivePairedRange n]
+  exact size.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 4 pushes))
+
 /-- Every paired width from the stated threshold onward takes more than
 `slope * N + intercept` halting steps, where `N` is the binary input length. -/
 theorem positivePairedRange_steps_gt_affine_of_width (slope intercept n : ℕ)

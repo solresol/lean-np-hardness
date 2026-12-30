@@ -560,9 +560,16 @@ for those membership results.
   from that point onward. For every `B ≥ 4`,
   `DenseFormulaRename.exists_positivePairedRange_steps_lower_in_budget`
   gives a single paired input forcing `(B−6)² ≤ 16 T K · natWireSize(B)²`
-  for all dense-renaming machines. Next show that the greatest width `n`
-  that fits satisfies `B ≤ (n+1) · natWireSize(B)`. Together with
-  `(n+1)² ≤ 4U`, this would give `B² ≤ 4 T K · natWireSize(B)²`.
+  for all dense-renaming machines. For the greatest width `n` that fits,
+  `Formula.positivePairedRange_budget_lt_mul_natWireSize` gives
+  `B < (n+1) · natWireSize(B)`. Together with `(n+1)² ≤ 4U`, this yields
+  `B² ≤ 4U · natWireSize(B)²` for unary output size and
+  `B² ≤ 4 T K · natWireSize(B)²` for actual steps
+  (`DenseFormulaRename.exists_positivePairedRange_steps_lower_in_budget_unshifted`).
+  Next bound the actual steps of the specific sequential SAT-to-exact-three
+  machine. Its transfer from dense renaming to chain splitting costs
+  `4U + 4` steps. Expose that cost through the nested compositions to test
+  `B² ≤ T · natWireSize(B)²` for this implementation.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

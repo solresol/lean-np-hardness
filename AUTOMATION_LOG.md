@@ -8974,3 +8974,63 @@ avoid failed routes, and choose a materially different experiment when blocked.
   directly. The square estimate in `CNFPairedUnarySize` would then yield
   `B² ≤ 4 T K · w(B)²`. An arithmetic check of the endpoint inequalities
   passed for widths 0–131,071. This stronger statement remains unproved.
+
+## 2026-12-30 UTC (31 December Sydney) — dense unary renaming and the square of the full budget
+
+- **Start and readiness.** Live `solresol/lean-np-hardness` main matched
+  `ca645f2222542edaa93cade8580a97b0e4e54b86`. The clean generated `work`
+  branch was 40 commits behind with none ahead. Checked ancestry, worktrees
+  and processes, preserved `work` and established tracking `main`. Created
+  missing run memory and read the fetched journal. Verified Start, the
+  deployed runner, the toolchain, manifest and Lake options against both
+  Git revisions. Sourced `runtime/env.sh` and used elan 4.2.4, Lean 4.35.0
+  (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Restored nine exact Git pins
+  in this checkout's own `.lake`. All nine Mathlib imports loaded from
+  2,325 cached files with no archive downloads. Used the shared runner with
+  two Lean threads, 2 GiB disk reserve, 12 GiB group RSS and 30 minutes per
+  command. Origins, HEADs and clean tracked sources passed again at the end.
+- **Budget proof.** In `CNFPairedClauseSize.lean`,
+  `Formula.exists_positivePairedRange_bracketing_budget` exposes the
+  successor inequality from the greatest fitting width while retaining a
+  caller's minimum. `positivePairedRange_budget_lt_mul_natWireSize` proves
+  `B < (n+1)w(B)` for `B ≥ 4` below the next input length, with
+  `w = natWireSize`. Width zero uses `B < 7 ≤ w(B)`. For positive widths,
+  split at `B < 4n` to avoid an induction on input length. In the other
+  case `Nat.size_shiftLeft` gives `w(n)+4 ≤ w(B)`. The spare `4(n+1)` bits
+  cover the outer header, next frame and header growth since
+  `3 + w(n) + 2 ≤ 4(n+1)`.
+- **Output and steps.** In `CNFPairedUnarySize.lean`, shared the parity
+  calculation through `pairedUnaryLower`. The new
+  `Formula.denseRename_positivePairedRange_unary_length_lower_of_budget`
+  gives `B² ≤ 4U w(B)²` in unary symbols. In
+  `DenseFormulaRenameRuntimeLowerBound.lean`,
+  `DenseFormulaRename.exists_positivePairedRange_steps_lower_in_budget_unshifted`
+  gives one input with `N ≤ B < 2N` forcing `B² ≤ 4 T K w(B)²` on all
+  dense-renaming TM2s, for actual steps `T` and per-step push bound `K`.
+  Added four queries in `Audit.lean` and updated README, roadmap and status.
+- **Comparison.** The read-only Coq sibling at `4345c39` preserves repeated
+  entries in `SourceAdapter.v` and bounds clause length by term size in
+  `CompilerComplexity.v`. Its library's `kSAT.v` distinguishes
+  `kCNF_clause_length` from `kCNF_decb_time_bound` at pin
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in a separate read-only
+  checkout. The binary frame and TM2 step proofs are entirely in Lean.
+- **Verification.** Targeted build passed 1,302 jobs and full `lake build`
+  passed 2,542. No warnings in changed modules. All 1,167 reports matched
+  their queries, 12 axiom-free. Each new result uses only `propext`,
+  `Classical.choice` and `Quot.sound`. The 202-file scan found only the
+  existing explanatory `proof_wanted` comment at `PolytimeReduction.lean:43`.
+  The project proofs passed on the first attempt. The separate client's
+  direct arithmetic on the concrete machine hit the 200,000-heartbeat
+  limit. Proving the numeric implication on a natural and specializing
+  a generic polynomial-time machine afterwards checked `T K ≥ 22,640`
+  at 8,727 bits with default limits. Also checked positive steps for all
+  budgets from four, retention of minimum width and actual encoder bounds
+  over all budget intervals at widths 0–128, 254–257 and 510–513. Logs
+  and Lean clients are in `/workspace/scratch/np-20261231/`.
+- **Ending state and next experiment.** Verified changes ready for a normal
+  commit and push to tracking main. Run memory records the resulting hash
+  and live comparison. No proof or build blockers. Next expose the
+  `4U + 4` transfer term in `MachineComposition.compositionMachine_outputsInTime`
+  through `compositionComputableInPolyTime`. Use the transfer into the
+  chain splitter to bound the specific raw exact-three machine's actual
+  steps by `B² ≤ T w(B)²` on a fitting paired input.

@@ -71,19 +71,10 @@ theorem denseRename_positivePairedRange_unary_length (n : ℕ) :
     List.map_map, Function.comp_def, Unary.encodeLiteral] using
     pairedLiteralLengthSum n
 
-/-- For an input of `N` bits and an intermediate of `U` symbols,
-`(N - 3)² ≤ 4 U (natWireSize N)²`. The three bits are the outer singleton header. -/
-theorem denseRename_positivePairedRange_unary_length_lower (n : ℕ) :
+private theorem pairedUnaryLower (n bits frame : ℕ) (source : bits ≤ (n + 1) * frame) :
     let F : Formula ℕ := [Clause.positivePairedRange n]
-    let N := F.encode.length
-    (N - 3) ^ 2 ≤ 4 * (Unary.encode F.denseRename).length * natWireSize N ^ 2 := by
-  intro F N
-  have width : n ≤ N := by
-    simpa [F, N, encode_length, vars, Clause.vars] using F.vars_length_le_encodedSize
-  have input : N ≤ 3 + (n + 1) * natWireSize n := encode_positivePairedRange_length_le n
-  have source : N - 3 ≤ (n + 1) * natWireSize N := by
-    apply Nat.le_trans _ (Nat.mul_le_mul_left (n + 1) (natWireSize_mono width))
-    omega
+    bits ^ 2 ≤ 4 * (Unary.encode F.denseRename).length * frame ^ 2 := by
+  intro F
   have square : (n + 1) ^ 2 ≤ 4 * (Unary.encode F.denseRename).length := by
     dsimp [F]
     rw [denseRename_positivePairedRange_unary_length]
@@ -97,9 +88,32 @@ theorem denseRename_positivePairedRange_unary_length_lower (n : ℕ) :
       ring_nf
       omega
   calc
-    _ ≤ ((n + 1) * natWireSize N) ^ 2 := Nat.pow_le_pow_left source _
-    _ = (n + 1) ^ 2 * natWireSize N ^ 2 := Nat.mul_pow ..
+    _ ≤ ((n + 1) * frame) ^ 2 := Nat.pow_le_pow_left source _
+    _ = (n + 1) ^ 2 * frame ^ 2 := Nat.mul_pow ..
     _ ≤ _ := Nat.mul_le_mul_right _ square
+
+/-- For an input of `N` bits and an intermediate of `U` symbols,
+`(N - 3)² ≤ 4 U (natWireSize N)²`. The three bits are the outer singleton header. -/
+theorem denseRename_positivePairedRange_unary_length_lower (n : ℕ) :
+    let F : Formula ℕ := [Clause.positivePairedRange n]
+    let N := F.encode.length
+    (N - 3) ^ 2 ≤ 4 * (Unary.encode F.denseRename).length * natWireSize N ^ 2 := by
+  intro F N
+  have width : n ≤ N := by
+    simpa [F, N, encode_length, vars, Clause.vars] using F.vars_length_le_encodedSize
+  have input : N ≤ 3 + (n + 1) * natWireSize n := encode_positivePairedRange_length_le n
+  apply pairedUnaryLower n
+  apply Nat.le_trans _ (Nat.mul_le_mul_left (n + 1) (natWireSize_mono width))
+  omega
+
+/-- If the next width exceeds a budget `B ≥ 4`, the current width already
+produces `U` unary symbols satisfying `B² ≤ 4 U (natWireSize B)²`. -/
+theorem denseRename_positivePairedRange_unary_length_lower_of_budget (n budget : ℕ)
+    (fits : 4 ≤ budget)
+    (over : budget < (Formula.encode [Clause.positivePairedRange (n + 1)]).length) :
+    let F : Formula ℕ := [Clause.positivePairedRange n]
+    budget ^ 2 ≤ 4 * (Unary.encode F.denseRename).length * natWireSize budget ^ 2 :=
+  pairedUnaryLower n budget _ (positivePairedRange_budget_lt_mul_natWireSize n budget fits over).le
 
 /-- At every paired width at least `2 · 4^(6s+t+2)`, the unary output
 exceeds `sN+t` for the original binary length `N`. -/
