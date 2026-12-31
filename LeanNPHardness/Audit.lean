@@ -38,6 +38,7 @@ import LeanNPHardness.RawSATToThreeSATDistinctSize
 import LeanNPHardness.RawSATToThreeSATCountTwoSize
 import LeanNPHardness.RawSATToThreeSATUnitLowerBound
 import LeanNPHardness.RawSATToThreeSATRuntimeLowerBound
+import LeanNPHardness.RawSATToThreeSATTransfer
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
@@ -105,6 +106,7 @@ import LeanNPHardness.ClauseLiteralMachine
 import LeanNPHardness.PairExchange
 import LeanNPHardness.MachineEmbedding
 import LeanNPHardness.MachineCompositionRuntime
+import LeanNPHardness.MachineCompositionSteps
 import LeanNPHardness.MachineRuntimeBounds
 import LeanNPHardness.MachineControl
 import LeanNPHardness.MachineControlSimulation
@@ -411,6 +413,8 @@ open Computability
 #print axioms LeanNPHardness.MachineComposition.compositionTimePolynomial_eval
 #print axioms LeanNPHardness.MachineComposition.compositionMachine_outputsInTime
 #print axioms LeanNPHardness.MachineComposition.compositionComputableInPolyTime
+#print axioms LeanNPHardness.MachineRuntime.outputs_steps_eq
+#print axioms LeanNPHardness.MachineComposition.compositionComputableInPolyTime_steps
 #print axioms LeanNPHardness.PolytimeManyOneReduction.comp
 #print axioms LeanNPHardness.PairEncoding.finEncoding
 #print axioms LeanNPHardness.PairEncoding.finEncoding_encode_length
@@ -563,6 +567,9 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.typedToExactThreeWordComputableInPolyTime
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThreeOutputsInTime
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThreeComputableInPolyTime
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_steps
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_unary_transfer_le_steps
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.satToExactThree
 #print axioms LeanNPHardness.CNF.Chain.chainThree_length
 #print axioms LeanNPHardness.CNF.Chain.chainThree_dense_var_le

@@ -9034,3 +9034,62 @@ avoid failed routes, and choose a materially different experiment when blocked.
   through `compositionComputableInPolyTime`. Use the transfer into the
   chain splitter to bound the specific raw exact-three machine's actual
   steps by `B² ≤ T w(B)²` on a fitting paired input.
+
+## 2026-12-31 UTC (1 January 2027 Sydney) — actual transfer time of raw SAT to exact 3-SAT
+
+- **Start and readiness.** Live `solresol/lean-np-hardness` main matched
+  `dfefcff7fbf0c4bb1fb9007b1224187c530aca50`. Verified a clean sole worktree
+  and no concurrent Lean build. The generated `work` branch was 41 commits
+  behind and none ahead. Preserved it and established tracking `main`.
+  Created missing run memory and read the fetched log. Verified the Start
+  deployment, unchanged pins and Lake options, elan 4.2.4, Lean 4.35.0
+  (`eb6cafb7290e`) and Lake 5.0.0-src+eb6cafb. Restored nine exact Git
+  dependencies in this checkout's own `.lake`, matching the archive receipt.
+  All nine direct Mathlib imports passed from 2,325 cached files without
+  downloads. Used the published runner with two Lean threads, 2 GiB disk
+  reserve, 12 GiB process-group RSS and a 30-minute command limit.
+- **Exact time.** In `MachineCompositionSteps.lean`,
+  `MachineRuntime.outputs_steps_eq` uses `Function.iterate_fixed` at
+  `none` to show that two canonical runs of one TM2 on the same input
+  have the same length. This avoids reducing casts in time witnesses.
+  `MachineComposition.compositionComputableInPolyTime_steps` supplies
+  the second component's steps explicitly across the alphabet conversion.
+  It gives the sum of both component times and exactly `4L + 4` steps for
+  the intermediate word of length `L`.
+- **Application.** In `RawSATToThreeSATTransfer.lean`, `RawCNF.toExactThree_steps`
+  counts five runs and four transfers for any raw word. The tighter outer
+  polynomial uses the same TM2 and input as generic composition.
+  `toExactThree_unary_transfer_le_steps` gives `4U + 4 ≤ T` for the
+  normalized formula's dense unary length `U`.
+  `exists_positivePairedRange_toExactThree_steps_lower_in_budget` gives
+  `N ≤ B < 2N` and `B² ≤ T · natWireSize(B)²` for each `B ≥ 4`, with
+  `T` the actual steps of `RawCNF.toExactThreeComputableInPolyTime`.
+  Added root imports and five audit queries. Updated README, roadmap and status.
+- **Comparison.** Read the sibling at `4345c39`, including the explicit
+  component costs in `CompilerComplexity.v`. Its pinned library at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` in a separate read-only checkout
+  distinguishes `resSizePoly_composition` from `polyTimeComputable_composition`
+  in `PolyTimeComputable.v`. The exact TM2 steps use Lean evidence alone.
+- **Verification.** Both new modules passed on the first attempt. The
+  targeted build passed 1,520 jobs and full `lake build` passed 2,544.
+  No warnings in changed modules. All 1,172 audit reports matched their
+  queries, 12 axiom-free. All five new reports use only `propext`,
+  `Classical.choice` and `Quot.sound`. The scan of 204 Lean files found
+  only the explanatory `proof_wanted` comment at `PolytimeReduction.lean:43`.
+  Rechecked pins, origins, revisions and clean tracked dependency sources.
+- **Additional checks.** In `Client.lean`, directly unifying width zero
+  with the empty clause inside the machine hit the recursion limit.
+  Rewriting the clause first passed with default limits. The client proves
+  agreement with `toExactThreeOutputsInTime`, at least 90,560 steps on
+  a fitting input for 8,727 bits, and transfer lower bounds for widths
+  0, 511 and 512. `Encoders.lean` checked 137 widths, 1,853 budgets and
+  five raw inputs including malformed words. Evidence is in
+  `/workspace/scratch/np-20270101/`.
+- **Ending state and next experiment.** Verified for an ordinary commit
+  and push to tracking main. Run memory records the resulting hash and
+  live comparison. No remaining blocker. At paired width `n`, try proving
+  that the splitter's unary output length is `V = 2n² + 26n + 2U + 67`
+  by summing each link's two fresh names, doubled source name, three
+  polarities and end marker, then adding the five fixed rows. This identity
+  and `10U ≤ V` passed the encoder examples but remain unproved. The two
+  unary transfers together would give `11 B² ≤ T · natWireSize(B)²`.

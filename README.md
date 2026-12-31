@@ -1056,6 +1056,16 @@ The initial checked layer contains:
   `DenseFormulaRename.exists_positivePairedRange_steps_gt_affine_in_budget`
   gives a paired input with `N ≤ B < 2N` whose dense renaming takes more
   than `aB+b` halting steps.
+  For the specific sequential machine `RawCNF.toExactThreeComputableInPolyTime`,
+  transferring the dense formula into the chain splitter costs exactly
+  `4U + 4` steps. `RawCNF.toExactThree_steps` counts the five component runs
+  and all four transfers on every raw word. For every budget `B ≥ 4`,
+  `RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget`
+  gives an input of length `N ≤ B < 2N` on which the machine's actual
+  halting time `T` satisfies **`B² ≤ T · natWireSize(B)²`**.
+  At 8,727 bits the budget inequality guarantees at least 90,560 steps.
+  At the greatest fitting width, 511, the exact length `U = 65,537`
+  gives 262,152 steps for this transfer alone.
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
   across all chain links by `2P + 16n` bits. The doubled source frames after

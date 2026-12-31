@@ -566,10 +566,16 @@ for those membership results.
   `B² ≤ 4U · natWireSize(B)²` for unary output size and
   `B² ≤ 4 T K · natWireSize(B)²` for actual steps
   (`DenseFormulaRename.exists_positivePairedRange_steps_lower_in_budget_unshifted`).
-  Next bound the actual steps of the specific sequential SAT-to-exact-three
-  machine. Its transfer from dense renaming to chain splitting costs
-  `4U + 4` steps. Expose that cost through the nested compositions to test
-  `B² ≤ T · natWireSize(B)²` for this implementation.
+  For the specific sequential raw SAT-to-exact-three machine,
+  `RawCNF.toExactThree_steps` counts the five component runs and the
+  four transfers. The transfer from dense renaming to chain splitting
+  costs exactly `4U + 4` steps. For each `B ≥ 4`,
+  `RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget`
+  gives a paired input of length `N ≤ B < 2N` with
+  `B² ≤ T · natWireSize(B)²` for this machine's actual steps `T`.
+  Next count the unary output `V` of the chain splitter on the same
+  input. Test whether `V ≥ 10U` lets the two unary transfers together
+  give `11 B² ≤ T · natWireSize(B)²`.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

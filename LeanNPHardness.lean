@@ -89,6 +89,7 @@ import LeanNPHardness.ComplexityClasses
 import LeanNPHardness.MachineCompositionExecution
 import LeanNPHardness.MachineCompositionProgram
 import LeanNPHardness.MachineCompositionRuntime
+import LeanNPHardness.MachineCompositionSteps
 import LeanNPHardness.MachineControl
 import LeanNPHardness.MachineControlSimulation
 import LeanNPHardness.MachineEmbedding
@@ -128,6 +129,7 @@ import LeanNPHardness.RawSATToThreeSATDistinctSize
 import LeanNPHardness.RawSATToThreeSATCountTwoSize
 import LeanNPHardness.RawSATToThreeSATUnitLowerBound
 import LeanNPHardness.RawSATToThreeSATRuntimeLowerBound
+import LeanNPHardness.RawSATToThreeSATTransfer
 import LeanNPHardness.CanonicalNatList
 import LeanNPHardness.CanonicalCNF
 import LeanNPHardness.RawNatEncoding
