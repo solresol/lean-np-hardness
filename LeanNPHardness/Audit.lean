@@ -155,6 +155,7 @@ import LeanNPHardness.PairDuplication
 import LeanNPHardness.CNFNormalization
 import LeanNPHardness.CNFPairedClauseSize
 import LeanNPHardness.CNFPairedUnarySize
+import LeanNPHardness.CNFChainUnarySize
 import LeanNPHardness.DenseFormulaRenameRuntimeLowerBound
 import LeanNPHardness.CNFChainFreshFrames
 import LeanNPHardness.CNFChainDenseFrames
@@ -568,7 +569,10 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThreeOutputsInTime
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThreeComputableInPolyTime
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_steps
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_unary_transfers_le_steps
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_unary_transfer_le_steps
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.positivePairedRange_toExactThree_steps_ge
+#print axioms LeanNPHardness.MachineAdapters.RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget_both_transfers
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.satToExactThree
 #print axioms LeanNPHardness.CNF.Chain.chainThree_length
@@ -642,6 +646,9 @@ end LeanNPHardness.Audit
 #print axioms LeanNPHardness.CNF.Chain.chain_rename_encodedSize_le_of_count_le_two
 #print axioms LeanNPHardness.CNF.Chain.doubledDenseFrameSum_le_of_count_le_two
 #print axioms LeanNPHardness.CNF.Chain.encode_chainThree_singleton_length
+#print axioms LeanNPHardness.CNF.Chain.unary_chain_length
+#print axioms LeanNPHardness.CNF.Chain.unary_chainThree_singleton_length
+#print axioms LeanNPHardness.CNF.Chain.unary_chainThree_positivePairedRange_length_lower
 #print axioms LeanNPHardness.CNF.Chain.singletonFramingSize_le
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_length_le_of_count_le_two
 #print axioms LeanNPHardness.MachineAdapters.RawCNF.toExactThree_count_le_two_length_le

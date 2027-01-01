@@ -9093,3 +9093,59 @@ avoid failed routes, and choose a materially different experiment when blocked.
   polarities and end marker, then adding the five fixed rows. This identity
   and `10U ≤ V` passed the encoder examples but remain unproved. The two
   unary transfers together would give `11 B² ≤ T · natWireSize(B)²`.
+
+## 2027-01-01 UTC (2 January Sydney) — both unary transfers in raw SAT to exact 3-SAT
+
+- **Start and readiness.** Live `solresol/lean-np-hardness` main was
+  `e56ecd60b2b1967259f99588bd5dd24c706f2ae8`. The clean generated `work`
+  was 42 commits behind and none ahead. Checked ancestry, the sole worktree
+  and running processes, preserved `work` and established tracking `main`.
+  Created absent run memory and read the fetched journal. Verified the
+  Start deployment and unchanged toolchain, manifest and Lake options.
+  Sourced `runtime/env.sh` and used elan 4.2.4, Lean 4.35.0 (`eb6cafb7290e`)
+  and Lake 5.0.0-src+eb6cafb. Restored the nine manifest commits into
+  this checkout's own `.lake` and checked origins, revisions and clean
+  tracked sources against the archive receipt. All nine direct Mathlib
+  imports passed from 2,325 cached files without archive downloads.
+  Used the deployed runner with two Lean threads, 2 GiB disk reserve,
+  12 GiB process-group RSS and a 30-minute limit per command.
+- **Unary size.** In `CNFChainUnarySize.lean`, `Chain.unary_chain_length`
+  counts every link by induction with arbitrary previous fresh index.
+  `unary_chainThree_singleton_length` adds the five remaining rows for any
+  width-`n` clause. Unary input and output lengths satisfy
+  `V = 2n² + 26n + 2U + 67`. For `unary_chainThree_positivePairedRange_length_lower`,
+  apply Mathlib's `four_mul_le_sq_add` to the factors of `U−1`. Their sum
+  is `n+1`, giving `10U + 22n + 57 ≤ V` without splitting by parity.
+- **Steps.** In `RawSATToThreeSATTransfer.lean`, the new
+  `RawCNF.toExactThree_unary_transfers_le_steps` charges both transfers
+  `4V + 4 + (4U + 4)` to actual halting time `T` for any raw word.
+  `positivePairedRange_toExactThree_steps_ge` gives `44U + 88n + 236 ≤ T`.
+  `exists_positivePairedRange_toExactThree_steps_lower_in_budget_both_transfers`
+  gives `11 B² ≤ T · natWireSize(B)²` on a paired input with `N ≤ B < 2N`
+  for every `B ≥ 4` on this sequential machine. Kept both older bounds
+  as corollaries. Added root and Audit imports and six axiom queries.
+  Updated README, roadmap and theorem status.
+- **Comparison.** Read `SourceAdapter.v` and `CompilerComplexity.v` at
+  sibling `4345c39`. The separate read-only complexity-library checkout at
+  `14b5f413d2fb7adecde79c5451b483f9a1af59a8` counts repeated entries in
+  `kSAT.v` and separates output size and time in `PolyTimeComputable.v`.
+  The unary and TM2 proofs use Lean evidence alone.
+- **Verification.** The size target passed 1,304 jobs and full `lake build`
+  passed 2,545. No warnings in changed modules. All 1,178 axiom reports
+  matched, 12 axiom-free. Both exact counts use only `propext`, the other
+  four new reports add only `Classical.choice` and `Quot.sound`. The scan
+  of 205 files found only the prior `proof_wanted` comment at
+  `PolytimeReduction.lean:43`. All proofs and clients passed first try.
+  `Client.lean` checks the parity gap, empty clause and malformed fallback,
+  the 996,155-step guarantee at 8,727 bits and 2,928,832 steps at width
+  511. `Encoders.lean` tested 9,331 signed clauses with three fresh bases,
+  137 paired widths and 1,853 budgets. Logs and comparison checkout are
+  in `/workspace/scratch/np-20270102/`.
+- **Ending state and next experiment.** Verified for normal commit and
+  push to tracking main. Run memory records the exact hash and live check.
+  No blockers. Next use `MachineRuntime.outputs_steps_eq` and
+  `toGenMachine_outputsInTime` to identify the splitter's actual steps
+  with `ChainMachine.cost`. Try `4 * (renderInstr R i).1.length + 1 ≤
+  instrCost R i + 4` per instruction. Together with two job-transfer steps
+  per instruction this should give `4V + J + 1 ≤ interpSteps + 2J` for
+  job length `J`, before counting the splitter's input and output loops.

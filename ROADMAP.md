@@ -573,9 +573,14 @@ for those membership results.
   `RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget`
   gives a paired input of length `N ≤ B < 2N` with
   `B² ≤ T · natWireSize(B)²` for this machine's actual steps `T`.
-  Next count the unary output `V` of the chain splitter on the same
-  input. Test whether `V ≥ 10U` lets the two unary transfers together
-  give `11 B² ≤ T · natWireSize(B)²`.
+  `Chain.unary_chainThree_singleton_length` now gives the splitter's
+  unary output length `V = 2n² + 26n + 2U + 67` for any single clause
+  of width `n` and unary input length `U`. On the paired range,
+  `V ≥ 10U + 22n + 57`. Charging both unary transfers gives
+  `11 B² ≤ T · natWireSize(B)²` for each `B ≥ 4` on a fitting paired
+  input (`RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget_both_transfers`).
+  Next identify the splitter's actual TM2 steps with `ChainMachine.cost`
+  and bound the interpreter time from below in terms of the symbols it emits.
 - Connect `phd-thesis-lean`'s concrete regression compiler to the common
   encoded exact-3-SAT language.
 - Re-express its construction bound in the shared bit-level computational

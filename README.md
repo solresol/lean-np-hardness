@@ -1057,15 +1057,19 @@ The initial checked layer contains:
   gives a paired input with `N ≤ B < 2N` whose dense renaming takes more
   than `aB+b` halting steps.
   For the specific sequential machine `RawCNF.toExactThreeComputableInPolyTime`,
-  transferring the dense formula into the chain splitter costs exactly
-  `4U + 4` steps. `RawCNF.toExactThree_steps` counts the five component runs
-  and all four transfers on every raw word. For every budget `B ≥ 4`,
-  `RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget`
+  `RawCNF.toExactThree_steps` counts the five component runs and all four
+  transfers on every raw word. The chain splitter takes a unary word of
+  length `U` and produces one of length `V`. Transferring these words
+  costs exactly `4U + 4` and `4V + 4` steps. For any single clause of
+  width `n`, `Chain.unary_chainThree_singleton_length` gives
+  `V = 2n² + 26n + 2U + 67`. On the paired range, `V ≥ 10U + 22n + 57`.
+  For every budget `B ≥ 4`,
+  `RawCNF.exists_positivePairedRange_toExactThree_steps_lower_in_budget_both_transfers`
   gives an input of length `N ≤ B < 2N` on which the machine's actual
-  halting time `T` satisfies **`B² ≤ T · natWireSize(B)²`**.
-  At 8,727 bits the budget inequality guarantees at least 90,560 steps.
-  At the greatest fitting width, 511, the exact length `U = 65,537`
-  gives 262,152 steps for this transfer alone.
+  halting time `T` satisfies **`11 B² ≤ T · natWireSize(B)²`**.
+  At 8,727 bits the budget inequality guarantees at least 996,155 steps.
+  At the greatest fitting width, 511, the exact lengths `U = 65,537`
+  and `V = 666,669` give 2,928,832 steps for these two transfers alone.
   For a clause of width `n` with `P` bits in its packed literal frames,
   `Chain.freshPairSize_sum_le_of_count_le_two` bounds the two fresh frames
   across all chain links by `2P + 16n` bits. The doubled source frames after

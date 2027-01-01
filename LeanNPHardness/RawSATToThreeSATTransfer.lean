@@ -1,12 +1,12 @@
 import LeanNPHardness.MachineCompositionSteps
 import LeanNPHardness.RawSATToThreeSAT
-import LeanNPHardness.CNFPairedUnarySize
+import LeanNPHardness.CNFChainUnarySize
 
 /-!
-# Unary transfer in the sequential raw SAT to exact 3-SAT machine
+# Unary transfers in the sequential raw SAT to exact 3-SAT machine
 
-The intermediate dense formula crosses a stack boundary even when the final
-binary output is short. The step bounds here concern this implementation.
+Both the dense formula and its exact-three chain cross stack boundaries
+in unary. The step bounds here concern this implementation.
 -/
 
 namespace LeanNPHardness.MachineAdapters.RawCNF
@@ -51,35 +51,68 @@ theorem toExactThree_steps (word : List Bool) :
       (compositionComputableInPolyTime_steps DenseFormulaRename.computableInPolyTime
         ChainMachine.computableInPolyTime f))
 
-/-- Transferring the dense unary word into the chain splitter alone costs
-four steps per symbol and four fixed steps. -/
-theorem toExactThree_unary_transfer_le_steps (word : List Bool) :
-    4 * (Unary.encode (toFormula word).denseRename).length + 4 ≤
-      (toExactThreeComputableInPolyTime.outputsFun word).steps := by
+/-- The transfers out of and into the chain splitter each cost four steps
+per symbol and four fixed steps, even on the fallback for malformed input. -/
+theorem toExactThree_unary_transfers_le_steps (word : List Bool) :
+    let f := (toFormula word).denseRename
+    4 * (Unary.encode (Chain.chainThree f)).length + 4 +
+      (4 * (Unary.encode f).length + 4) ≤ (toExactThreeComputableInPolyTime.outputsFun word).steps := by
+  intro f
   rw [toExactThree_steps]
   apply Nat.le_add_right_of_le
   apply Nat.le_add_left_of_le
-  apply Nat.le_add_left_of_le
+  apply Nat.add_le_add (Nat.le_refl _)
   apply Nat.le_add_left_of_le
   exact Nat.le_add_right _ _
 
+/-- The cost of transferring just the dense unary word into the chain splitter. -/
+theorem toExactThree_unary_transfer_le_steps (word : List Bool) :
+    4 * (Unary.encode (toFormula word).denseRename).length + 4 ≤
+      (toExactThreeComputableInPolyTime.outputsFun word).steps :=
+  (Nat.le_add_left _ _).trans (toExactThree_unary_transfers_le_steps word)
+
+/-- Both unary transfers together cost at least `44U + 88n + 236` steps
+on the paired clause of width `n` and dense unary length `U`. -/
+theorem positivePairedRange_toExactThree_steps_ge (n : ℕ) :
+    let f : Formula ℕ := [Clause.positivePairedRange n]
+    44 * (Unary.encode f.denseRename).length + 88 * n + 236 ≤
+      (toExactThreeComputableInPolyTime.outputsFun f.encode).steps := by
+  intro f
+  have transfer := toExactThree_unary_transfers_le_steps f.encode
+  rw [toFormula_encode] at transfer
+  refine Nat.le_trans ?_ transfer
+  have size := Chain.unary_chainThree_positivePairedRange_length_lower n
+  dsimp only [f] at *
+  omega
+
 /-- For every binary budget from four bits, the greatest fitting paired
-clause uses more than half the budget and forces `B² ≤ T · natWireSize(B)²`
-on the sequential machine, with no per-step push factor. -/
-theorem exists_positivePairedRange_toExactThree_steps_lower_in_budget (budget : ℕ)
-    (fits : 4 ≤ budget) :
+clause uses more than half the budget. Charging both unary transfers gives
+`11 B² ≤ T · natWireSize(B)²` for the sequential machine's actual time. -/
+theorem exists_positivePairedRange_toExactThree_steps_lower_in_budget_both_transfers
+    (budget : ℕ) (fits : 4 ≤ budget) :
     ∃ n : ℕ, let word := Formula.encode [Clause.positivePairedRange n]
       word.length ≤ budget ∧ budget < 2 * word.length ∧
-        budget ^ 2 ≤ (toExactThreeComputableInPolyTime.outputsFun word).steps *
+        11 * budget ^ 2 ≤ (toExactThreeComputableInPolyTime.outputsFun word).steps *
           BinaryNatLists.natWireSize budget ^ 2 := by
   obtain ⟨n, _, within, half, over⟩ :=
     Formula.exists_positivePairedRange_bracketing_budget 0 budget fits
   refine ⟨n, within, half, ?_⟩
   have size :=
     Formula.denseRename_positivePairedRange_unary_length_lower_of_budget n budget fits over
-  have transfer :=
-    toExactThree_unary_transfer_le_steps (Formula.encode [Clause.positivePairedRange n])
-  rw [toFormula_encode] at transfer
-  exact size.trans (Nat.mul_le_mul_right _ ((Nat.le_add_right _ 4).trans transfer))
+  refine (Nat.mul_le_mul_left 11 size).trans ?_
+  rw [← Nat.mul_assoc, ← Nat.mul_assoc]
+  exact Nat.mul_le_mul_right _ ((Nat.le_add_right _ _).trans
+    ((Nat.le_add_right _ _).trans (positivePairedRange_toExactThree_steps_ge n)))
+
+/-- The original single-transfer estimate follows on the same input. -/
+theorem exists_positivePairedRange_toExactThree_steps_lower_in_budget (budget : ℕ)
+    (fits : 4 ≤ budget) :
+    ∃ n : ℕ, let word := Formula.encode [Clause.positivePairedRange n]
+      word.length ≤ budget ∧ budget < 2 * word.length ∧
+        budget ^ 2 ≤ (toExactThreeComputableInPolyTime.outputsFun word).steps *
+          BinaryNatLists.natWireSize budget ^ 2 := by
+  obtain ⟨n, within, half, lower⟩ :=
+    exists_positivePairedRange_toExactThree_steps_lower_in_budget_both_transfers budget fits
+  exact ⟨n, within, half, (Nat.le_mul_of_pos_left _ (by decide : 0 < 11)).trans lower⟩
 
 end LeanNPHardness.MachineAdapters.RawCNF
